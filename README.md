@@ -17,7 +17,7 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 
 ## Features
 
-- Market prices refreshed hourly
+- Market prices from the poe.ninja API, refreshed hourly
 - Multi-league support
 - Dust Value based on item level, quality and influences
 - Gold Fee estimates for async trades
