@@ -1,38 +1,56 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import type { ItemDataStatus } from "@/lib/item-data";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CurrencyDataStatus } from "@/components/currency-data-status";
 
 const PRICE_MESSAGE = "Price data unavailable";
+const PARTIAL_PRICE_MESSAGE = "Price data incomplete";
 const CURRENCY_MESSAGE = "Currency rates unavailable";
 const CATALYST_MESSAGE = "Catalyst price unavailable";
 
 function renderStatus({
   usedDefaultCatalystPrice = false,
   usedDefaultDivineRate = false,
+  priceStatus = { failedResources: [], invalidLineCount: 0 },
   priceDataUnavailable = false,
 }: {
   usedDefaultCatalystPrice?: boolean;
   usedDefaultDivineRate?: boolean;
+  priceStatus?: ItemDataStatus["prices"];
   priceDataUnavailable?: boolean;
 }) {
   return render(
     <CurrencyDataStatus
       status={{ usedDefaultCatalystPrice, usedDefaultDivineRate }}
+      priceStatus={priceStatus}
       priceDataUnavailable={priceDataUnavailable}
     />,
   );
 }
 
+function openMobilePill(message: string) {
+  fireEvent.click(screen.getAllByText(message)[1]);
+}
+
 function expectStatusVisibility({
   currencyVisible,
   catalystVisible,
+  partialPriceVisible = false,
 }: {
   currencyVisible: boolean;
   catalystVisible: boolean;
+  partialPriceVisible?: boolean;
 }) {
+  const partialPriceMessage = screen.queryAllByText(PARTIAL_PRICE_MESSAGE);
   const currencyMessage = screen.queryAllByText(CURRENCY_MESSAGE);
   const catalystMessage = screen.queryAllByText(CATALYST_MESSAGE);
+
+  if (partialPriceVisible) {
+    expect(partialPriceMessage.length).toBeGreaterThan(0);
+  } else {
+    expect(partialPriceMessage).toHaveLength(0);
+  }
 
   if (currencyVisible) {
     expect(currencyMessage.length).toBeGreaterThan(0);
@@ -50,7 +68,7 @@ function expectStatusVisibility({
 describe("CurrencyDataStatus", () => {
   afterEach(cleanup);
 
-  it("renders nothing when both currency and catalyst are healthy", () => {
+  it("renders nothing when all data is healthy", () => {
     const { container } = renderStatus({});
 
     expect(container.firstChild).toBeNull();
@@ -60,11 +78,76 @@ describe("CurrencyDataStatus", () => {
     renderStatus({
       usedDefaultCatalystPrice: true,
       usedDefaultDivineRate: true,
+      priceStatus: {
+        failedResources: ["UniqueWeapon"],
+        invalidLineCount: 2,
+      },
       priceDataUnavailable: true,
     });
 
     expect(screen.queryAllByText(PRICE_MESSAGE).length).toBeGreaterThan(0);
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
+  });
+
+  it("names failed price resources in the partial-data pill", async () => {
+    renderStatus({
+      priceStatus: {
+        failedResources: ["UniqueWeapon", "UniqueArmour"],
+        invalidLineCount: 0,
+      },
+    });
+
+    openMobilePill(PARTIAL_PRICE_MESSAGE);
+
+    expect(
+      await screen.findByText("Available items are still shown."),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("Failed resources: Unique weapons, Unique armour."),
+    ).toBeTruthy();
+    expect(screen.queryByText(/malformed/)).toBeNull();
+    expectStatusVisibility({
+      currencyVisible: false,
+      catalystVisible: false,
+      partialPriceVisible: true,
+    });
+  });
+
+  it("shows the partial-data pill for malformed rows alone", async () => {
+    renderStatus({
+      priceStatus: { failedResources: [], invalidLineCount: 3 },
+    });
+
+    openMobilePill(PARTIAL_PRICE_MESSAGE);
+
+    expect(
+      await screen.findByText("Available items are still shown."),
+    ).toBeTruthy();
+    expect(screen.getByText("3 malformed rows skipped.")).toBeTruthy();
+    expect(screen.queryByText(/Failed resources:/)).toBeNull();
+    expectStatusVisibility({
+      currencyVisible: false,
+      catalystVisible: false,
+      partialPriceVisible: true,
+    });
+  });
+
+  it("shows partial-price, currency, and catalyst warnings together", () => {
+    renderStatus({
+      usedDefaultCatalystPrice: true,
+      usedDefaultDivineRate: true,
+      priceStatus: {
+        failedResources: ["UniqueAccessory"],
+        invalidLineCount: 1,
+      },
+    });
+
+    expect(screen.queryAllByText(PRICE_MESSAGE)).toHaveLength(0);
+    expectStatusVisibility({
+      currencyVisible: true,
+      catalystVisible: true,
+      partialPriceVisible: true,
+    });
   });
 
   it.each([

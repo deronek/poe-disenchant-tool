@@ -13,20 +13,8 @@ interface LeagueContentServerProps {
   league: League;
 }
 
-const isPriceDataUnavailableError = (error: unknown): boolean => {
-  if (error instanceof ExternalApiError) {
-    return error.source === "prices";
-  }
-
-  return (
-    error instanceof AggregateError &&
-    error.errors.length > 0 &&
-    error.errors.every((cause) => cause instanceof ExternalApiError) &&
-    error.errors.some(
-      (cause) => cause instanceof ExternalApiError && cause.source === "prices",
-    )
-  );
-};
+const isPriceDataUnavailableError = (error: unknown): boolean =>
+  error instanceof ExternalApiError && error.source === "prices";
 
 export default async function LeagueContentServer({
   league,
@@ -89,7 +77,10 @@ export default async function LeagueContentServer({
       />
       <div className="font-italic text-muted-foreground inline-flex flex-wrap items-center gap-x-2 text-sm">
         <LastUpdatedClient timestamp={lastUpdated} />
-        <CurrencyDataStatus status={dataStatus.currency} />
+        <CurrencyDataStatus
+          status={dataStatus.currency}
+          priceStatus={dataStatus.prices}
+        />
       </div>
       <section className="py-1">
         <SharedDataView

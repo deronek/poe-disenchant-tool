@@ -1,3 +1,4 @@
+import type { PriceFetchContext } from "@/lib/prices/prices";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -8,219 +9,113 @@ vi.mock("next/cache", () => ({
 // prices/currency read NODE_ENV and NEXT_PHASE at import time via utils-server,
 // so each test needs a fresh module graph after stubbing env vars.
 
+const resources = ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"] as const;
+type Resource = (typeof resources)[number];
+
+const validLine = (name: string) => ({
+  name,
+  chaosValue: 10,
+  divineValue: 0.05,
+  baseType: "Base",
+  icon: "https://example.com/item.png",
+  listingCount: 5,
+  detailsId: name.toLowerCase().replaceAll(" ", "-"),
+  itemType: "Weapon",
+});
+
+const missingItemTypeLine = (name: string) => {
+  const line: Record<string, unknown> = validLine(name);
+  delete line.itemType;
+  return line;
+};
+
+const jsonResponse = (payload: unknown, status = 200) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  statusText: status === 200 ? "OK" : "Request failed",
+  json: vi.fn().mockResolvedValue(payload),
+});
+
+const linesResponse = (lines: unknown[]) => jsonResponse({ lines });
+
+const stubPriceFetch = (
+  getResponse: (resource: Resource, attempt: number) => unknown,
+) => {
+  const attempts = new Map<Resource, number>();
+  const fetch = vi.fn().mockImplementation((input) => {
+    const resource = new URL(String(input)).searchParams.get(
+      "type",
+    ) as Resource;
+    const attempt = (attempts.get(resource) ?? 0) + 1;
+    attempts.set(resource, attempt);
+    return Promise.resolve().then(() => getResponse(resource, attempt));
+  });
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
+};
+
+const loadPrices = async (
+  environment: "production" | "development" = "production",
+  phase?: string,
+) => {
+  vi.resetModules();
+  vi.stubEnv("NODE_ENV", environment);
+  if (phase) vi.stubEnv("NEXT_PHASE", phase);
+  return import("@/lib/prices/prices");
+};
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.clearAllMocks();
 });
 
 describe("external API error handling", () => {
-  it("throws structured prices error for non-200 responses", async () => {
-    vi.resetModules();
-    vi.stubEnv("NODE_ENV", "production");
-
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: false,
-        status: 503,
-        statusText: "Service Unavailable",
-      }),
-    );
-
-    const { getPriceData } = await import("@/lib/prices/prices");
+  it("does not retry non-transient 4xx responses", async () => {
+    const fetch = stubPriceFetch(() => jsonResponse({}, 400));
+    const { getPriceData } = await loadPrices();
 
     await expect(getPriceData("standard")).rejects.toMatchObject({
       name: "ExternalApiError",
       source: "prices",
       kind: "http",
-      status: 503,
+      status: 400,
       context: {
         prices: {
           source: "poe.ninja",
-          types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
+          types_requested: [...resources],
           types_completed: [],
-          resources_failed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
+          resources_failed: [...resources],
           line_counts_by_resource: {
             UniqueWeapon: 0,
             UniqueArmour: 0,
             UniqueAccessory: 0,
           },
+          invalid_line_count: 0,
+          missing_item_type_count: 0,
           status_codes_by_resource: {
-            UniqueWeapon: 503,
-            UniqueArmour: 503,
-            UniqueAccessory: 503,
+            UniqueWeapon: 400,
+            UniqueArmour: 400,
+            UniqueAccessory: 400,
           },
-          errors_by_resource: {
-            UniqueWeapon: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueWeapon",
-              kind: "http",
-              status_code: 503,
-            },
-            UniqueArmour: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueArmour",
-              kind: "http",
-              status_code: 503,
-            },
-            UniqueAccessory: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueAccessory",
-              kind: "http",
-              status_code: 503,
-            },
+          attempt_counts_by_resource: {
+            UniqueWeapon: 1,
+            UniqueArmour: 1,
+            UniqueAccessory: 1,
           },
           item_count: 0,
         },
       },
     });
-  });
-
-  it("throws structured prices error for schema failures with preserved context", async () => {
-    vi.resetModules();
-    vi.stubEnv("NODE_ENV", "production");
-
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        status: 200,
-        json: vi.fn().mockResolvedValue({ lines: [{ bad: "payload" }] }),
-      }),
-    );
-
-    const { getPriceData } = await import("@/lib/prices/prices");
-
-    await expect(getPriceData("standard")).rejects.toMatchObject({
-      name: "ExternalApiError",
-      source: "prices",
-      kind: "schema",
-      context: {
-        prices: {
-          source: "poe.ninja",
-          types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          types_completed: [],
-          resources_failed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          line_counts_by_resource: {
-            UniqueWeapon: 0,
-            UniqueArmour: 0,
-            UniqueAccessory: 0,
-          },
-          status_codes_by_resource: {
-            UniqueWeapon: 200,
-            UniqueArmour: 200,
-            UniqueAccessory: 200,
-          },
-          errors_by_resource: {
-            UniqueWeapon: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueWeapon",
-              kind: "schema",
-            },
-            UniqueArmour: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueArmour",
-              kind: "schema",
-            },
-            UniqueAccessory: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueAccessory",
-              kind: "schema",
-            },
-          },
-          item_count: 0,
-        },
-      },
-    });
-  });
-
-  it("throws at build time with enriched failure context when no items are usable", async () => {
-    vi.resetModules();
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("NEXT_PHASE", "phase-production-build");
-
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: false,
-        status: 503,
-        statusText: "Service Unavailable",
-      }),
-    );
-
-    const { getPriceData } = await import("@/lib/prices/prices");
-
-    await expect(getPriceData("standard")).rejects.toMatchObject({
-      name: "ExternalApiError",
-      source: "prices",
-      kind: "http",
-      context: {
-        prices: {
-          source: "poe.ninja",
-          types_completed: [],
-          resources_failed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          line_counts_by_resource: {
-            UniqueWeapon: 0,
-            UniqueArmour: 0,
-            UniqueAccessory: 0,
-          },
-          status_codes_by_resource: {
-            UniqueWeapon: 503,
-            UniqueArmour: 503,
-            UniqueAccessory: 503,
-          },
-          errors_by_resource: {
-            UniqueWeapon: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueWeapon",
-              kind: "http",
-              status_code: 503,
-            },
-            UniqueArmour: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueArmour",
-              kind: "http",
-              status_code: 503,
-            },
-            UniqueAccessory: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueAccessory",
-              kind: "http",
-              status_code: 503,
-            },
-          },
-          item_count: 0,
-        },
-      },
-    });
+    expect(fetch).toHaveBeenCalledTimes(3);
   });
 
   it.each(["phase-production-server", "phase-production-build"])(
     "throws when every resource returns no items during %s",
     async (phase) => {
-      vi.resetModules();
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("NEXT_PHASE", phase);
-      vi.stubGlobal(
-        "fetch",
-        vi.fn().mockResolvedValue({
-          ok: true,
-          status: 200,
-          json: vi.fn().mockResolvedValue({ lines: [] }),
-        }),
-      );
-
-      const { getPriceData } = await import("@/lib/prices/prices");
+      stubPriceFetch(() => linesResponse([]));
+      const { getPriceData } = await loadPrices("production", phase);
 
       await expect(getPriceData("standard")).rejects.toMatchObject({
         name: "ExternalApiError",
@@ -229,11 +124,11 @@ describe("external API error handling", () => {
         context: {
           prices: {
             resources_failed: [],
-            types_completed: [
-              "UniqueWeapon",
-              "UniqueArmour",
-              "UniqueAccessory",
-            ],
+            types_completed: [...resources],
+            invalid_line_count: 0,
+            invalid_line_samples: [],
+            missing_item_type_count: 0,
+            missing_item_type_items: [],
             item_count: 0,
           },
         },
@@ -241,71 +136,22 @@ describe("external API error handling", () => {
     },
   );
 
-  it.each([
-    { label: "runtime", phase: "phase-production-server" },
-    { label: "build", phase: "phase-production-build" },
-  ])(
-    "returns partial $label data with preserved aggregate failure context",
-    async ({ phase }) => {
-      vi.resetModules();
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("NEXT_PHASE", phase);
-
-      const fetch = vi
-        .fn()
-        .mockResolvedValueOnce({
-          ok: true,
-          status: 200,
-          json: vi.fn().mockResolvedValue({
-            lines: [
-              {
-                name: "Item One",
-                chaosValue: 10,
-                divineValue: 0.05,
-                baseType: "Base",
-                icon: "https://example.com/item.png",
-                listingCount: 5,
-                detailsId: "item-one",
-                itemType: "Weapon",
-              },
-            ],
-          }),
-        })
-        .mockResolvedValueOnce({
-          ok: false,
-          status: 503,
-          statusText: "Service Unavailable",
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          status: 200,
-          json: vi.fn().mockResolvedValue({
-            lines: [
-              {
-                name: "Item Two",
-                chaosValue: 15,
-                divineValue: 0.075,
-                baseType: "Base",
-                icon: "https://example.com/item-2.png",
-                listingCount: 7,
-                detailsId: "item-two",
-                itemType: "Accessory",
-              },
-            ],
-          }),
-        });
-
-      vi.stubGlobal("fetch", fetch);
-
-      const { getPriceData } = await import("@/lib/prices/prices");
+  it.each(["phase-production-server", "phase-production-build"])(
+    "returns partial data with aggregate failure context during %s",
+    async (phase) => {
+      stubPriceFetch((resource) =>
+        resource === "UniqueArmour"
+          ? jsonResponse({}, 400)
+          : linesResponse([validLine(`${resource} Item`)]),
+      );
+      const { getPriceData } = await loadPrices("production", phase);
 
       await expect(getPriceData("standard")).resolves.toMatchObject({
         items: expect.arrayContaining([
-          expect.objectContaining({ name: "Item One" }),
-          expect.objectContaining({ name: "Item Two" }),
+          expect.objectContaining({ name: "UniqueWeapon Item" }),
+          expect.objectContaining({ name: "UniqueAccessory Item" }),
         ]),
         context: {
-          source: "poe.ninja",
           types_completed: ["UniqueWeapon", "UniqueAccessory"],
           resources_failed: ["UniqueArmour"],
           line_counts_by_resource: {
@@ -315,7 +161,7 @@ describe("external API error handling", () => {
           },
           status_codes_by_resource: {
             UniqueWeapon: 200,
-            UniqueArmour: 503,
+            UniqueArmour: 400,
             UniqueAccessory: 200,
           },
           errors_by_resource: {
@@ -324,8 +170,13 @@ describe("external API error handling", () => {
               league: "standard",
               resource: "UniqueArmour",
               kind: "http",
-              status_code: 503,
+              status_code: 400,
             },
+          },
+          attempt_counts_by_resource: {
+            UniqueWeapon: 1,
+            UniqueArmour: 1,
+            UniqueAccessory: 1,
           },
           item_count: 2,
         },
@@ -333,190 +184,529 @@ describe("external API error handling", () => {
     },
   );
 
-  it.each(["phase-production-server", "phase-production-build"])(
-    "keeps valid lines and reports malformed or incomplete lines during %s",
-    async (phase) => {
-      vi.resetModules();
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("NEXT_PHASE", phase);
+  it("keeps valid rows and records raw diagnostics with original indexes", async () => {
+    const invalidPayload = { name: "Broken", chaosValue: "not-a-number" };
+    const fetch = stubPriceFetch((resource) => {
+      if (resource !== "UniqueWeapon") {
+        return linesResponse([validLine(`${resource} Item`)]);
+      }
+      return linesResponse([
+        validLine("Survivor"),
+        invalidPayload,
+        missingItemTypeLine("Missing One"),
+        null,
+        validLine("Second Survivor"),
+        missingItemTypeLine("Missing Two"),
+      ]);
+    });
+    const { getPriceData } = await loadPrices();
 
-      vi.stubGlobal(
-        "fetch",
-        vi.fn().mockImplementation((input) => {
-          const type = new URL(String(input)).searchParams.get("type");
-          return Promise.resolve({
-            ok: true,
-            status: 200,
-            json: vi.fn().mockResolvedValue({
-              lines: [
-                {
-                  name: `${type} Valid Item`,
-                  chaosValue: 10,
-                  divineValue: 0.05,
-                  baseType: "Base",
-                  icon: "https://example.com/item.png",
-                  listingCount: 5,
-                  detailsId: `${type}-valid`,
-                  itemType: "Weapon",
-                },
-                {
-                  name: `${type} Invalid Item`,
-                  baseType: "Base",
-                  icon: "https://example.com/invalid.png",
-                  detailsId: `${type}-invalid`,
-                  itemType: "Weapon",
-                },
-                null,
-                {
-                  name: `${type} Missing Item Type`,
-                  chaosValue: 12,
-                  baseType: "Base",
-                  icon: "https://example.com/missing-type.png",
-                  detailsId: `${type}-missing-type`,
-                },
-              ],
-            }),
-          });
-        }),
-      );
+    const result = await getPriceData("standard");
 
-      const { getPriceData } = await import("@/lib/prices/prices");
-      const result = await getPriceData("standard");
-
-      expect(result.items).toHaveLength(3);
-      expect(result.context).toMatchObject({
-        types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-        resources_failed: [],
-        line_counts_by_resource: {
-          UniqueWeapon: 1,
-          UniqueArmour: 1,
-          UniqueAccessory: 1,
-        },
-        invalid_line_counts_by_resource: {
-          UniqueWeapon: 2,
-          UniqueArmour: 2,
-          UniqueAccessory: 2,
-        },
-        missing_item_type_counts_by_resource: {
-          UniqueWeapon: 1,
-          UniqueArmour: 1,
-          UniqueAccessory: 1,
-        },
-        errors_by_resource: {
-          UniqueWeapon: {
-            kind: "schema",
-            status_code: 200,
-            message: "Skipped 2 invalid UniqueWeapon price lines for Standard",
-          },
-          UniqueArmour: {
-            kind: "schema",
-            status_code: 200,
-          },
-          UniqueAccessory: {
-            kind: "schema",
-            status_code: 200,
-          },
-        },
-        item_count: 3,
-      });
-    },
-  );
-
-  it("retains failed-resource counts and caps serialized parse errors", async () => {
-    vi.resetModules();
-    vi.stubEnv("NODE_ENV", "production");
-
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockImplementation((input) => {
-        const type = new URL(String(input)).searchParams.get("type");
-        const validLine = {
-          name: `${type} Valid Item`,
-          chaosValue: 10,
-          divineValue: 0.05,
-          baseType: "Base",
-          icon: "https://example.com/item.png",
-          listingCount: 5,
-          detailsId: `${type}-valid`,
-          itemType: "Weapon",
-        };
-        const lines =
-          type === "UniqueArmour"
-            ? [
-                ...Array.from({ length: 12 }, (_, index) => ({
-                  name: `Invalid Item ${index}`,
-                })),
-                { ...validLine, itemType: undefined },
-              ]
-            : [validLine];
-
-        return Promise.resolve({
-          ok: true,
-          status: 200,
-          json: vi.fn().mockResolvedValue({ lines }),
-        });
-      }),
+    expect(result.items).toHaveLength(4);
+    expect(result.items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "Survivor" }),
+        expect.objectContaining({ name: "Second Survivor" }),
+      ]),
     );
+    expect(result.context).toMatchObject({
+      types_completed: [...resources],
+      resources_failed: [],
+      errors_by_resource: {},
+      invalid_line_count: 2,
+      invalid_line_counts_by_resource: { UniqueWeapon: 2 },
+      missing_item_type_count: 2,
+      missing_item_type_counts_by_resource: { UniqueWeapon: 2 },
+      attempt_counts_by_resource: {
+        UniqueWeapon: 1,
+        UniqueArmour: 1,
+        UniqueAccessory: 1,
+      },
+    });
+    expect(result.context.invalid_line_samples).toHaveLength(2);
+    expect(result.context.invalid_line_samples[0]).toMatchObject({
+      resource: "UniqueWeapon",
+      line_index: 1,
+      payload: invalidPayload,
+      issues: expect.arrayContaining([
+        expect.objectContaining({
+          code: "invalid_type",
+          path: ["chaosValue"],
+        }),
+      ]),
+    });
+    expect(result.context.invalid_line_samples[0].payload).toBe(invalidPayload);
+    expect(result.context.invalid_line_samples[1]).toMatchObject({
+      resource: "UniqueWeapon",
+      line_index: 3,
+      payload: null,
+      issues: expect.any(Array),
+    });
+    expect(result.context.missing_item_type_items).toEqual([
+      {
+        resource: "UniqueWeapon",
+        line_index: 2,
+        name: "Missing One",
+        details_id: "missing-one",
+        base_type: "Base",
+      },
+      {
+        resource: "UniqueWeapon",
+        line_index: 5,
+        name: "Missing Two",
+        details_id: "missing-two",
+        base_type: "Base",
+      },
+    ]);
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
 
-    const { getPriceData } = await import("@/lib/prices/prices");
+  it("counts every invalid row and keeps ten samples per resource", async () => {
+    const invalidRows = Array.from({ length: 12 }, (_, index) => ({
+      name: `Invalid ${index}`,
+    }));
+    stubPriceFetch((resource) =>
+      linesResponse([
+        validLine(`${resource} Item`),
+        ...invalidRows,
+        missingItemTypeLine(`${resource} Missing`),
+      ]),
+    );
+    const { getPriceData } = await loadPrices();
+
+    const result = await getPriceData("standard");
+
+    expect(result.items).toHaveLength(3);
+    expect(result.context.invalid_line_count).toBe(36);
+    expect(result.context.invalid_line_counts_by_resource).toEqual({
+      UniqueWeapon: 12,
+      UniqueArmour: 12,
+      UniqueAccessory: 12,
+    });
+    expect(result.context.invalid_line_samples).toHaveLength(30);
+    for (const resource of resources) {
+      const samples = result.context.invalid_line_samples.filter(
+        (sample) => sample.resource === resource,
+      );
+      expect(samples).toHaveLength(10);
+      expect(samples.map((sample) => sample.line_index)).toEqual([
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+      ]);
+    }
+    expect(result.context.missing_item_type_count).toBe(3);
+    expect(result.context.missing_item_type_items).toHaveLength(3);
+    expect(result.context.errors_by_resource).toEqual({});
+  });
+
+  it("fails an all-invalid resource without retrying row-level schema failures", async () => {
+    const fetch = stubPriceFetch((resource) =>
+      resource === "UniqueWeapon"
+        ? linesResponse([{ bad: "payload" }, null])
+        : linesResponse([validLine(`${resource} Item`)]),
+    );
+    const { getPriceData } = await loadPrices();
+
     const result = await getPriceData("standard");
 
     expect(result.items).toHaveLength(2);
     expect(result.context).toMatchObject({
-      types_completed: ["UniqueWeapon", "UniqueAccessory"],
-      resources_failed: ["UniqueArmour"],
+      types_completed: ["UniqueArmour", "UniqueAccessory"],
+      resources_failed: ["UniqueWeapon"],
       line_counts_by_resource: {
-        UniqueWeapon: 1,
-        UniqueArmour: 0,
+        UniqueWeapon: 0,
+        UniqueArmour: 1,
         UniqueAccessory: 1,
       },
-      invalid_line_counts_by_resource: { UniqueArmour: 12 },
-      missing_item_type_counts_by_resource: { UniqueArmour: 1 },
+      invalid_line_count: 2,
+      invalid_line_counts_by_resource: { UniqueWeapon: 2 },
+      invalid_line_samples: [
+        {
+          resource: "UniqueWeapon",
+          line_index: 0,
+          payload: { bad: "payload" },
+          issues: expect.any(Array),
+        },
+        {
+          resource: "UniqueWeapon",
+          line_index: 1,
+          payload: null,
+          issues: expect.any(Array),
+        },
+      ],
       errors_by_resource: {
-        UniqueArmour: {
+        UniqueWeapon: {
           kind: "schema",
-          message: "Skipped 12 invalid UniqueArmour price lines for Standard",
+          status_code: 200,
+          message: "Skipped 2 invalid UniqueWeapon price lines for Standard",
         },
       },
       item_count: 2,
     });
-
-    const cause = result.context.errors_by_resource.UniqueArmour?.cause;
-    expect(cause).toMatchObject({
-      name: "AggregateError",
-      errors: expect.any(Array),
-    });
-    expect((cause as { errors: unknown[] }).errors).toHaveLength(10);
+    expect(Object.keys(result.context.errors_by_resource)).toEqual([
+      "UniqueWeapon",
+    ]);
+    expect(fetch).toHaveBeenCalledTimes(3);
   });
 
-  it("returns development price context with an explicit empty status-code map", async () => {
-    vi.resetModules();
-    vi.stubEnv("NODE_ENV", "development");
+  it("throws with complete diagnostics when no items are usable", async () => {
+    const invalidPayload = { bad: "weapon" };
+    stubPriceFetch((resource) => {
+      if (resource === "UniqueWeapon") {
+        return linesResponse([
+          invalidPayload,
+          missingItemTypeLine("Weapon Missing"),
+        ]);
+      }
+      if (resource === "UniqueArmour") {
+        return linesResponse([missingItemTypeLine("Armour Missing")]);
+      }
+      return linesResponse([null, missingItemTypeLine("Accessory Missing")]);
+    });
+    const { getPriceData } = await loadPrices();
 
+    const error = await getPriceData("standard").then(
+      () => null,
+      (reason: unknown) => reason,
+    );
+
+    expect(error).toMatchObject({
+      name: "ExternalApiError",
+      kind: "schema",
+    });
+    const context = (error as { context: { prices: PriceFetchContext } })
+      .context.prices;
+    expect(context).toMatchObject({
+      types_completed: ["UniqueArmour"],
+      resources_failed: ["UniqueWeapon", "UniqueAccessory"],
+      invalid_line_count: 2,
+      invalid_line_counts_by_resource: {
+        UniqueWeapon: 1,
+        UniqueAccessory: 1,
+      },
+      missing_item_type_count: 3,
+      missing_item_type_counts_by_resource: {
+        UniqueWeapon: 1,
+        UniqueArmour: 1,
+        UniqueAccessory: 1,
+      },
+      item_count: 0,
+    });
+    expect(context.invalid_line_samples).toEqual([
+      {
+        resource: "UniqueWeapon",
+        line_index: 0,
+        payload: invalidPayload,
+        issues: expect.any(Array),
+      },
+      {
+        resource: "UniqueAccessory",
+        line_index: 0,
+        payload: null,
+        issues: expect.any(Array),
+      },
+    ]);
+    expect(context.missing_item_type_items).toEqual([
+      {
+        resource: "UniqueWeapon",
+        line_index: 1,
+        name: "Weapon Missing",
+        details_id: "weapon-missing",
+        base_type: "Base",
+      },
+      {
+        resource: "UniqueArmour",
+        line_index: 0,
+        name: "Armour Missing",
+        details_id: "armour-missing",
+        base_type: "Base",
+      },
+      {
+        resource: "UniqueAccessory",
+        line_index: 1,
+        name: "Accessory Missing",
+        details_id: "accessory-missing",
+        base_type: "Base",
+      },
+    ]);
+  });
+
+  it("loads development data without fetch", async () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
+    const { getPriceData } = await loadPrices("development");
 
-    const { getPriceData } = await import("@/lib/prices/prices");
+    const result = await getPriceData("standard");
 
-    await expect(getPriceData("standard")).resolves.toMatchObject({
-      items: expect.any(Array),
+    expect(result.items.length).toBeGreaterThan(0);
+    expect(result.context).toMatchObject({
+      source: "poe.ninja",
+      types_requested: [...resources],
+      types_completed: [...resources],
+      resources_failed: [],
+      line_counts_by_resource: {
+        UniqueWeapon: expect.any(Number),
+        UniqueArmour: expect.any(Number),
+        UniqueAccessory: expect.any(Number),
+      },
+      invalid_line_count: expect.any(Number),
+      invalid_line_samples: expect.any(Array),
+      missing_item_type_count: expect.any(Number),
+      missing_item_type_items: expect.any(Array),
+      status_codes_by_resource: {},
+      errors_by_resource: {},
+      attempt_counts_by_resource: {
+        UniqueWeapon: 0,
+        UniqueArmour: 0,
+        UniqueAccessory: 0,
+      },
+      item_count: expect.any(Number),
+    });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it.each([429, 503])(
+    "retries HTTP %i once and returns second-attempt items",
+    async (status) => {
+      const fetch = stubPriceFetch((resource, attempt) =>
+        attempt === 1
+          ? jsonResponse({}, status)
+          : linesResponse([validLine(`${resource} Item`)]),
+      );
+      const { getPriceData } = await loadPrices();
+      vi.useFakeTimers();
+
+      const promise = getPriceData("standard");
+      await vi.runAllTimersAsync();
+      const result = await promise;
+
+      expect(result.items).toHaveLength(3);
+      expect(result.context.resources_failed).toEqual([]);
+      expect(result.context.errors_by_resource).toEqual({});
+      expect(result.context.attempt_counts_by_resource).toEqual({
+        UniqueWeapon: 2,
+        UniqueArmour: 2,
+        UniqueAccessory: 2,
+      });
+      expect(fetch).toHaveBeenCalledTimes(6);
+      for (const call of fetch.mock.calls) {
+        expect(call[1].signal).toBeInstanceOf(AbortSignal);
+      }
+    },
+  );
+
+  it("stops after two transient HTTP failures and cancels unread bodies", async () => {
+    const cancellations: Array<ReturnType<typeof vi.fn>> = [];
+    const fetch = stubPriceFetch(() => {
+      const cancel = vi.fn().mockResolvedValue(undefined);
+      cancellations.push(cancel);
+      return { ...jsonResponse({}, 503), body: { cancel } };
+    });
+    const { getPriceData } = await loadPrices();
+    vi.useFakeTimers();
+
+    const promise = getPriceData("standard");
+    const rejection = expect(promise).rejects.toMatchObject({
+      kind: "http",
+      status: 503,
       context: {
-        source: "poe.ninja",
-        types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-        types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-        resources_failed: [],
-        line_counts_by_resource: {
-          UniqueWeapon: expect.any(Number),
-          UniqueArmour: expect.any(Number),
-          UniqueAccessory: expect.any(Number),
+        prices: {
+          attempt_counts_by_resource: {
+            UniqueWeapon: 2,
+            UniqueArmour: 2,
+            UniqueAccessory: 2,
+          },
         },
-        status_codes_by_resource: {},
-        errors_by_resource: {},
-        item_count: expect.any(Number),
       },
     });
+    await vi.runAllTimersAsync();
+    await rejection;
 
-    expect(fetch).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(6);
+    expect(cancellations).toHaveLength(6);
+    for (const cancel of cancellations) {
+      expect(cancel).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it.each([
+    ["network", () => new Error("network down")],
+    [
+      "timeout",
+      () => new DOMException("The operation timed out", "TimeoutError"),
+    ],
+  ])(
+    "retries a %s failure once and uses the successful response",
+    async (_label, createError) => {
+      const fetch = stubPriceFetch((resource, attempt) => {
+        if (attempt === 1) throw createError();
+        return linesResponse([validLine(`${resource} Item`)]);
+      });
+      const { getPriceData } = await loadPrices();
+      vi.useFakeTimers();
+
+      const promise = getPriceData("standard");
+      await vi.runAllTimersAsync();
+      const result = await promise;
+
+      expect(result.items).toHaveLength(3);
+      expect(result.context.resources_failed).toEqual([]);
+      expect(result.context.attempt_counts_by_resource).toEqual({
+        UniqueWeapon: 2,
+        UniqueArmour: 2,
+        UniqueAccessory: 2,
+      });
+      expect(fetch).toHaveBeenCalledTimes(6);
+    },
+  );
+
+  it.each([
+    ["network failure", () => new TypeError("terminated")],
+    [
+      "timeout",
+      () => new DOMException("The operation timed out", "TimeoutError"),
+    ],
+  ])("retries a response-body %s once", async (_label, createError) => {
+    const fetch = stubPriceFetch((resource, attempt) => {
+      if (resource === "UniqueWeapon" && attempt === 1) {
+        return {
+          ok: true,
+          status: 200,
+          json: vi.fn().mockRejectedValue(createError()),
+        };
+      }
+      return linesResponse([validLine(`${resource} Item`)]);
+    });
+    const { getPriceData } = await loadPrices();
+    vi.useFakeTimers();
+
+    const promise = getPriceData("standard");
+    await vi.runAllTimersAsync();
+    const result = await promise;
+
+    expect(result.items).toHaveLength(3);
+    expect(result.context.resources_failed).toEqual([]);
+    expect(result.context.attempt_counts_by_resource).toEqual({
+      UniqueWeapon: 2,
+      UniqueArmour: 1,
+      UniqueAccessory: 1,
+    });
+    expect(fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it("degrades a resource after its final response-body timeout", async () => {
+    const fetch = stubPriceFetch((resource) => {
+      if (resource === "UniqueWeapon") {
+        return {
+          ok: true,
+          status: 200,
+          json: vi
+            .fn()
+            .mockRejectedValue(
+              new DOMException("The operation timed out", "TimeoutError"),
+            ),
+        };
+      }
+      return linesResponse([validLine(`${resource} Item`)]);
+    });
+    const { getPriceData } = await loadPrices();
+    vi.useFakeTimers();
+
+    const promise = getPriceData("standard");
+    await vi.runAllTimersAsync();
+    const result = await promise;
+
+    expect(result.items).toHaveLength(2);
+    expect(result.context.resources_failed).toEqual(["UniqueWeapon"]);
+    expect(result.context.errors_by_resource.UniqueWeapon).toMatchObject({
+      kind: "network",
+      status_code: 200,
+    });
+    expect(result.context.attempt_counts_by_resource).toEqual({
+      UniqueWeapon: 2,
+      UniqueArmour: 1,
+      UniqueAccessory: 1,
+    });
+    expect(fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it("keeps partial data when the final timeout fails one resource", async () => {
+    const fetch = stubPriceFetch((resource) => {
+      if (resource === "UniqueWeapon") {
+        throw new DOMException("The operation timed out", "TimeoutError");
+      }
+      return linesResponse([validLine(`${resource} Item`)]);
+    });
+    const { getPriceData } = await loadPrices();
+    vi.useFakeTimers();
+
+    const promise = getPriceData("standard");
+    await vi.runAllTimersAsync();
+    const result = await promise;
+
+    expect(result.items).toHaveLength(2);
+    expect(result.context.resources_failed).toEqual(["UniqueWeapon"]);
+    expect(result.context.errors_by_resource.UniqueWeapon).toMatchObject({
+      kind: "network",
+    });
+    expect(result.context.attempt_counts_by_resource).toEqual({
+      UniqueWeapon: 2,
+      UniqueArmour: 1,
+      UniqueAccessory: 1,
+    });
+    expect(fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it.each([
+    {
+      label: "malformed JSON",
+      response: () => ({
+        ok: true,
+        status: 200,
+        json: vi.fn().mockRejectedValue(new SyntaxError("Unexpected token <")),
+      }),
+    },
+    {
+      label: "top-level schema failure",
+      response: () => jsonResponse({ lines: "not-an-array" }),
+    },
+  ])("does not retry $label", async ({ response }) => {
+    const fetch = stubPriceFetch(response);
+    const { getPriceData } = await loadPrices();
+
+    await expect(getPriceData("standard")).rejects.toMatchObject({
+      kind: "schema",
+      status: 200,
+      context: {
+        prices: {
+          attempt_counts_by_resource: {
+            UniqueWeapon: 1,
+            UniqueArmour: 1,
+            UniqueAccessory: 1,
+          },
+        },
+      },
+    });
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not reclassify unexpected application exceptions", async () => {
+    const applicationError = new Error("parser exploded");
+    stubPriceFetch((resource) => {
+      if (resource !== "UniqueWeapon") {
+        return linesResponse([validLine(`${resource} Item`)]);
+      }
+      const payload = {};
+      Object.defineProperty(payload, "lines", {
+        get() {
+          throw applicationError;
+        },
+      });
+      return jsonResponse(payload);
+    });
+    const { getPriceData } = await loadPrices();
+
+    await expect(getPriceData("standard")).rejects.toBe(applicationError);
   });
 
   it("returns degraded currency status with fallback defaults", async () => {
@@ -536,6 +726,29 @@ describe("external API error handling", () => {
     expect(data.divineRate).toBeNull();
     expect(context.fetch_failed).toBe(true);
     expect(context.status_code).toBeUndefined();
+  });
+
+  it("times out currency without retrying and returns fallback data", async () => {
+    vi.resetModules();
+    vi.stubEnv("NODE_ENV", "production");
+
+    const fetch = vi
+      .fn()
+      .mockRejectedValue(
+        new DOMException("The operation timed out", "TimeoutError"),
+      );
+    vi.stubGlobal("fetch", fetch);
+
+    const { getCurrencyData } = await import("@/lib/prices/currency");
+    const { data, context } = await getCurrencyData("standard");
+
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+    expect(data).toEqual({ catalyst: null, divineRate: null });
+    expect(context).toMatchObject({
+      fetch_failed: true,
+      error: { kind: "network" },
+    });
   });
 
   it("classifies malformed currency JSON as schema failure with preserved status", async () => {

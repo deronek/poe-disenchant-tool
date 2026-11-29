@@ -13,6 +13,7 @@ import {
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
+import { createCurrencyDataFallback } from "@/lib/prices/currency";
 import { ExternalApiError } from "@/lib/prices/external-api";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 
@@ -38,6 +39,10 @@ export type Item = {
 };
 
 export type ItemDataStatus = {
+  prices: {
+    failedResources: AllowedUnique[];
+    invalidLineCount: number;
+  };
   currency: {
     usedDefaultCatalystPrice: boolean;
     usedDefaultDivineRate: boolean;
@@ -144,7 +149,7 @@ const createItemDataFetchError = (
 };
 
 const buildItemDataResult = (
-  priceData: PriceDataResult["items"],
+  priceData: PriceDataResult,
   currencyData: CurrencyDataResult["data"],
 ): ItemDataBuildResult => {
   const dustData = getDustData();
@@ -166,7 +171,7 @@ const buildItemDataResult = (
   const merged: Item[] = [];
   let id = 0;
 
-  for (const priceItem of priceData) {
+  for (const priceItem of priceData.items) {
     if (ITEMS_TO_IGNORE.includes(priceItem.name)) {
       ignoredItemCount += 1;
       continue;
@@ -228,6 +233,10 @@ const buildItemDataResult = (
         details: currencyData.catalyst?.details,
       },
       dataStatus: {
+        prices: {
+          failedResources: priceData.context.resources_failed,
+          invalidLineCount: priceData.context.invalid_line_count ?? 0,
+        },
         currency: {
           usedDefaultCatalystPrice,
           usedDefaultDivineRate,
@@ -261,8 +270,11 @@ const emitItemDataFetchEventSafely = async ({
   error?: unknown;
 }): Promise<void> => {
   const hasDegradedFetch =
-    Object.keys(fetchContext.prices.errors_by_resource ?? {}).length > 0 ||
-    fetchContext.currency.fetch_failed === true;
+    (fetchContext.prices.resources_failed?.length ?? 0) > 0 ||
+    (fetchContext.prices.invalid_line_count ?? 0) > 0 ||
+    fetchContext.currency.fetch_failed === true ||
+    stats?.usedDefaultCatalystPrice === true ||
+    stats?.usedDefaultDivineRate === true;
   const outcome =
     error !== undefined ? "error" : hasDegradedFetch ? "degraded" : "success";
   const event: LogRecord = {
@@ -325,7 +337,13 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
   const startedAt = Date.now();
   const [priceResult, currencyResult] = await Promise.allSettled([
     getPriceData(league),
-    getCurrencyData(league),
+    getCurrencyData(league).catch((error: unknown) => {
+      if (error instanceof ExternalApiError && error.source === "currency") {
+        return createCurrencyDataFallback(error);
+      }
+
+      throw error;
+    }),
   ]);
   const fetchContext = createItemDataFetchContext(priceResult, currencyResult);
 
@@ -338,7 +356,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
     }
 
     const result = buildItemDataResult(
-      priceResult.value.items,
+      priceResult.value,
       currencyResult.value.data,
     );
 

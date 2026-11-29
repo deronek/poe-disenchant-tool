@@ -15,9 +15,24 @@ vi.mock("@/components/last-updated", () => ({
 vi.mock("@/components/currency-data-status", () => ({
   CurrencyDataStatus: ({
     priceDataUnavailable,
+    priceStatus,
   }: {
     priceDataUnavailable?: boolean;
-  }) => (priceDataUnavailable ? <div>Price data unavailable</div> : null),
+    priceStatus?: {
+      failedResources: unknown[];
+      invalidLineCount: number;
+    };
+  }) => {
+    if (priceDataUnavailable) {
+      return <div>Price data unavailable</div>;
+    }
+
+    return priceStatus !== undefined &&
+      (priceStatus.failedResources.length > 0 ||
+        priceStatus.invalidLineCount > 0) ? (
+      <div>Price data incomplete</div>
+    ) : null;
+  },
 }));
 vi.mock("@/components/shared-data-view", () => ({
   SharedDataView: ({ items }: { items: unknown[] }) => (
@@ -112,15 +127,37 @@ describe("LeagueContentServer emergency prerender", () => {
     },
   );
 
-  it("renders item data normally when the fetch succeeds", async () => {
+  it("rethrows AggregateError even when it includes a price failure", async () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build");
     vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const error = new AggregateError(
+      [
+        await createExternalApiError("prices"),
+        await createExternalApiError("currency"),
+      ],
+      "Item data fetch failed",
+    );
+    getItemsMock.mockRejectedValue(error);
+    const LeagueContentServer = await loadLeagueContentServer();
+
+    await expect(LeagueContentServer({ league: "standard" })).rejects.toBe(
+      error,
+    );
+  });
+
+  it("retains metadata and available items for a successful partial response", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    const lastUpdated = Date.parse("2026-01-02T03:04:05.000Z");
     getItemsMock.mockResolvedValue({
-      items: [],
-      lastUpdated: 0,
+      items: [{}],
+      lastUpdated,
       lowStockThreshold: 1,
       divinePriceThreshold: 200,
       dataStatus: {
+        prices: {
+          failedResources: ["UniqueArmour"],
+          invalidLineCount: 2,
+        },
         currency: {
           usedDefaultCatalystPrice: false,
           usedDefaultDivineRate: false,
@@ -129,10 +166,22 @@ describe("LeagueContentServer emergency prerender", () => {
     });
     const LeagueContentServer = await loadLeagueContentServer();
 
-    render(await LeagueContentServer({ league: "standard" }));
+    const { container } = render(
+      await LeagueContentServer({ league: "standard" }),
+    );
 
-    expect(screen.getByTestId("item-table")).toBeTruthy();
+    expect(
+      screen.getByTestId("item-table").getAttribute("data-item-count"),
+    ).toBe("1");
     expect(screen.getByTestId("last-updated")).toBeTruthy();
+    expect(screen.getByText("Price data incomplete")).toBeTruthy();
     expect(screen.queryByText("Price data unavailable")).toBeNull();
+    const jsonLd = container.querySelector(
+      'script[type="application/ld+json"]',
+    );
+    expect(jsonLd).not.toBeNull();
+    expect(jsonLd?.textContent).toContain(
+      `"dateModified":"${new Date(lastUpdated).toISOString()}"`,
+    );
   });
 });

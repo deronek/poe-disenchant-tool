@@ -8,6 +8,8 @@ import { getLeagueApiName, League } from "../leagues";
 import { isDevelopment } from "../utils-server";
 import {
   createExternalApiError,
+  ExternalApiError,
+  fetchExternalApiJson,
   getApiResultStatusCode,
   toExternalApiErrorContext,
 } from "./external-api";
@@ -103,73 +105,73 @@ const fetchCurrencyData = async (
   const leagueApiName = getLeagueApiName(league);
   const url = `https://poe.ninja/poe1/api/economy/exchange/current/overview?league=${encodeURIComponent(leagueApiName)}&type=Currency`;
 
-  try {
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": USER_AGENT,
-      },
-    });
+  const fetchResult = await fetchExternalApiJson(url, {
+    headers: {
+      "User-Agent": USER_AGENT,
+    },
+  });
 
-    if (!response.ok) {
+  if (!fetchResult.ok) {
+    const status = fetchResult.response?.status;
+
+    if (fetchResult.kind === "http") {
+      const { response } = fetchResult;
       return {
         ok: false,
         error: createCurrencyFetchError({
           league,
-          status: response.status,
+          status,
           kind: "http",
           message: `Failed to fetch currency data for ${leagueApiName}: ${response.status} ${response.statusText}`,
         }),
       };
     }
 
-    let json: unknown;
-
-    try {
-      json = await response.json();
-    } catch (error) {
+    if (fetchResult.kind === "json") {
       return {
         ok: false,
         error: createCurrencyFetchError({
           league,
-          status: response.status,
+          status,
           kind: "schema",
           message: `Malformed JSON for currency payload for ${leagueApiName}`,
-          cause: error,
+          cause: fetchResult.error,
         }),
       };
     }
 
-    const parsed = CurrencyOverviewResponseSchema.safeParse(json);
-
-    if (!parsed.success) {
-      return {
-        ok: false,
-        error: createCurrencyFetchError({
-          league,
-          status: response.status,
-          kind: "schema",
-          message: `Invalid currency payload for ${leagueApiName}`,
-          cause: parsed.error,
-        }),
-      };
-    }
-
-    return {
-      ok: true,
-      data: parsed.data,
-      statusCode: response.status,
-    };
-  } catch (error) {
     return {
       ok: false,
       error: createCurrencyFetchError({
         league,
+        status,
         kind: "network",
         message: `Failed to fetch currency data for ${leagueApiName}`,
-        cause: error,
+        cause: fetchResult.error,
       }),
     };
   }
+
+  const parsed = CurrencyOverviewResponseSchema.safeParse(fetchResult.data);
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: createCurrencyFetchError({
+        league,
+        status: fetchResult.response.status,
+        kind: "schema",
+        message: `Invalid currency payload for ${leagueApiName}`,
+        cause: parsed.error,
+      }),
+    };
+  }
+
+  return {
+    ok: true,
+    data: parsed.data,
+    statusCode: fetchResult.response.status,
+  };
 };
 
 // Process raw currency data into useful format
@@ -221,6 +223,20 @@ const processCurrencyData = (
   };
 };
 
+export const createCurrencyDataFallback = (
+  error: ExternalApiError,
+): CurrencyDataResult => ({
+  data: { catalyst: null, divineRate: null },
+  context: {
+    source: "poe.ninja",
+    status_code: error.status,
+    fetch_failed: true,
+    has_catalyst: false,
+    has_divine_rate: false,
+    error: toExternalApiErrorContext(error),
+  },
+});
+
 // Uncached version that does the actual work
 const uncached__getCurrencyData = async (
   league: League,
@@ -250,17 +266,7 @@ const uncached__getCurrencyData = async (
 
   const rawData = await fetchCurrencyData(league);
   if (!rawData.ok) {
-    return {
-      data: { catalyst: null, divineRate: null },
-      context: {
-        source: "poe.ninja",
-        status_code: getApiResultStatusCode(rawData),
-        fetch_failed: true,
-        has_catalyst: false,
-        has_divine_rate: false,
-        error: toExternalApiErrorContext(rawData.error),
-      },
-    };
+    return createCurrencyDataFallback(rawData.error);
   }
 
   const data = processCurrencyData(rawData.data);

@@ -1,4 +1,5 @@
 import type { ItemDataStatus } from "@/lib/item-data";
+import type { AllowedUnique } from "@/lib/prices";
 import { AlertTriangle, Info, Orbit, TrendingDown } from "lucide-react";
 
 import { ChaosOrbIcon } from "@/components/icons";
@@ -15,11 +16,12 @@ import {
 
 type CurrencyDataStatusProps = {
   status: ItemDataStatus["currency"];
+  priceStatus?: ItemDataStatus["prices"];
   priceDataUnavailable?: boolean;
 };
 
 type PillDefinition = {
-  key: "currency" | "catalyst";
+  key: "price" | "currency" | "catalyst";
   content: React.ReactNode;
 };
 
@@ -69,6 +71,42 @@ function StatusPill({ children, content }: PillProps) {
     </>
   );
 }
+
+const priceResourceLabels: Record<AllowedUnique, string> = {
+  UniqueWeapon: "Unique weapons",
+  UniqueArmour: "Unique armour",
+  UniqueAccessory: "Unique accessories",
+};
+
+const getPartialPriceContent = ({
+  failedResources,
+  invalidLineCount,
+}: ItemDataStatus["prices"]) => (
+  <div className="flex flex-col gap-3">
+    <div className="flex items-center gap-2">
+      <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
+      <h4 className="text-sm font-semibold">Price Data Incomplete</h4>
+    </div>
+    <div className="flex flex-col gap-2">
+      <p className="leading-relaxed">Available items are still shown.</p>
+      {failedResources.length > 0 && (
+        <p className="leading-relaxed">
+          Failed resources:{" "}
+          {failedResources
+            .map((resource) => priceResourceLabels[resource])
+            .join(", ")}
+          .
+        </p>
+      )}
+      {invalidLineCount > 0 && (
+        <p className="leading-relaxed">
+          {invalidLineCount} malformed {invalidLineCount === 1 ? "row" : "rows"}{" "}
+          skipped.
+        </p>
+      )}
+    </div>
+  </div>
+);
 
 const priceContent = (
   <div className="flex flex-col gap-3">
@@ -120,8 +158,13 @@ const catalystContent = (
 
 export function CurrencyDataStatus({
   status,
+  priceStatus,
   priceDataUnavailable = false,
 }: CurrencyDataStatusProps) {
+  const priceDegraded =
+    priceStatus !== undefined &&
+    (priceStatus.failedResources.length > 0 ||
+      priceStatus.invalidLineCount > 0);
   const catalystDegraded = status.usedDefaultCatalystPrice;
   const currencyDegraded = status.usedDefaultDivineRate;
 
@@ -136,11 +179,25 @@ export function CurrencyDataStatus({
     );
   }
 
-  if (!catalystDegraded && !currencyDegraded) {
+  if (!priceDegraded && !catalystDegraded && !currencyDegraded) {
     return null;
   }
 
   const visiblePills: PillDefinition[] = [];
+
+  if (priceDegraded) {
+    visiblePills.push({
+      key: "price",
+      content: (
+        <StatusPill content={getPartialPriceContent(priceStatus)}>
+          <AlertTriangle className="size-3.5 shrink-0 text-amber-600 dark:text-amber-500" />
+          <span className="text-sm text-amber-600 dark:text-amber-500">
+            Price data incomplete
+          </span>
+        </StatusPill>
+      ),
+    });
+  }
 
   if (currencyDegraded) {
     visiblePills.push({
@@ -181,7 +238,7 @@ export function CurrencyDataStatus({
   ));
 
   if (renderedPills.length > 1) {
-    // Both pills: wrap them in a single flex item so they travel together
+    // Multiple pills: wrap them in a single flex item so they travel together
     // relative to "Last updated", but can still wrap onto separate lines
     // internally at the very smallest screens.
     return (

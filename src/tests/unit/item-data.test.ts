@@ -236,9 +236,22 @@ describe("item data wide event logging", () => {
 
     const { getItems } = await import("@/lib/item-data/item-data");
 
-    await expect(getItems("standard")).resolves.toMatchObject({
+    const result = await getItems("standard");
+
+    expect(result).toMatchObject({
       items: [expect.objectContaining({ name: "Known Item" })],
+      dataStatus: {
+        prices: {
+          failedResources: ["UniqueArmour"],
+          invalidLineCount: 0,
+        },
+        currency: {
+          usedDefaultCatalystPrice: false,
+          usedDefaultDivineRate: false,
+        },
+      },
     });
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
     expect(emitWideEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         event_name: "item_data_fetch",
@@ -249,6 +262,247 @@ describe("item data wide event logging", () => {
           errors_by_resource: expect.objectContaining({
             UniqueArmour: expect.objectContaining({ kind: "http" }),
           }),
+        }),
+      }),
+    );
+  });
+
+  it("keeps price diagnostics in the wide event and exposes only display-safe status", async () => {
+    const priceContext = {
+      source: "poe.ninja",
+      types_requested: ["UniqueWeapon"],
+      types_completed: ["UniqueWeapon"],
+      resources_failed: [],
+      invalid_line_count: 2,
+      invalid_line_counts_by_resource: { UniqueWeapon: 2 },
+      invalid_line_samples: [
+        {
+          resource: "UniqueWeapon",
+          line_index: 0,
+          payload: { name: "raw payload must stay server-side" },
+          issues: [{ message: "Zod issue must stay server-side" }],
+        },
+      ],
+      missing_item_type_count: 1,
+      missing_item_type_counts_by_resource: { UniqueWeapon: 1 },
+      missing_item_type_items: [
+        {
+          resource: "UniqueWeapon",
+          line_index: 3,
+          name: "Missing Type Item",
+          details_id: "missing-type-item",
+          base_type: "Base",
+        },
+      ],
+      attempt_counts_by_resource: { UniqueWeapon: 2 },
+      errors_by_resource: {
+        UniqueWeapon: {
+          message: "invalid rows",
+          cause: { message: "error cause must stay server-side" },
+        },
+      },
+      item_count: 1,
+    };
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue({
+        items: [
+          {
+            type: "UniqueWeapon",
+            name: "Known Item",
+            chaos: 10,
+            divine: 0.05,
+            baseType: "Base",
+            icon: "https://example.com/item.png",
+            listingCount: 5,
+            itemType: "Weapon",
+          },
+        ],
+        context: priceContext,
+      }),
+      getCurrencyData: vi.fn().mockResolvedValue({
+        data: {
+          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
+          divineRate: 0.005,
+        },
+        context: {
+          source: "poe.ninja",
+          fetch_failed: false,
+          has_catalyst: true,
+          has_divine_rate: true,
+        },
+      }),
+    }));
+
+    const { getItems } = await import("@/lib/item-data/item-data");
+
+    const result = await getItems("standard");
+
+    expect(result.dataStatus).toEqual({
+      prices: { failedResources: [], invalidLineCount: 2 },
+      currency: {
+        usedDefaultCatalystPrice: false,
+        usedDefaultDivineRate: false,
+      },
+    });
+    expect(JSON.stringify(result)).not.toContain("server-side");
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event_name: "item_data_fetch",
+        outcome: "degraded",
+        prices: priceContext,
+      }),
+    );
+  });
+
+  it("keeps missing itemType diagnostics out of status and reports success alone", async () => {
+    const priceContext = {
+      source: "poe.ninja",
+      types_requested: ["UniqueWeapon"],
+      types_completed: ["UniqueWeapon"],
+      resources_failed: [],
+      invalid_line_count: 0,
+      invalid_line_counts_by_resource: {},
+      invalid_line_samples: [],
+      missing_item_type_count: 2,
+      missing_item_type_counts_by_resource: { UniqueWeapon: 2 },
+      missing_item_type_items: [
+        {
+          resource: "UniqueWeapon",
+          line_index: 1,
+          name: "Missing Type A",
+          details_id: "missing-type-a",
+          base_type: "Base A",
+        },
+        {
+          resource: "UniqueWeapon",
+          line_index: 2,
+          name: "Missing Type B",
+          details_id: "missing-type-b",
+          base_type: "Base B",
+        },
+      ],
+      attempt_counts_by_resource: { UniqueWeapon: 1 },
+      item_count: 1,
+    };
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue({
+        items: [
+          {
+            type: "UniqueWeapon",
+            name: "Known Item",
+            chaos: 10,
+            divine: 0.05,
+            baseType: "Base",
+            icon: "https://example.com/item.png",
+            listingCount: 5,
+            itemType: "Weapon",
+          },
+        ],
+        context: priceContext,
+      }),
+      getCurrencyData: vi.fn().mockResolvedValue({
+        data: {
+          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
+          divineRate: 0.005,
+        },
+        context: {
+          source: "poe.ninja",
+          fetch_failed: false,
+          has_catalyst: true,
+          has_divine_rate: true,
+        },
+      }),
+    }));
+
+    const { getItems } = await import("@/lib/item-data/item-data");
+
+    const result = await getItems("standard");
+
+    expect(result.dataStatus).toEqual({
+      prices: { failedResources: [], invalidLineCount: 0 },
+      currency: {
+        usedDefaultCatalystPrice: false,
+        usedDefaultDivineRate: false,
+      },
+    });
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event_name: "item_data_fetch",
+        outcome: "success",
+        prices: priceContext,
+      }),
+    );
+  });
+
+  it("normalizes rejected currency errors and returns priced items with both fallbacks", async () => {
+    const { ExternalApiError } = await import("@/lib/prices/external-api");
+    const currencyError = new ExternalApiError({
+      source: "currency",
+      league: "standard",
+      resource: "Currency",
+      kind: "http",
+      message: "currency down",
+      status: 503,
+    });
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue({
+        items: [
+          {
+            type: "UniqueWeapon",
+            name: "Known Item",
+            chaos: 10,
+            divine: 0.05,
+            baseType: "Base",
+            icon: "https://example.com/item.png",
+            listingCount: 5,
+            itemType: "Weapon",
+          },
+        ],
+        context: {
+          source: "poe.ninja",
+          resources_failed: [],
+          invalid_line_count: 0,
+          item_count: 1,
+        },
+      }),
+      getCurrencyData: vi.fn().mockRejectedValue(currencyError),
+    }));
+
+    const { getItems } = await import("@/lib/item-data/item-data");
+
+    const result = await getItems("standard");
+
+    expect(result).toMatchObject({
+      items: [expect.objectContaining({ name: "Known Item" })],
+      divinePriceThreshold: null,
+      dataStatus: {
+        prices: { failedResources: [], invalidLineCount: 0 },
+        currency: {
+          usedDefaultCatalystPrice: true,
+          usedDefaultDivineRate: true,
+        },
+      },
+    });
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event_name: "item_data_fetch",
+        outcome: "degraded",
+        currency: expect.objectContaining({
+          fetch_failed: true,
+          has_catalyst: false,
+          has_divine_rate: false,
+          status_code: 503,
+          error: expect.objectContaining({ message: "currency down" }),
+        }),
+        item_data: expect.objectContaining({
+          catalyst_fallback_used: true,
+          divine_rate_fallback_used: true,
         }),
       }),
     );
@@ -388,62 +642,114 @@ describe("item data wide event logging", () => {
     );
   });
 
-  it("emits one canonical aggregate error when both upstream fetches fail", async () => {
+  it("returns the direct price error when expected price and currency failures coincide", async () => {
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     const { ExternalApiError } = await import("@/lib/prices/external-api");
-
-    vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockRejectedValue(
-        new ExternalApiError({
-          source: "prices",
-          league: "standard",
-          resource: "UniqueWeapon",
-          kind: "http",
-          message: "prices down",
-          status: 503,
-          context: {
-            prices: {
-              source: "poe.ninja",
-              types_requested: ["UniqueWeapon"],
-              types_completed: [],
-              resources_failed: ["UniqueWeapon"],
-              line_counts_by_resource: { UniqueWeapon: 0 },
-              status_codes_by_resource: { UniqueWeapon: 503 },
-              errors_by_resource: {
-                UniqueWeapon: {
-                  source: "prices",
-                  league: "standard",
-                  resource: "UniqueWeapon",
-                  kind: "http",
-                  status_code: 503,
-                  message: "prices down",
-                },
-              },
-              item_count: 0,
+    const priceError = new ExternalApiError({
+      source: "prices",
+      league: "standard",
+      resource: "UniqueWeapon",
+      kind: "http",
+      message: "prices down",
+      status: 503,
+      context: {
+        prices: {
+          source: "poe.ninja",
+          types_requested: ["UniqueWeapon"],
+          types_completed: [],
+          resources_failed: ["UniqueWeapon"],
+          line_counts_by_resource: { UniqueWeapon: 0 },
+          status_codes_by_resource: { UniqueWeapon: 503 },
+          errors_by_resource: {
+            UniqueWeapon: {
+              source: "prices",
+              league: "standard",
+              resource: "UniqueWeapon",
+              kind: "http",
+              status_code: 503,
+              message: "prices down",
             },
           },
-        }),
-      ),
-      getCurrencyData: vi.fn().mockRejectedValue(
-        new ExternalApiError({
-          source: "currency",
-          league: "standard",
-          resource: "Currency",
-          kind: "network",
-          message: "currency down",
-        }),
-      ),
+          item_count: 0,
+        },
+      },
+    });
+    const currencyError = new ExternalApiError({
+      source: "currency",
+      league: "standard",
+      resource: "Currency",
+      kind: "network",
+      message: "currency down",
+    });
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockRejectedValue(priceError),
+      getCurrencyData: vi.fn().mockRejectedValue(currencyError),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
 
-    await expect(getItems("standard")).rejects.toThrow(
-      "Item data fetch failed",
-    );
+    await expect(getItems("standard")).rejects.toBe(priceError);
     expect(emitWideEvent).toHaveBeenCalledTimes(1);
     expect(emitWideEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         event_name: "item_data_fetch",
         outcome: "error",
+        prices: priceError.context?.prices,
+        currency: expect.objectContaining({
+          fetch_failed: true,
+          has_catalyst: false,
+          has_divine_rate: false,
+          error: expect.objectContaining({ message: "currency down" }),
+        }),
+        error: expect.objectContaining({
+          name: "ExternalApiError",
+          message: "prices down",
+        }),
+      }),
+    );
+  });
+
+  it("preserves AggregateError for price and unexpected currency failures", async () => {
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { ExternalApiError } = await import("@/lib/prices/external-api");
+    const priceError = new ExternalApiError({
+      source: "prices",
+      league: "standard",
+      resource: "UniqueWeapon",
+      kind: "network",
+      message: "prices down",
+      context: {
+        prices: {
+          source: "poe.ninja",
+          resources_failed: ["UniqueWeapon"],
+          item_count: 0,
+        },
+      },
+    });
+    const currencyError = new Error("unexpected currency failure");
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockRejectedValue(priceError),
+      getCurrencyData: vi.fn().mockRejectedValue(currencyError),
+    }));
+
+    const { getItems } = await import("@/lib/item-data/item-data");
+
+    const error = await getItems("standard").catch((error: unknown) => error);
+
+    expect(error).toBeInstanceOf(AggregateError);
+    expect(error).toMatchObject({
+      message: "Item data fetch failed",
+      errors: [priceError, currencyError],
+    });
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event_name: "item_data_fetch",
+        outcome: "error",
+        prices: priceError.context?.prices,
+        currency: {},
         error: expect.objectContaining({
           name: "AggregateError",
           message: "Item data fetch failed",
