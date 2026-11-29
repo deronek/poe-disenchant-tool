@@ -60,19 +60,35 @@ pnpm test:ui      # interactive mode
 
 ### Production smoke test
 
-The Production smoke test workflow runs every six hours, on manual dispatch, and after Vercel reports a successful automatic production deployment. It uses Chromium to check the deployed page, rendered rows, numeric values, and timestamp format. Timestamp freshness is not enforced, because stale pages only revalidate in the background after being requested.
+The workflow uses Chromium to check the deployed page, rendered rows, numeric values, and timestamp format. It runs:
 
-Create a dedicated Vercel Protection Bypass for Automation secret and add it to GitHub Actions as `VERCEL_AUTOMATION_BYPASS_SECRET`. Playwright sends the secret only to the production origin. To run it locally:
+- Every six hours
+- After a successful automatic Vercel production deployment
+- On manual dispatch
+
+Timestamp freshness is not checked because stale pages revalidate in the background when requested. All runs target the fixed production URL, and preview deployment events are ignored.
+
+#### Run locally
+
+Before running the test, set `VERCEL_AUTOMATION_BYPASS_SECRET` to a dedicated Vercel Protection Bypass for Automation secret and export it into your shell environment. The command expects this variable to already be set:
 
 ```bash
-PRODUCTION_BASE_URL=https://poe-disenchant-tool.vercel.app \
-VERCEL_AUTOMATION_BYPASS_SECRET=your-secret \
-pnpm test:production
+PRODUCTION_BASE_URL=https://poe-disenchant-tool.vercel.app pnpm test:production
 ```
 
-Deployment-triggered runs check out the deployed commit and require the page's commit SHA to match the deployment event. They retry authentication and check the SHA every 30 seconds for up to five minutes while Vercel shifts production traffic. A newer production deployment event supersedes older deployment checks. Scheduled and manual runs use a separate concurrency group and cannot delay them. Vercel's System Environment Variables must be enabled to expose the SHA. Scheduled and manual runs use the current workflow revision and skip this check. All runs target the fixed production URL, and deployment events for preview environments are ignored.
+Playwright sends the secret only to the production origin.
 
-Scheduled runs require the GitHub Actions repository variable `PRODUCTION_SMOKE_SCHEDULE_ENABLED` to be `1`. Set it to `0` under **Settings → Secrets and variables → Actions → Variables** to pause only the schedule. Manual and deployment-triggered runs remain enabled.
+#### CI behavior
+
+Add the Vercel bypass secret to GitHub Actions as `VERCEL_AUTOMATION_BYPASS_SECRET`.
+
+Deployment-triggered runs check out the deployed commit and verify that the page has the same commit SHA. They retry authentication and the SHA check every 30 seconds for up to five minutes while Vercel shifts production traffic. Newer production deployments supersede older checks. Vercel's System Environment Variables must be enabled to expose the SHA.
+
+Scheduled and manual runs use the current workflow revision and skip the SHA check. They use a separate concurrency group so they cannot delay deployment checks.
+
+#### Configure scheduled runs
+
+Scheduled runs require the GitHub Actions repository variable `PRODUCTION_SMOKE_SCHEDULE_ENABLED` to be `1`. Set it under **Settings → Secrets and variables → Actions → Variables**. Set it to `0` to pause the schedule; manual and deployment-triggered runs remain enabled.
 
 ### Visual regression tests
 
