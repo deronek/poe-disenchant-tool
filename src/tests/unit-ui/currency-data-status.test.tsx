@@ -74,7 +74,7 @@ describe("CurrencyDataStatus", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("replaces currency warnings when all price data is unavailable", () => {
+  it("replaces currency warnings when all price data is unavailable", async () => {
     renderStatus({
       usedDefaultCatalystPrice: true,
       usedDefaultDivineRate: true,
@@ -87,6 +87,8 @@ describe("CurrencyDataStatus", () => {
 
     expect(screen.queryAllByText(PRICE_MESSAGE).length).toBeGreaterThan(0);
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
+    openMobilePill(PRICE_MESSAGE);
+    expect(await screen.findByText(/Reload after prices recover/)).toBeTruthy();
   });
 
   it("names failed price resources in the partial-data pill", async () => {

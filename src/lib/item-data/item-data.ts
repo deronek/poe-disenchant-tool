@@ -6,7 +6,7 @@ import { after } from "next/server";
 import { emitWideEvent, normalizeError } from "@/lib/axiom/server";
 import { Item as DustItem, getDustData } from "@/lib/dust";
 import { calculateDustPerCost } from "@/lib/efficiency";
-import { League } from "@/lib/leagues";
+import { getLeagueApiName, League } from "@/lib/leagues";
 import {
   AllowedUnique,
   getCurrencyData,
@@ -304,7 +304,9 @@ const emitItemDataFetchEventSafely = async ({
       catalyst_fallback_used: stats.usedDefaultCatalystPrice,
       divine_rate_fallback_used: stats.usedDefaultDivineRate,
     };
-  } else {
+  }
+
+  if (error !== undefined) {
     event.error = normalizeError(error);
   }
 
@@ -346,6 +348,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
     }),
   ]);
   const fetchContext = createItemDataFetchContext(priceResult, currencyResult);
+  let stats: ItemDataBuildStats | undefined;
 
   try {
     if (
@@ -359,6 +362,18 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
       priceResult.value,
       currencyResult.value.data,
     );
+    stats = result.stats;
+
+    if (result.data.items.length === 0) {
+      throw new ExternalApiError({
+        source: "prices",
+        league,
+        resource: "all-types",
+        kind: "empty-data",
+        message: `Price fetch produced zero usable items after dust matching for ${getLeagueApiName(league)}`,
+        context: { prices: priceResult.value.context },
+      });
+    }
 
     scheduleItemDataFetchEvent({
       league,
@@ -373,6 +388,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
       league,
       durationMs: Date.now() - startedAt,
       fetchContext,
+      stats,
       error,
     });
 

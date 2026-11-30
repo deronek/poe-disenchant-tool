@@ -188,6 +188,79 @@ describe("item data wide event logging", () => {
     );
   });
 
+  it("throws when filtering leaves no usable items and retains diagnostics", async () => {
+    const priceContext = {
+      source: "poe.ninja",
+      resources_failed: [],
+      invalid_line_count: 0,
+      item_count: 2,
+    };
+    const items = ["Missing Dust Item", "Curio of Consumption"].map(
+      (name, index) => ({
+        type: "UniqueWeapon",
+        name,
+        chaos: 10 + index,
+        divine: 0.05,
+        baseType: "Base",
+        icon: "https://example.com/item.png",
+        listingCount: 5,
+        itemType: "Weapon",
+      }),
+    );
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue({
+        items,
+        context: priceContext,
+      }),
+      getCurrencyData: vi.fn().mockResolvedValue({
+        data: {
+          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
+          divineRate: 0.005,
+        },
+        context: {
+          source: "poe.ninja",
+          fetch_failed: false,
+          has_catalyst: true,
+          has_divine_rate: true,
+        },
+      }),
+    }));
+
+    const { ExternalApiError } = await import("@/lib/prices/external-api");
+    const { getItems } = await import("@/lib/item-data/item-data");
+    const error = await getItems("standard").catch((reason: unknown) => reason);
+
+    expect(error).toBeInstanceOf(ExternalApiError);
+    expect(error).toMatchObject({
+      source: "prices",
+      resource: "all-types",
+      kind: "empty-data",
+      message:
+        "Price fetch produced zero usable items after dust matching for Standard",
+      context: { prices: priceContext },
+    });
+    expect(emitWideEvent).toHaveBeenCalledTimes(1);
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event_name: "item_data_fetch",
+        outcome: "error",
+        prices: priceContext,
+        item_data: expect.objectContaining({
+          item_count: 0,
+          missing_dust_count: 1,
+          missing_dust_examples: ["Missing Dust Item"],
+          ignored_item_count: 1,
+        }),
+        error: expect.objectContaining({
+          name: "ExternalApiError",
+          message:
+            "Price fetch produced zero usable items after dust matching for Standard",
+        }),
+      }),
+    );
+  });
+
   it("returns partial item data and emits a degraded event with resource errors", async () => {
     vi.doMock("@/lib/prices", () => ({
       getPriceData: vi.fn().mockResolvedValue({
