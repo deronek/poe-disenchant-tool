@@ -18,60 +18,6 @@ Expected currency outages use fallback values and do not block normal or emergen
 
 A partial response still renders the usable items with the usual last-updated metadata. Its "Price data incomplete" pill names failed resources and reports skipped malformed rows. It can appear with currency and catalyst warnings. Both APIs use a 10-second request timeout. The price fetcher retries a resource at most once after network errors, HTTP 429, or HTTP 5xx responses; currency requests are not retried. The override is only for builds with no usable price data.
 
-## Inspect price-data diagnostics
-
-Each uncached item-data fetch emits one `item_data_fetch` event. Its `prices` context contains exact malformed-row counts, up to ten raw payload and Zod issue samples per resource, every missing-`itemType` identity, and per-resource attempt counts. Replace `your-dataset` in these queries with the configured Axiom dataset.
-
-Inspect malformed rows:
-
-```kusto
-['your-dataset']
-| where event_name == "item_data_fetch"
-| where ['prices.invalid_line_count'] > 0
-| project _time, league, outcome,
-          ['prices.invalid_line_counts_by_resource'],
-          ['prices.invalid_line_samples']
-| sort by _time desc
-```
-
-A Match monitor can use the same filters without `sort`.
-
-Inspect missing-`itemType` identities:
-
-```kusto
-['your-dataset']
-| where event_name == "item_data_fetch"
-| where ['prices.missing_item_type_count'] > 0
-| project _time, league,
-          ['prices.missing_item_type_counts_by_resource'],
-          ['prices.missing_item_type_items']
-| sort by _time desc
-```
-
-Find newly appearing missing-`itemType` identities:
-
-```kusto
-['your-dataset']
-| where event_name == "item_data_fetch"
-| where ['prices.missing_item_type_count'] > 0
-| extend missing_items = ['prices.missing_item_type_items']
-| mv-expand missing_items
-| extend missing_item = strcat(tostring(missing_items["resource"]), ":", tostring(missing_items["details_id"]))
-| project missing_item, league
-```
-
-Create a New values monitor on `missing_item`, with a learning period so known omissions do not immediately alert. The identity excludes `line_index`, so reordering upstream rows does not create a new alert.
-
-Summarize diagnostic volume:
-
-```kusto
-['your-dataset']
-| where event_name == "item_data_fetch"
-| summarize invalid_lines = sum(['prices.invalid_line_count']),
-            missing_item_type = sum(['prices.missing_item_type_count'])
-  by bin(_time, 1h), league
-```
-
 ## Deploy the emergency change
 
 Push the change through the normal `main` workflow first. If its automatic deployment fails because price data is unavailable, record the failed deployment's commit SHA from GitHub or Vercel.
