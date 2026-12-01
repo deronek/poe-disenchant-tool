@@ -40,18 +40,18 @@ describe("CatalystInfo", () => {
       ),
     ).toBeTruthy();
     const cost = screen.getByText("Catalyst cost").nextElementSibling;
-    expect(cost?.textContent).toBe("20 × 0.4 = 8");
+    expect(cost?.textContent).toBe("20 × 0.4 ≈ 8");
     expect(cost?.querySelectorAll('img[alt="Chaos Orb"]')).toHaveLength(2);
     expect(screen.getByText(/Price is the raw trade listing/)).toBeTruthy();
     expect(screen.queryByText(/Dust \/ Gold/)).toBeNull();
   });
 
-  it("preserves price precision without synthesizing missing metadata", () => {
+  it("rounds prices without synthesizing missing metadata", () => {
     renderInfo({ id: "abrasive-catalyst", primaryValue: 0.1125 });
 
     expect(
       screen.getByText("Catalyst cost").nextElementSibling?.textContent,
-    ).toBe("20 × 0.1125 = 2.25");
+    ).toBe("20 × 0.11 ≈ 2.25");
     expect(screen.queryByText("Cheapest catalyst")).toBeNull();
     expect(screen.queryByText("Abrasive Catalyst")).toBeNull();
   });
@@ -62,7 +62,7 @@ describe("CatalystInfo", () => {
     expect(screen.getByText("Estimated cost")).toBeTruthy();
     expect(
       screen.getByText("Estimated cost").nextElementSibling?.textContent,
-    ).toBe("20 × 1 = 20");
+    ).toBe("20 × 1 ≈ 20");
     expect(screen.queryByText("Cheapest catalyst")).toBeNull();
   });
 });

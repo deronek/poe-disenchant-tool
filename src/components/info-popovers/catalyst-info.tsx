@@ -5,7 +5,7 @@ import { useLeagueSession } from "@/components/league-session-context";
 import { Separator } from "@/components/ui/separator";
 
 const numberFormatter = new Intl.NumberFormat("en", {
-  maximumFractionDigits: 4,
+  maximumFractionDigits: 2,
 });
 
 export function CatalystInfo() {
@@ -39,7 +39,7 @@ export function CatalystInfo() {
         </span>
         <span className="inline-flex items-center justify-end gap-1 font-medium whitespace-nowrap tabular-nums">
           {numberFormatter.format(20)} × {numberFormatter.format(unitPrice)}
-          <ChaosOrbIcon size={14} /> = {numberFormatter.format(totalPrice)}
+          <ChaosOrbIcon size={14} /> ≈ {numberFormatter.format(totalPrice)}
           <ChaosOrbIcon size={14} />
         </span>
       </div>
