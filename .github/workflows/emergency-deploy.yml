@@ -1,0 +1,115 @@
+name: Emergency deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Full SHA of the failed main deployment"
+        required: true
+      allow_unavailable_prerender:
+        description: "Allow the emergency outage prerender"
+        type: boolean
+        default: true
+        required: true
+      skip_domain:
+        description: "Keep production domains unassigned for manual promotion"
+        type: boolean
+        default: true
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emergency-production-deployment
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    name: Deploy emergency commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout requested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate commit
+        env:
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+        run: |
+          COMMIT_SHA="${COMMIT_SHA,,}"
+          if [[ ! "$COMMIT_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "Enter the full 40-character commit SHA."
+            exit 1
+          fi
+          if [[ "$(git rev-parse HEAD)" != "$COMMIT_SHA" ]]; then
+            echo "Checked-out commit does not match the requested SHA."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$COMMIT_SHA" origin/main; then
+            echo "The requested commit is not reachable from main."
+            exit 1
+          fi
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+
+      - name: Deploy to Vercel
+        env:
+          ALLOW_UNAVAILABLE_PRERENDER: ${{ inputs.allow_unavailable_prerender && '1' || '0' }}
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+          SKIP_DOMAIN: ${{ inputs.skip_domain }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [[ -z "$VERCEL_TOKEN" ]]; then
+            echo "Add VERCEL_TOKEN to the repository's GitHub Actions secrets."
+            exit 1
+          fi
+
+          COMMIT_SHA="${COMMIT_SHA,,}"
+          if [[ "$SKIP_DOMAIN" != "true" ]]; then
+            git fetch origin main
+            if [[ "$(git rev-parse origin/main)" != "$COMMIT_SHA" ]]; then
+              echo "Automatic production deployment requires main to point to the requested commit."
+              exit 1
+            fi
+          fi
+
+          deploy_args=(
+            deploy
+            --prod
+            --project poe-disenchant-tool
+            --scope deroneks-projects
+            --build-env "ALLOW_UNAVAILABLE_PRERENDER=${ALLOW_UNAVAILABLE_PRERENDER}"
+            --yes
+          )
+          if [[ "$SKIP_DOMAIN" == "true" ]]; then
+            deploy_args+=(--skip-domain)
+            next_step="Inspect the deployment, then promote it manually in Vercel."
+          else
+            next_step="Vercel assigns the production domains automatically after a successful build."
+          fi
+
+          deployment_url="$(pnpm dlx vercel@68.2.0 "${deploy_args[@]}")"
+
+          echo "Deployment URL: $deployment_url"
+          {
+            echo "## Emergency deployment"
+            echo
+            echo "- Commit: \`${COMMIT_SHA}\`"
+            echo "- Override: \`ALLOW_UNAVAILABLE_PRERENDER=${ALLOW_UNAVAILABLE_PRERENDER}\`"
+            echo "- Skip domain: \`${SKIP_DOMAIN}\`"
+            echo "- URL: ${deployment_url}"
+            echo
+            echo "$next_step"
+          } >> "$GITHUB_STEP_SUMMARY"
