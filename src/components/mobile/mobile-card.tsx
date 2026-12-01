@@ -226,7 +226,10 @@ function CatalystBadge() {
         </Badge>
       </PopoverTrigger>
 
-      <PopoverContent className="max-w-[280px] text-sm">
+      <PopoverContent
+        className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+        collisionPadding={16}
+      >
         <CatalystInfo />
       </PopoverContent>
     </Popover>

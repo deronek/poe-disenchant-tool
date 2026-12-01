@@ -38,9 +38,7 @@ export function DustInfo() {
         </div>
 
         <p className="text-muted-foreground space-y-1 text-xs leading-relaxed">
-          <span className="block">
-            • Dust scales 2:1 with quality — 20% quality → +40% dust
-          </span>
+          <span className="block">• 20% quality adds a +40% dust modifier</span>
           <span className="block">
             • Jewellery quality is considered using the cheapest catalyst on the
             market

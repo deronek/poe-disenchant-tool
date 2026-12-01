@@ -206,7 +206,10 @@ const CalculatedDustValueCell: AppColumnDef["cell"] =
               </span>
             </div>
           </TooltipTrigger>
-          <TooltipContent className="max-w-[290px]" variant="popover">
+          <TooltipContent
+            className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+            variant="popover"
+          >
             <CatalystInfo />
           </TooltipContent>
         </Tooltip>

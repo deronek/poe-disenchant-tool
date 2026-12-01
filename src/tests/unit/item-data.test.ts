@@ -98,6 +98,7 @@ describe("item data wide event logging", () => {
 
     await expect(getItems("standard")).resolves.toMatchObject({
       items: [expect.objectContaining({ name: "Known Item" })],
+      catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
     });
     expect(emitWideEvent).toHaveBeenCalledTimes(1);
     expect(consoleError).toHaveBeenCalledWith(

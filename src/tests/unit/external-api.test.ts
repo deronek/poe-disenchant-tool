@@ -385,6 +385,13 @@ describe("external API error handling", () => {
         status: 200,
         json: vi.fn().mockResolvedValue({
           lines: [{ id: "abrasive-catalyst", primaryValue: 2 }],
+          items: [
+            {
+              id: "abrasive-catalyst",
+              name: "Abrasive Catalyst",
+              image: "/gen/image/abrasive-catalyst.png",
+            },
+          ],
           core: { rates: {} },
         }),
       }),
@@ -394,7 +401,12 @@ describe("external API error handling", () => {
 
     const { data, context } = await getCurrencyData("standard");
 
-    expect(data.catalyst).toEqual({ id: "abrasive-catalyst", primaryValue: 2 });
+    expect(data.catalyst).toEqual({
+      id: "abrasive-catalyst",
+      primaryValue: 2,
+      name: "Abrasive Catalyst",
+      icon: "https://web.poecdn.com/gen/image/abrasive-catalyst.png",
+    });
     expect(data.divineRate).toBeNull();
     expect(context.fetch_failed).toBe(false);
     expect(context.status_code).toBe(200);

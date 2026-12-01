@@ -1,4 +1,5 @@
 import type { LogRecord } from "@/lib/axiom/server";
+import type { CatalystItem } from "@/lib/prices";
 import { unstable_cache } from "next/cache";
 import { after } from "next/server";
 
@@ -52,6 +53,7 @@ type ItemDataResult = {
   lastUpdated: number;
   lowStockThreshold: number;
   divinePriceThreshold: number | null;
+  catalyst: CatalystItem | null;
   dataStatus: ItemDataStatus;
 };
 
@@ -214,6 +216,7 @@ const buildItemDataResult = (
       lastUpdated,
       lowStockThreshold,
       divinePriceThreshold,
+      catalyst: currencyData.catalyst,
       dataStatus: {
         currency: {
           usedDefaultCatalystPrice,
