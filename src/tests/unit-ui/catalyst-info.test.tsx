@@ -46,6 +46,16 @@ describe("CatalystInfo", () => {
     expect(screen.queryByText(/Dust \/ Gold/)).toBeNull();
   });
 
+  it("preserves price precision without synthesizing missing metadata", () => {
+    renderInfo({ id: "abrasive-catalyst", primaryValue: 0.1125 });
+
+    expect(
+      screen.getByText("Catalyst cost").nextElementSibling?.textContent,
+    ).toBe("20 × 0.1125 = 2.25");
+    expect(screen.queryByText("Cheapest catalyst")).toBeNull();
+    expect(screen.queryByText("Abrasive Catalyst")).toBeNull();
+  });
+
   it("labels the fallback catalyst cost as estimated", () => {
     renderInfo(null);
 

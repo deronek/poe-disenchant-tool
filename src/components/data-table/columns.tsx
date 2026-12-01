@@ -185,34 +185,33 @@ const CalculatedDustValueCell: AppColumnDef["cell"] =
     const shouldCatalyst = row.original.shouldCatalyst;
     if (shouldCatalyst) {
       return (
-        <Tooltip>
-          <TooltipTrigger asChild className="ml-auto">
-            <div
-              className={
-                "flex w-full justify-between bg-radial from-purple-400/30 to-transparent to-80%"
-              }
+        <div className="flex w-full justify-between bg-radial from-purple-400/30 to-transparent to-80%">
+          <Tooltip>
+            <TooltipTrigger
+              className="shrink-0"
+              aria-label={`Catalyst recommendation details for ${row.original.name}`}
             >
               <CatalystIcon size={24} />
-              <span className="ml-auto inline-flex items-center gap-1">
-                <CompactNumberTooltip
-                  value={value}
-                  compactFormatter={compactFormatterGlobal}
-                  standardFormatter={standardFormatterGlobal}
-                />
-                <DustIcon />
-                <span className="text-muted-foreground w-6 text-left text-xs">
-                  ({qualityType})
-                </span>
-              </span>
-            </div>
-          </TooltipTrigger>
-          <TooltipContent
-            className="w-80 max-w-[calc(100vw-2rem)] text-sm"
-            variant="popover"
-          >
-            <CatalystInfo />
-          </TooltipContent>
-        </Tooltip>
+            </TooltipTrigger>
+            <TooltipContent
+              className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+              variant="popover"
+            >
+              <CatalystInfo />
+            </TooltipContent>
+          </Tooltip>
+          <span className="ml-auto inline-flex items-center gap-1">
+            <CompactNumberTooltip
+              value={value}
+              compactFormatter={compactFormatterGlobal}
+              standardFormatter={standardFormatterGlobal}
+            />
+            <DustIcon />
+            <span className="text-muted-foreground w-6 text-left text-xs">
+              ({qualityType})
+            </span>
+          </span>
+        </div>
       );
     }
     return (

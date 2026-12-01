@@ -5,15 +5,8 @@ import { useLeagueSession } from "@/components/league-session-context";
 import { Separator } from "@/components/ui/separator";
 
 const numberFormatter = new Intl.NumberFormat("en", {
-  maximumFractionDigits: 2,
+  maximumFractionDigits: 4,
 });
-
-function formatCatalystName(id: string) {
-  return id
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
 
 export function CatalystInfo() {
   const { catalyst } = useLeagueSession();
@@ -32,14 +25,12 @@ export function CatalystInfo() {
       </p>
 
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-sm">
-        {catalyst && (
+        {catalyst?.name && catalyst.icon && (
           <>
             <span className="text-muted-foreground">Cheapest catalyst</span>
             <span className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium">
-              {catalyst.icon && <Icon src={catalyst.icon} size={20} />}
-              <span className="min-w-0">
-                {catalyst.name ?? formatCatalystName(catalyst.id)}
-              </span>
+              <Icon src={catalyst.icon} size={20} />
+              <span className="min-w-0">{catalyst.name}</span>
             </span>
           </>
         )}
