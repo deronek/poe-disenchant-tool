@@ -1,3 +1,5 @@
+"use client";
+
 import type { ItemDataStatus } from "@/lib/item-data";
 import type { AllowedUnique } from "@/lib/prices";
 import { AlertTriangle, Info, Orbit, TrendingDown } from "lucide-react";
@@ -73,9 +75,9 @@ function StatusPill({ children, content }: PillProps) {
 }
 
 const priceResourceLabels: Record<AllowedUnique, string> = {
-  UniqueWeapon: "Unique weapons",
-  UniqueArmour: "Unique armour",
-  UniqueAccessory: "Unique accessories",
+  UniqueWeapon: "weapons",
+  UniqueArmour: "armour",
+  UniqueAccessory: "accessories",
 };
 
 const getPartialPriceContent = ({
@@ -88,10 +90,9 @@ const getPartialPriceContent = ({
       <h4 className="text-sm font-semibold">Price Data Incomplete</h4>
     </div>
     <div className="flex flex-col gap-2">
-      <p className="leading-relaxed">Available items are still shown.</p>
       {failedResources.length > 0 && (
         <p className="leading-relaxed">
-          Failed resources:{" "}
+          Unavailable item groups:{" "}
           {failedResources
             .map((resource) => priceResourceLabels[resource])
             .join(", ")}
@@ -111,12 +112,12 @@ const getPartialPriceContent = ({
 const priceContent = (
   <div className="flex flex-col gap-3">
     <div className="flex items-center gap-2">
-      <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
+      <AlertTriangle className="size-4 text-red-600 dark:text-red-400" />
       <h4 className="text-sm font-semibold">Price Data Unavailable</h4>
     </div>
     <p className="leading-relaxed">
-      No usable prices are available. Reload after prices recover to see current
-      data.
+      No usable prices are available. Reload the page to check for updated
+      prices.
     </p>
   </div>
 );
@@ -171,8 +172,8 @@ export function CurrencyDataStatus({
   if (priceDataUnavailable) {
     return (
       <StatusPill content={priceContent}>
-        <AlertTriangle className="size-3.5 shrink-0 text-amber-600 dark:text-amber-500" />
-        <span className="text-sm text-amber-600 dark:text-amber-500">
+        <AlertTriangle className="size-3.5 shrink-0 text-red-600 dark:text-red-400" />
+        <span className="text-sm text-red-600 dark:text-red-400">
           Price data unavailable
         </span>
       </StatusPill>

@@ -88,7 +88,9 @@ describe("CurrencyDataStatus", () => {
     expect(screen.queryAllByText(PRICE_MESSAGE).length).toBeGreaterThan(0);
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
     openMobilePill(PRICE_MESSAGE);
-    expect(await screen.findByText(/Reload after prices recover/)).toBeTruthy();
+    expect(
+      await screen.findByText(/Reload the page to check for updated prices/),
+    ).toBeTruthy();
   });
 
   it("names failed price resources in the partial-data pill", async () => {
@@ -102,11 +104,9 @@ describe("CurrencyDataStatus", () => {
     openMobilePill(PARTIAL_PRICE_MESSAGE);
 
     expect(
-      await screen.findByText("Available items are still shown."),
+      await screen.findByText("Unavailable item groups: weapons, armour."),
     ).toBeTruthy();
-    expect(
-      screen.getByText("Failed resources: Unique weapons, Unique armour."),
-    ).toBeTruthy();
+    expect(screen.queryByText("Available items are still shown.")).toBeNull();
     expect(screen.queryByText(/malformed/)).toBeNull();
     expectStatusVisibility({
       currencyVisible: false,
@@ -122,11 +122,9 @@ describe("CurrencyDataStatus", () => {
 
     openMobilePill(PARTIAL_PRICE_MESSAGE);
 
-    expect(
-      await screen.findByText("Available items are still shown."),
-    ).toBeTruthy();
-    expect(screen.getByText("3 malformed rows skipped.")).toBeTruthy();
-    expect(screen.queryByText(/Failed resources:/)).toBeNull();
+    expect(await screen.findByText("3 malformed rows skipped.")).toBeTruthy();
+    expect(screen.queryByText("Available items are still shown.")).toBeNull();
+    expect(screen.queryByText(/Unavailable item groups:/)).toBeNull();
     expectStatusVisibility({
       currencyVisible: false,
       catalystVisible: false,
