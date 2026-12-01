@@ -44,6 +44,12 @@ export type ItemDataStatus = {
   };
 };
 
+export type CatalystPrice = {
+  primaryValue: number;
+  estimated: boolean;
+  details?: CatalystItem["details"];
+};
+
 type PriceDataResult = Awaited<ReturnType<typeof getPriceData>>;
 
 type CurrencyDataResult = Awaited<ReturnType<typeof getCurrencyData>>;
@@ -53,7 +59,7 @@ type ItemDataResult = {
   lastUpdated: number;
   lowStockThreshold: number;
   divinePriceThreshold: number | null;
-  catalyst: CatalystItem | null;
+  catalyst: CatalystPrice;
   dataStatus: ItemDataStatus;
 };
 
@@ -216,7 +222,11 @@ const buildItemDataResult = (
       lastUpdated,
       lowStockThreshold,
       divinePriceThreshold,
-      catalyst: currencyData.catalyst,
+      catalyst: {
+        primaryValue: catalystPrice,
+        estimated: usedDefaultCatalystPrice,
+        details: currencyData.catalyst?.details,
+      },
       dataStatus: {
         currency: {
           usedDefaultCatalystPrice,

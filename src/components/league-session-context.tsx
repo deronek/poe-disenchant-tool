@@ -1,13 +1,13 @@
 "use client";
 
+import type { CatalystPrice } from "@/lib/item-data";
 import type { League } from "@/lib/leagues";
-import type { CatalystItem } from "@/lib/prices";
 import * as React from "react";
 
 interface LeagueSessionContextValue {
   league: League;
   lowStockThreshold: number;
-  catalyst: CatalystItem | null;
+  catalyst: CatalystPrice;
 }
 
 const LeagueSessionContext =
@@ -16,7 +16,7 @@ const LeagueSessionContext =
 interface LeagueSessionProviderProps {
   league: League;
   lowStockThreshold: number;
-  catalyst: CatalystItem | null;
+  catalyst: CatalystPrice;
   children: React.ReactNode;
 }
 

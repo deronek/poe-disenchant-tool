@@ -1,8 +1,7 @@
 "use client";
 
-import type { Item } from "@/lib/item-data";
+import type { CatalystPrice, Item } from "@/lib/item-data";
 import type { League } from "@/lib/leagues";
-import type { CatalystItem } from "@/lib/prices";
 import type { ViewItem } from "@/lib/view-item";
 import * as React from "react";
 
@@ -21,7 +20,7 @@ interface SharedDataViewProps {
   league: League;
   lowStockThreshold: number;
   divinePriceThreshold: number | null;
-  catalyst: CatalystItem | null;
+  catalyst: CatalystPrice;
 }
 
 function EfficiencyDataView({

@@ -404,11 +404,41 @@ describe("external API error handling", () => {
     expect(data.catalyst).toEqual({
       id: "abrasive-catalyst",
       primaryValue: 2,
-      name: "Abrasive Catalyst",
-      icon: "https://web.poecdn.com/gen/image/abrasive-catalyst.png",
+      details: {
+        name: "Abrasive Catalyst",
+        icon: "https://web.poecdn.com/gen/image/abrasive-catalyst.png",
+      },
     });
     expect(data.divineRate).toBeNull();
     expect(context.fetch_failed).toBe(false);
     expect(context.status_code).toBe(200);
+  });
+
+  it("keeps valid currency prices when catalyst metadata is incomplete", async () => {
+    vi.resetModules();
+    vi.stubEnv("NODE_ENV", "production");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: vi.fn().mockResolvedValue({
+          lines: [{ id: "abrasive-catalyst", primaryValue: 2 }],
+          items: [{ id: "abrasive-catalyst", name: "Abrasive Catalyst" }],
+          core: { rates: { divine: 0.005 } },
+        }),
+      }),
+    );
+
+    const { getCurrencyData } = await import("@/lib/prices/currency");
+
+    const { data, context } = await getCurrencyData("standard");
+
+    expect(data).toEqual({
+      catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
+      divineRate: 0.005,
+    });
+    expect(context.fetch_failed).toBe(false);
   });
 });

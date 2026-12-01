@@ -1,11 +1,11 @@
-import type { CatalystItem } from "@/lib/prices";
+import type { CatalystPrice } from "@/lib/item-data";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CatalystInfo } from "@/components/info-popovers";
 import { LeagueSessionProvider } from "@/components/league-session-context";
 
-function renderInfo(catalyst: CatalystItem | null) {
+function renderInfo(catalyst: CatalystPrice) {
   return render(
     <LeagueSessionProvider
       league="standard"
@@ -22,10 +22,12 @@ describe("CatalystInfo", () => {
 
   it("shows the cheapest catalyst, its cost, and the raw price distinction", () => {
     const { container } = renderInfo({
-      id: "abrasive-catalyst",
       primaryValue: 0.4,
-      name: "Abrasive Catalyst",
-      icon: "https://example.com/abrasive-catalyst.png",
+      estimated: false,
+      details: {
+        name: "Abrasive Catalyst",
+        icon: "https://example.com/abrasive-catalyst.png",
+      },
     });
 
     expect(screen.getByText("Abrasive Catalyst")).toBeTruthy();
@@ -47,7 +49,7 @@ describe("CatalystInfo", () => {
   });
 
   it("rounds prices without synthesizing missing metadata", () => {
-    renderInfo({ id: "abrasive-catalyst", primaryValue: 0.1125 });
+    renderInfo({ primaryValue: 0.1125, estimated: false });
 
     expect(
       screen.getByText("Catalyst cost").nextElementSibling?.textContent,
@@ -57,7 +59,7 @@ describe("CatalystInfo", () => {
   });
 
   it("labels the fallback catalyst cost as estimated", () => {
-    renderInfo(null);
+    renderInfo({ primaryValue: 1, estimated: true });
 
     expect(screen.getByText("Estimated cost")).toBeTruthy();
     expect(

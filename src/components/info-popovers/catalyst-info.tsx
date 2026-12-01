@@ -10,7 +10,7 @@ const numberFormatter = new Intl.NumberFormat("en", {
 
 export function CatalystInfo() {
   const { catalyst } = useLeagueSession();
-  const unitPrice = catalyst?.primaryValue ?? 1;
+  const { primaryValue: unitPrice, estimated } = catalyst;
   const totalPrice = unitPrice * 20;
 
   return (
@@ -25,17 +25,17 @@ export function CatalystInfo() {
       </p>
 
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-sm">
-        {catalyst?.name && catalyst.icon && (
+        {catalyst.details && (
           <>
             <span className="text-muted-foreground">Cheapest catalyst</span>
             <span className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium">
-              <Icon src={catalyst.icon} size={20} />
-              <span className="min-w-0">{catalyst.name}</span>
+              <Icon src={catalyst.details.icon} size={20} />
+              <span className="min-w-0">{catalyst.details.name}</span>
             </span>
           </>
         )}
         <span className="text-muted-foreground">
-          {catalyst ? "Catalyst cost" : "Estimated cost"}
+          {estimated ? "Estimated cost" : "Catalyst cost"}
         </span>
         <span className="inline-flex items-center justify-end gap-1 font-medium whitespace-nowrap tabular-nums">
           {numberFormatter.format(20)} × {numberFormatter.format(unitPrice)}

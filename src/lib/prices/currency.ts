@@ -35,7 +35,7 @@ const CurrencyCoreSchema = z.object({
 
 const CurrencyOverviewResponseSchema = z.object({
   lines: z.optional(z.array(CurrencyLineSchema)),
-  items: z.optional(z.array(CurrencyItemSchema)),
+  items: z.optional(z.array(z.unknown())),
   core: z.optional(CurrencyCoreSchema),
 });
 
@@ -47,8 +47,10 @@ export type CurrencyOverviewResponse = z.infer<
 export type CatalystItem = {
   id: string;
   primaryValue: number;
-  name?: string;
-  icon?: string;
+  details?: {
+    name: string;
+    icon: string;
+  };
 };
 
 export type CurrencyData = {
@@ -177,9 +179,6 @@ const processCurrencyData = (
   // Get cheapest catalyst
   let catalyst: CatalystItem | null = null;
   if (currencyData.lines) {
-    const itemDetails = new Map(
-      (currencyData.items ?? []).map((item) => [item.id, item]),
-    );
     const catalystItems = currencyData.lines
       .filter(
         (line) =>
@@ -187,23 +186,29 @@ const processCurrencyData = (
           line.id.toLowerCase() !== "tainted-catalyst",
       )
       .filter((line) => line.primaryValue != null)
-      .map((line) => {
-        const details = itemDetails.get(line.id);
-        return {
-          id: line.id,
-          primaryValue: line.primaryValue!,
-          ...(details && {
-            name: details.name,
-            icon: `https://web.poecdn.com${details.image}`,
-          }),
-        };
-      });
+      .map((line) => ({
+        id: line.id,
+        primaryValue: line.primaryValue!,
+      }));
 
     const validItems = catalystItems.filter((i) => i.primaryValue !== 0);
     if (validItems.length > 0) {
-      catalyst = validItems.reduce((min, item) =>
+      const cheapestCatalyst = validItems.reduce((min, item) =>
         item.primaryValue < min.primaryValue ? item : min,
       );
+      catalyst = cheapestCatalyst;
+
+      const details = currencyData.items
+        ?.map((item) => CurrencyItemSchema.safeParse(item))
+        .find(
+          (result) => result.success && result.data.id === cheapestCatalyst.id,
+        );
+      if (details?.success) {
+        catalyst.details = {
+          name: details.data.name,
+          icon: `https://web.poecdn.com${details.data.image}`,
+        };
+      }
     }
   }
 
@@ -226,8 +231,10 @@ const uncached__getCurrencyData = async (
         catalyst: {
           id: "abrasive-catalyst",
           primaryValue: 1,
-          name: "Abrasive Catalyst",
-          icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ2F0YWx5c3RzL0FicmFzaXZlQ2F0YWx5c3QiLCJzY2FsZSI6MX1d/aca49c3cc0/AbrasiveCatalyst.png",
+          details: {
+            name: "Abrasive Catalyst",
+            icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ2F0YWx5c3RzL0FicmFzaXZlQ2F0YWx5c3QiLCJzY2FsZSI6MX1d/aca49c3cc0/AbrasiveCatalyst.png",
+          },
         },
         divineRate: 0.005, // 200 chaos per divine
       },

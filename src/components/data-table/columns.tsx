@@ -38,6 +38,7 @@ import { COLUMN_IDS } from "@/lib/column-ids";
 import { EFFICIENCY_MODES } from "@/lib/efficiency";
 import { rangeFilterFn } from "@/lib/filters";
 import { useRowSelected } from "@/lib/use-row-selected";
+import { cn } from "@/lib/utils";
 
 const DustValueHeader: ColumnDefTemplate<AppHeaderContext> = React.memo(
   function DustValueHeaderComponent() {
@@ -183,9 +184,15 @@ const CalculatedDustValueCell: AppColumnDef["cell"] =
     const value = row.getValue(COLUMN_IDS.CALCULATED_DUST_VALUE) as number;
     const qualityType = row.original.qualityType;
     const shouldCatalyst = row.original.shouldCatalyst;
-    if (shouldCatalyst) {
-      return (
-        <div className="flex w-full justify-between bg-radial from-purple-400/30 to-transparent to-80%">
+    return (
+      <div
+        className={cn(
+          "flex w-full justify-between",
+          shouldCatalyst &&
+            "bg-radial from-purple-400/30 to-transparent to-80%",
+        )}
+      >
+        {shouldCatalyst && (
           <Tooltip>
             <TooltipTrigger
               className="shrink-0"
@@ -200,22 +207,7 @@ const CalculatedDustValueCell: AppColumnDef["cell"] =
               <CatalystInfo />
             </TooltipContent>
           </Tooltip>
-          <span className="ml-auto inline-flex items-center gap-1">
-            <CompactNumberTooltip
-              value={value}
-              compactFormatter={compactFormatterGlobal}
-              standardFormatter={standardFormatterGlobal}
-            />
-            <DustIcon />
-            <span className="text-muted-foreground w-6 text-left text-xs">
-              ({qualityType})
-            </span>
-          </span>
-        </div>
-      );
-    }
-    return (
-      <div className={"flex w-full justify-between"}>
+        )}
         <span className="ml-auto inline-flex items-center gap-1">
           <CompactNumberTooltip
             value={value}
