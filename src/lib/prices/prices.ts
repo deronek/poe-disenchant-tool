@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import type { AllowedUnique } from "./allowed-types";
 import { getLeagueApiName, League } from "../leagues";
-import { isDevelopment } from "../utils-server";
+import { isDevelopment, isUnavailablePrerenderAllowed } from "../utils-server";
 import { allowedUniqueTypes } from "./allowed-types";
 import {
   createExternalApiError,
@@ -127,12 +127,14 @@ type PriceTypeData = {
 
 type PriceTypeResult =
   | {
+      type: AllowedUnique;
       ok: true;
       data: PriceTypeData;
       statusCode?: number;
       attemptCount: number;
     }
   | {
+      type: AllowedUnique;
       ok: false;
       error: ExternalApiError;
       data?: PriceTypeData;
@@ -202,6 +204,25 @@ const createPriceFetchError = ({
   });
 };
 
+const createInvalidPriceLinesError = ({
+  type,
+  league,
+  invalidLineCount,
+  status,
+}: {
+  type: AllowedUnique;
+  league: League;
+  invalidLineCount: number;
+  status?: number;
+}) =>
+  createPriceFetchError({
+    league,
+    resource: type,
+    kind: "schema",
+    status,
+    message: `Skipped ${invalidLineCount} invalid ${type} price lines for ${getLeagueApiName(league)}`,
+  });
+
 const parsePriceLines = (
   type: AllowedUnique,
   lines: unknown[],
@@ -268,22 +289,32 @@ const toParsedPriceTypeResult = ({
   statusCode?: number;
   attemptCount: number;
 }): PriceTypeResult => {
-  if (data.items.length === 0 && data.diagnostics.invalidLineCount > 0) {
+  if (data.items.length === 0) {
+    const { invalidLineCount } = data.diagnostics;
     return {
+      type,
       ok: false,
-      error: createPriceFetchError({
-        league,
-        resource: type,
-        kind: "schema",
-        status: statusCode,
-        message: `Skipped ${data.diagnostics.invalidLineCount} invalid ${type} price lines for ${getLeagueApiName(league)}`,
-      }),
+      error:
+        invalidLineCount > 0
+          ? createInvalidPriceLinesError({
+              type,
+              league,
+              invalidLineCount,
+              status: statusCode,
+            })
+          : createPriceFetchError({
+              league,
+              resource: type,
+              kind: "empty-data",
+              status: statusCode,
+              message: `No usable ${type} price lines returned for ${getLeagueApiName(league)}`,
+            }),
       data,
       attemptCount,
     };
   }
 
-  return { ok: true, data, statusCode, attemptCount };
+  return { type, ok: true, data, statusCode, attemptCount };
 };
 
 const getProductionDataForType = async (
@@ -292,87 +323,32 @@ const getProductionDataForType = async (
   leagueApiName: string,
 ): Promise<PriceTypeResult> => {
   const url = `https://poe.ninja/poe1/api/economy/stash/current/item/overview?type=${encodeURIComponent(type)}&league=${encodeURIComponent(leagueApiName)}`;
-  const fetchResult = await fetchExternalApiJson(url, {
+  const result = await fetchExternalApiJson(url, {
+    schema: ItemOverviewResponseSchema,
     headers: {
       "User-Agent": USER_AGENT,
     },
     attempts: FETCH_ATTEMPTS,
+    source: "prices",
+    league,
+    resource: type,
+    name: `${type} prices`,
   });
-  const { attemptCount } = fetchResult;
+  const { attemptCount } = result;
 
-  if (!fetchResult.ok) {
-    const status = fetchResult.response?.status;
-
-    if (fetchResult.kind === "http") {
-      const { response } = fetchResult;
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "http",
-          status,
-          message: `Failed to fetch ${type} prices for ${leagueApiName}: ${response.status} ${response.statusText}`,
-        }),
-        attemptCount,
-      };
-    }
-
-    if (fetchResult.kind === "json") {
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "schema",
-          status,
-          message: `Malformed JSON for ${type} prices payload for ${leagueApiName}`,
-          cause: fetchResult.error,
-        }),
-        attemptCount,
-      };
-    }
-
-    return {
-      ok: false,
-      error: createPriceFetchError({
-        league,
-        resource: type,
-        kind: "network",
-        status,
-        message: `Failed to fetch ${type} prices for ${leagueApiName}`,
-        cause: fetchResult.error,
-      }),
-      attemptCount,
-    };
+  if (!result.ok) {
+    return { type, ok: false, error: result.error, attemptCount };
   }
 
-  const { response } = fetchResult;
-  const data = ItemOverviewResponseSchema.safeParse(fetchResult.data);
-
-  if (!data.success) {
+  if (!result.data.lines) {
     return {
-      ok: false,
-      error: createPriceFetchError({
-        league,
-        resource: type,
-        kind: "schema",
-        status: response.status,
-        message: `Invalid ${type} prices payload for ${leagueApiName}`,
-        cause: data.error,
-      }),
-      attemptCount,
-    };
-  }
-
-  if (!data.data.lines) {
-    return {
+      type,
       ok: false,
       error: createPriceFetchError({
         league,
         resource: type,
         kind: "empty-data",
-        status: response.status,
+        status: result.statusCode,
         message: `No ${type} price lines returned for ${leagueApiName}`,
       }),
       attemptCount,
@@ -382,8 +358,8 @@ const getProductionDataForType = async (
   return toParsedPriceTypeResult({
     type,
     league,
-    data: parsePriceLines(type, data.data.lines),
-    statusCode: response.status,
+    data: parsePriceLines(type, result.data.lines),
+    statusCode: result.statusCode,
     attemptCount,
   });
 };
@@ -429,8 +405,8 @@ const buildPriceFetchContext = ({
   let invalidLineCount = 0;
   let missingItemTypeCount = 0;
 
-  for (const [index, result] of results.entries()) {
-    const type = allowedUniqueTypes[index];
+  for (const result of results) {
+    const type = result.type;
     const diagnostics = result.data?.diagnostics;
     const statusCode = result.ok ? result.statusCode : result.error.status;
 
@@ -478,7 +454,7 @@ const buildPriceFetchContext = ({
 
   return {
     source: "poe.ninja",
-    types_requested: [...allowedUniqueTypes],
+    types_requested: results.map((result) => result.type),
     types_completed: typesCompleted,
     resources_failed: resourcesFailed,
     line_counts_by_resource: lineCountsByResource,
@@ -530,27 +506,28 @@ const toPublicItems = (items: InternalItem[]): Item[] => {
   );
 };
 
+const combinePriceData = (
+  results: readonly PriceTypeResult[],
+): PriceDataResult => {
+  const combinedItems = results.flatMap((result) =>
+    result.ok ? result.data.items : [],
+  );
+  const items = toPublicItems(combinedItems);
+
+  return {
+    items,
+    context: buildPriceFetchContext({ results, itemCount: items.length }),
+  };
+};
+
 const getDevelopmentPriceData = async (
   league: League,
 ): Promise<PriceDataResult> => {
-  const allTypes = allowedUniqueTypes as readonly AllowedUnique[];
-  const allItems = await Promise.all(
-    allTypes.map((type) => getDevDataForType(type, league)),
+  const results = await Promise.all(
+    allowedUniqueTypes.map((type) => getDevDataForType(type, league)),
   );
 
-  const combinedItems = allItems.flatMap((result) =>
-    result.ok ? result.data.items : [],
-  );
-  const publicItems = toPublicItems(combinedItems);
-  const context = buildPriceFetchContext({
-    results: allItems,
-    itemCount: publicItems.length,
-  });
-
-  return {
-    items: publicItems,
-    context,
-  };
+  return combinePriceData(results);
 };
 
 /**
@@ -707,6 +684,29 @@ export const dedupeCheapestVariants = (
   return result;
 };
 
+const getPriceDataError = (
+  results: readonly PriceTypeResult[],
+  league: League,
+): ExternalApiError | undefined => {
+  const failedResult = results.find(
+    (result): result is Extract<PriceTypeResult, { ok: false }> => !result.ok,
+  );
+  if (failedResult) return failedResult.error;
+
+  const invalidResult = results.find(
+    (result): result is Extract<PriceTypeResult, { ok: true }> =>
+      result.ok && result.data.diagnostics.invalidLineCount > 0,
+  );
+  if (!invalidResult) return undefined;
+
+  return createInvalidPriceLinesError({
+    type: invalidResult.type,
+    league,
+    invalidLineCount: invalidResult.data.diagnostics.invalidLineCount,
+    status: invalidResult.statusCode,
+  });
+};
+
 const uncached__getPriceData = async (
   league: League,
 ): Promise<PriceDataResult> => {
@@ -715,43 +715,31 @@ const uncached__getPriceData = async (
   }
 
   const leagueApiName = getLeagueApiName(league);
-  const allTypes = allowedUniqueTypes as readonly AllowedUnique[];
-  const allItems = await Promise.all(
-    allTypes.map((type) =>
+  const results = await Promise.all(
+    allowedUniqueTypes.map((type) =>
       getProductionDataForType(type, league, leagueApiName),
     ),
   );
+  const data = combinePriceData(results);
+  const error = getPriceDataError(results, league);
 
-  const failures = allItems.filter(
-    (result): result is Extract<PriceTypeResult, { ok: false }> => !result.ok,
-  );
+  if (error && !isUnavailablePrerenderAllowed) {
+    throw withAggregatePriceContext(error, data.context);
+  }
 
-  const combinedItems = allItems.flatMap((result) =>
-    result.ok ? result.data.items : [],
-  );
-
-  const publicItems = toPublicItems(combinedItems);
-  const context = buildPriceFetchContext({
-    results: allItems,
-    itemCount: publicItems.length,
-  });
-
-  if (publicItems.length === 0) {
-    const error =
-      failures[0]?.error ??
+  if (data.items.length === 0) {
+    const emptyDataError =
+      error ??
       createPriceFetchError({
         league,
         resource: "all-types",
         kind: "empty-data",
         message: `Price fetch completed with zero items for ${leagueApiName}`,
       });
-    throw withAggregatePriceContext(error, context);
+    throw withAggregatePriceContext(emptyDataError, data.context);
   }
 
-  return {
-    items: publicItems,
-    context,
-  };
+  return data;
 };
 
 export const getPriceData = uncached__getPriceData;

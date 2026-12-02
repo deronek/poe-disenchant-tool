@@ -13,7 +13,6 @@ import {
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
-import { createCurrencyDataFallback } from "@/lib/prices/currency";
 import { ExternalApiError } from "@/lib/prices/external-api";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 
@@ -339,13 +338,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
   const startedAt = Date.now();
   const [priceResult, currencyResult] = await Promise.allSettled([
     getPriceData(league),
-    getCurrencyData(league).catch((error: unknown) => {
-      if (error instanceof ExternalApiError && error.source === "currency") {
-        return createCurrencyDataFallback(error);
-      }
-
-      throw error;
-    }),
+    getCurrencyData(league),
   ]);
   const fetchContext = createItemDataFetchContext(priceResult, currencyResult);
   let stats: ItemDataBuildStats | undefined;

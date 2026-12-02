@@ -119,12 +119,12 @@ describe("external API error handling", () => {
 
       await expect(getPriceData("standard")).rejects.toMatchObject({
         name: "ExternalApiError",
-        resource: "all-types",
+        resource: "UniqueWeapon",
         kind: "empty-data",
         context: {
           prices: {
-            resources_failed: [],
-            types_completed: [...resources],
+            resources_failed: [...resources],
+            types_completed: [],
             invalid_line_count: 0,
             invalid_line_samples: [],
             missing_item_type_count: 0,
@@ -137,7 +137,7 @@ describe("external API error handling", () => {
   );
 
   it.each(["phase-production-server", "phase-production-build"])(
-    "returns partial data with aggregate failure context during %s",
+    "throws when any resource fails during %s",
     async (phase) => {
       stubPriceFetch((resource) =>
         resource === "UniqueArmour"
@@ -146,45 +146,94 @@ describe("external API error handling", () => {
       );
       const { getPriceData } = await loadPrices("production", phase);
 
-      await expect(getPriceData("standard")).resolves.toMatchObject({
-        items: expect.arrayContaining([
-          expect.objectContaining({ name: "UniqueWeapon Item" }),
-          expect.objectContaining({ name: "UniqueAccessory Item" }),
-        ]),
+      await expect(getPriceData("standard")).rejects.toMatchObject({
+        resource: "UniqueArmour",
+        kind: "http",
         context: {
-          types_completed: ["UniqueWeapon", "UniqueAccessory"],
-          resources_failed: ["UniqueArmour"],
-          line_counts_by_resource: {
-            UniqueWeapon: 1,
-            UniqueArmour: 0,
-            UniqueAccessory: 1,
+          prices: {
+            types_completed: ["UniqueWeapon", "UniqueAccessory"],
+            resources_failed: ["UniqueArmour"],
+            item_count: 2,
           },
-          status_codes_by_resource: {
-            UniqueWeapon: 200,
-            UniqueArmour: 400,
-            UniqueAccessory: 200,
-          },
-          errors_by_resource: {
-            UniqueArmour: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueArmour",
-              kind: "http",
-              status_code: 400,
-            },
-          },
-          attempt_counts_by_resource: {
-            UniqueWeapon: 1,
-            UniqueArmour: 1,
-            UniqueAccessory: 1,
-          },
-          item_count: 2,
         },
       });
     },
   );
 
-  it("keeps valid rows and records raw diagnostics with original indexes", async () => {
+  it("returns partial data with failure context during an emergency build", async () => {
+    stubPriceFetch((resource) =>
+      resource === "UniqueArmour"
+        ? jsonResponse({}, 400)
+        : linesResponse([validLine(`${resource} Item`)]),
+    );
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
+
+    await expect(getPriceData("standard")).resolves.toMatchObject({
+      items: expect.arrayContaining([
+        expect.objectContaining({ name: "UniqueWeapon Item" }),
+        expect.objectContaining({ name: "UniqueAccessory Item" }),
+      ]),
+      context: {
+        types_completed: ["UniqueWeapon", "UniqueAccessory"],
+        resources_failed: ["UniqueArmour"],
+        line_counts_by_resource: {
+          UniqueWeapon: 1,
+          UniqueArmour: 0,
+          UniqueAccessory: 1,
+        },
+        status_codes_by_resource: {
+          UniqueWeapon: 200,
+          UniqueArmour: 400,
+          UniqueAccessory: 200,
+        },
+        errors_by_resource: {
+          UniqueArmour: {
+            source: "prices",
+            league: "standard",
+            resource: "UniqueArmour",
+            kind: "http",
+            status_code: 400,
+          },
+        },
+        attempt_counts_by_resource: {
+          UniqueWeapon: 1,
+          UniqueArmour: 1,
+          UniqueAccessory: 1,
+        },
+        item_count: 2,
+      },
+    });
+  });
+
+  it.each(["phase-production-server", "phase-production-build"])(
+    "throws when any row is malformed during %s",
+    async (phase) => {
+      stubPriceFetch((resource) =>
+        resource === "UniqueWeapon"
+          ? linesResponse([validLine("Survivor"), { bad: "payload" }])
+          : linesResponse([validLine(`${resource} Item`)]),
+      );
+      const { getPriceData } = await loadPrices("production", phase);
+
+      await expect(getPriceData("standard")).rejects.toMatchObject({
+        resource: "UniqueWeapon",
+        kind: "schema",
+        context: {
+          prices: {
+            invalid_line_count: 1,
+            resources_failed: [],
+            item_count: 3,
+          },
+        },
+      });
+    },
+  );
+
+  it("keeps valid rows and raw diagnostics during an emergency build", async () => {
     const invalidPayload = { name: "Broken", chaosValue: "not-a-number" };
     const fetch = stubPriceFetch((resource) => {
       if (resource !== "UniqueWeapon") {
@@ -199,7 +248,11 @@ describe("external API error handling", () => {
         missingItemTypeLine("Missing Two"),
       ]);
     });
-    const { getPriceData } = await loadPrices();
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
 
     const result = await getPriceData("standard");
 
@@ -262,7 +315,7 @@ describe("external API error handling", () => {
     expect(fetch).toHaveBeenCalledTimes(3);
   });
 
-  it("counts every invalid row and keeps ten samples per resource", async () => {
+  it("counts every invalid row during an emergency build", async () => {
     const invalidRows = Array.from({ length: 12 }, (_, index) => ({
       name: `Invalid ${index}`,
     }));
@@ -273,7 +326,11 @@ describe("external API error handling", () => {
         missingItemTypeLine(`${resource} Missing`),
       ]),
     );
-    const { getPriceData } = await loadPrices();
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
 
     const result = await getPriceData("standard");
 
@@ -299,13 +356,17 @@ describe("external API error handling", () => {
     expect(result.context.errors_by_resource).toEqual({});
   });
 
-  it("fails an all-invalid resource without retrying row-level schema failures", async () => {
+  it("allows an all-invalid resource during an emergency build without retrying", async () => {
     const fetch = stubPriceFetch((resource) =>
       resource === "UniqueWeapon"
         ? linesResponse([{ bad: "payload" }, null])
         : linesResponse([validLine(`${resource} Item`)]),
     );
-    const { getPriceData } = await loadPrices();
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
 
     const result = await getPriceData("standard");
 
@@ -349,6 +410,31 @@ describe("external API error handling", () => {
     expect(fetch).toHaveBeenCalledTimes(3);
   });
 
+  it("marks a resource with no usable rows as failed during an emergency build", async () => {
+    stubPriceFetch((resource) =>
+      resource === "UniqueWeapon"
+        ? linesResponse([missingItemTypeLine("Missing Weapon Type")])
+        : linesResponse([validLine(`${resource} Item`)]),
+    );
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
+
+    const result = await getPriceData("standard");
+
+    expect(result.items).toHaveLength(2);
+    expect(result.context).toMatchObject({
+      types_completed: ["UniqueArmour", "UniqueAccessory"],
+      resources_failed: ["UniqueWeapon"],
+      missing_item_type_count: 1,
+      errors_by_resource: {
+        UniqueWeapon: { kind: "empty-data", status_code: 200 },
+      },
+    });
+  });
+
   it("throws with complete diagnostics when no items are usable", async () => {
     const invalidPayload = { bad: "weapon" };
     stubPriceFetch((resource) => {
@@ -377,8 +463,8 @@ describe("external API error handling", () => {
     const context = (error as { context: { prices: PriceFetchContext } })
       .context.prices;
     expect(context).toMatchObject({
-      types_completed: ["UniqueArmour"],
-      resources_failed: ["UniqueWeapon", "UniqueAccessory"],
+      types_completed: [],
+      resources_failed: [...resources],
       invalid_line_count: 2,
       invalid_line_counts_by_resource: {
         UniqueWeapon: 1,
@@ -594,7 +680,7 @@ describe("external API error handling", () => {
     expect(fetch).toHaveBeenCalledTimes(4);
   });
 
-  it("degrades a resource after its final response-body timeout", async () => {
+  it("keeps emergency partial data after a final response-body timeout", async () => {
     const fetch = stubPriceFetch((resource) => {
       if (resource === "UniqueWeapon") {
         return {
@@ -609,7 +695,11 @@ describe("external API error handling", () => {
       }
       return linesResponse([validLine(`${resource} Item`)]);
     });
-    const { getPriceData } = await loadPrices();
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
     vi.useFakeTimers();
 
     const promise = getPriceData("standard");
@@ -630,14 +720,18 @@ describe("external API error handling", () => {
     expect(fetch).toHaveBeenCalledTimes(4);
   });
 
-  it("keeps partial data when the final timeout fails one resource", async () => {
+  it("keeps emergency partial data when the final fetch times out", async () => {
     const fetch = stubPriceFetch((resource) => {
       if (resource === "UniqueWeapon") {
         throw new DOMException("The operation timed out", "TimeoutError");
       }
       return linesResponse([validLine(`${resource} Item`)]);
     });
-    const { getPriceData } = await loadPrices();
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
+    const { getPriceData } = await loadPrices(
+      "production",
+      "phase-production-build",
+    );
     vi.useFakeTimers();
 
     const promise = getPriceData("standard");

@@ -23,8 +23,9 @@ function renderStatus({
   return render(
     <CurrencyDataStatus
       status={{ usedDefaultCatalystPrice, usedDefaultDivineRate }}
-      priceStatus={priceStatus}
-      priceDataUnavailable={priceDataUnavailable}
+      priceStatus={
+        priceDataUnavailable ? { state: "unavailable" } : priceStatus
+      }
     />,
   );
 }

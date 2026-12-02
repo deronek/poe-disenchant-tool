@@ -261,7 +261,9 @@ describe("item data wide event logging", () => {
     );
   });
 
-  it("returns partial item data and emits a degraded event with resource errors", async () => {
+  it("returns emergency partial item data and emits a degraded event", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     vi.doMock("@/lib/prices", () => ({
       getPriceData: vi.fn().mockResolvedValue({
         items: [
@@ -340,7 +342,9 @@ describe("item data wide event logging", () => {
     );
   });
 
-  it("keeps price diagnostics in the wide event and exposes only display-safe status", async () => {
+  it("keeps emergency price diagnostics in the wide event and exposes display-safe status", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     const priceContext = {
       source: "poe.ninja",
       types_requested: ["UniqueWeapon"],
@@ -511,17 +515,7 @@ describe("item data wide event logging", () => {
     );
   });
 
-  it("normalizes rejected currency errors and returns priced items with both fallbacks", async () => {
-    const { ExternalApiError } = await import("@/lib/prices/external-api");
-    const currencyError = new ExternalApiError({
-      source: "currency",
-      league: "standard",
-      resource: "Currency",
-      kind: "http",
-      message: "currency down",
-      status: 503,
-    });
-
+  it("returns priced items with fulfilled currency fallbacks", async () => {
     vi.doMock("@/lib/prices", () => ({
       getPriceData: vi.fn().mockResolvedValue({
         items: [
@@ -543,7 +537,17 @@ describe("item data wide event logging", () => {
           item_count: 1,
         },
       }),
-      getCurrencyData: vi.fn().mockRejectedValue(currencyError),
+      getCurrencyData: vi.fn().mockResolvedValue({
+        data: { catalyst: null, divineRate: null },
+        context: {
+          source: "poe.ninja",
+          status_code: 503,
+          fetch_failed: true,
+          has_catalyst: false,
+          has_divine_rate: false,
+          error: { message: "currency down" },
+        },
+      }),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -747,17 +751,18 @@ describe("item data wide event logging", () => {
         },
       },
     });
-    const currencyError = new ExternalApiError({
-      source: "currency",
-      league: "standard",
-      resource: "Currency",
-      kind: "network",
-      message: "currency down",
-    });
-
     vi.doMock("@/lib/prices", () => ({
       getPriceData: vi.fn().mockRejectedValue(priceError),
-      getCurrencyData: vi.fn().mockRejectedValue(currencyError),
+      getCurrencyData: vi.fn().mockResolvedValue({
+        data: { catalyst: null, divineRate: null },
+        context: {
+          source: "poe.ninja",
+          fetch_failed: true,
+          has_catalyst: false,
+          has_divine_rate: false,
+          error: { message: "currency down" },
+        },
+      }),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");

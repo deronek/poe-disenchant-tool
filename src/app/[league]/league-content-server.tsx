@@ -7,7 +7,7 @@ import { GITHUB_AUTHOR_NAME, GITHUB_AUTHOR_URL } from "@/lib/github";
 import { getItems } from "@/lib/item-data";
 import { getLeagueDatePublished, getLeagueName, League } from "@/lib/leagues";
 import { ExternalApiError } from "@/lib/prices/external-api";
-import { isBuildTime } from "@/lib/utils-server";
+import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 
 interface LeagueContentServerProps {
   league: League;
@@ -24,11 +24,7 @@ export default async function LeagueContentServer({
   try {
     itemData = await getItems(league);
   } catch (error) {
-    if (
-      isBuildTime &&
-      process.env.ALLOW_UNAVAILABLE_PRERENDER === "1" &&
-      isPriceDataUnavailableError(error)
-    ) {
+    if (isUnavailablePrerenderAllowed && isPriceDataUnavailableError(error)) {
       return <PriceDataUnavailable league={league} />;
     }
 

@@ -7,13 +7,7 @@ export function PriceDataUnavailable({ league }: { league: League }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="font-italic text-muted-foreground inline-flex flex-wrap items-center gap-x-2 text-sm">
-        <CurrencyDataStatus
-          status={{
-            usedDefaultCatalystPrice: false,
-            usedDefaultDivineRate: false,
-          }}
-          priceDataUnavailable
-        />
+        <CurrencyDataStatus priceStatus={{ state: "unavailable" }} />
       </div>
       <section className="py-1">
         <SharedDataView

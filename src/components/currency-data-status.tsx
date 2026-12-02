@@ -17,9 +17,8 @@ import {
 } from "@/components/ui/tooltip";
 
 type CurrencyDataStatusProps = {
-  status: ItemDataStatus["currency"];
-  priceStatus?: ItemDataStatus["prices"];
-  priceDataUnavailable?: boolean;
+  status?: ItemDataStatus["currency"];
+  priceStatus: ItemDataStatus["prices"] | { state: "unavailable" };
 };
 
 type PillDefinition = {
@@ -160,16 +159,8 @@ const catalystContent = (
 export function CurrencyDataStatus({
   status,
   priceStatus,
-  priceDataUnavailable = false,
 }: CurrencyDataStatusProps) {
-  const priceDegraded =
-    priceStatus !== undefined &&
-    (priceStatus.failedResources.length > 0 ||
-      priceStatus.invalidLineCount > 0);
-  const catalystDegraded = status.usedDefaultCatalystPrice;
-  const currencyDegraded = status.usedDefaultDivineRate;
-
-  if (priceDataUnavailable) {
+  if ("state" in priceStatus) {
     return (
       <StatusPill content={priceContent}>
         <AlertTriangle className="size-3.5 shrink-0 text-red-600 dark:text-red-400" />
@@ -179,6 +170,11 @@ export function CurrencyDataStatus({
       </StatusPill>
     );
   }
+
+  const priceDegraded =
+    priceStatus.failedResources.length > 0 || priceStatus.invalidLineCount > 0;
+  const catalystDegraded = status?.usedDefaultCatalystPrice === true;
+  const currencyDegraded = status?.usedDefaultDivineRate === true;
 
   if (!priceDegraded && !catalystDegraded && !currencyDegraded) {
     return null;

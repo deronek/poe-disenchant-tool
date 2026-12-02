@@ -4,8 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const { getItemsMock } = vi.hoisted(() => ({ getItemsMock: vi.fn() }));
 
 vi.mock("@/lib/utils-server", () => ({
-  get isBuildTime() {
-    return process.env.NEXT_PHASE === "phase-production-build";
+  get isUnavailablePrerenderAllowed() {
+    return (
+      process.env.NEXT_PHASE === "phase-production-build" &&
+      process.env.ALLOW_UNAVAILABLE_PRERENDER === "1"
+    );
   },
 }));
 vi.mock("@/lib/item-data", () => ({ getItems: getItemsMock }));
@@ -14,22 +17,18 @@ vi.mock("@/components/last-updated", () => ({
 }));
 vi.mock("@/components/currency-data-status", () => ({
   CurrencyDataStatus: ({
-    priceDataUnavailable,
     priceStatus,
   }: {
-    priceDataUnavailable?: boolean;
-    priceStatus?: {
-      failedResources: unknown[];
-      invalidLineCount: number;
-    };
+    priceStatus:
+      | { failedResources: unknown[]; invalidLineCount: number }
+      | { state: "unavailable" };
   }) => {
-    if (priceDataUnavailable) {
+    if ("state" in priceStatus) {
       return <div>Price data unavailable</div>;
     }
 
-    return priceStatus !== undefined &&
-      (priceStatus.failedResources.length > 0 ||
-        priceStatus.invalidLineCount > 0) ? (
+    return priceStatus.failedResources.length > 0 ||
+      priceStatus.invalidLineCount > 0 ? (
       <div>Price data incomplete</div>
     ) : null;
   },
@@ -145,8 +144,9 @@ describe("LeagueContentServer emergency prerender", () => {
     );
   });
 
-  it("retains metadata and available items for a successful partial response", async () => {
+  it("retains metadata and available items for an emergency partial response", async () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     const lastUpdated = Date.parse("2026-01-02T03:04:05.000Z");
     getItemsMock.mockResolvedValue({
       items: [{}],
