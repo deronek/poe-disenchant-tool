@@ -18,6 +18,7 @@ export default async function LeagueContentServer({
     lastUpdated: lastUpdatedTimestamp,
     lowStockThreshold,
     divinePriceThreshold,
+    catalyst,
     dataStatus,
   } = await getItems(league);
   const lastUpdated = new Date(lastUpdatedTimestamp);
@@ -62,6 +63,7 @@ export default async function LeagueContentServer({
           league={league}
           lowStockThreshold={lowStockThreshold}
           divinePriceThreshold={divinePriceThreshold}
+          catalyst={catalyst}
         />
       </section>
     </div>

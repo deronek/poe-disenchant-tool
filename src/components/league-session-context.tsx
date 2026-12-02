@@ -1,11 +1,13 @@
 "use client";
 
+import type { CatalystPrice } from "@/lib/item-data";
 import type { League } from "@/lib/leagues";
 import * as React from "react";
 
 interface LeagueSessionContextValue {
   league: League;
   lowStockThreshold: number;
+  catalyst: CatalystPrice;
 }
 
 const LeagueSessionContext =
@@ -14,19 +16,21 @@ const LeagueSessionContext =
 interface LeagueSessionProviderProps {
   league: League;
   lowStockThreshold: number;
+  catalyst: CatalystPrice;
   children: React.ReactNode;
 }
 
 export function LeagueSessionProvider({
   league,
   lowStockThreshold,
+  catalyst,
   children,
 }: LeagueSessionProviderProps) {
-  // Stable value: league/threshold only change across page navigation, so the
+  // Stable value: league data only changes across page navigation, so the
   // context value is referentially stable for the lifetime of a league page.
   const value = React.useMemo(
-    () => ({ league, lowStockThreshold }),
-    [league, lowStockThreshold],
+    () => ({ league, lowStockThreshold, catalyst }),
+    [league, lowStockThreshold, catalyst],
   );
 
   return (

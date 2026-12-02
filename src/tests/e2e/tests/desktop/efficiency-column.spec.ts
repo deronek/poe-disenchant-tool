@@ -225,7 +225,7 @@ test.describe("Total Cost Breakdown", () => {
     expect(updatedEfficiency).toBeLessThanOrEqual(defaultEfficiency);
   });
 
-  test("should show the catalyst recommendation when the item uses catalysts", async ({
+  test("should include the catalyst cost when the item uses catalysts", async ({
     poePage,
   }) => {
     // Sort by dust value descending to surface high-value jewellery items,
@@ -237,12 +237,11 @@ test.describe("Total Cost Breakdown", () => {
 
     for (const item of items) {
       const tooltip = await poePage.openTotalCostBreakdown(item.name);
-      const hasCatalystSection =
-        (await tooltip.getByText("Catalyst Recommendation").count()) > 0;
+      const hasCatalystCost =
+        (await tooltip.getByText("Price + Catalysts").count()) > 0;
 
-      if (hasCatalystSection) {
+      if (hasCatalystCost) {
         catalystItemFound = true;
-        await expect(tooltip).toContainText("20 Catalysts");
         break;
       }
 

@@ -1069,7 +1069,7 @@ export abstract class PoEDisenchantPageBase {
       return parseFloat(match[1].replace(/,/g, ""));
     };
     return {
-      price: parse("Price", "Chaos"),
+      price: parse("Price(?: \\+ Catalysts)?", "Chaos"),
       goldFee: parse("Gold Fee", "Gold"),
       goldEquivalent: parse("Gold Equivalent", "Chaos"),
       totalCost: parse("Total Cost", "Chaos"),

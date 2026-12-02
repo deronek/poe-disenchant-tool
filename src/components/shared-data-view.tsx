@@ -1,6 +1,6 @@
 "use client";
 
-import type { Item } from "@/lib/item-data";
+import type { CatalystPrice, Item } from "@/lib/item-data";
 import type { League } from "@/lib/leagues";
 import type { ViewItem } from "@/lib/view-item";
 import * as React from "react";
@@ -20,6 +20,7 @@ interface SharedDataViewProps {
   league: League;
   lowStockThreshold: number;
   divinePriceThreshold: number | null;
+  catalyst: CatalystPrice;
 }
 
 function EfficiencyDataView({
@@ -55,11 +56,13 @@ export function SharedDataView({
   league,
   lowStockThreshold,
   divinePriceThreshold,
+  catalyst,
 }: SharedDataViewProps) {
   return (
     <LeagueSessionProvider
       league={league}
       lowStockThreshold={lowStockThreshold}
+      catalyst={catalyst}
     >
       <AdvancedSettingsProvider>
         <EfficiencySettingsProvider>

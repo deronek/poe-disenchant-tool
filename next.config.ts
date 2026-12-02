@@ -11,6 +11,7 @@ const packageJson = JSON.parse(
 );
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   images: {
     unoptimized: true,
   },

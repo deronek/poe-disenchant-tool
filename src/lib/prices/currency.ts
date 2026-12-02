@@ -19,6 +19,12 @@ const CurrencyLineSchema = z.object({
   primaryValue: z.number().nonnegative().nullable().optional(),
 });
 
+const CurrencyItemSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  image: z.string(),
+});
+
 const CurrencyCoreRatesSchema = z.object({
   divine: z.number().nonnegative().optional(),
 });
@@ -29,6 +35,7 @@ const CurrencyCoreSchema = z.object({
 
 const CurrencyOverviewResponseSchema = z.object({
   lines: z.optional(z.array(CurrencyLineSchema)),
+  items: z.optional(z.array(z.unknown())),
   core: z.optional(CurrencyCoreSchema),
 });
 
@@ -40,6 +47,10 @@ export type CurrencyOverviewResponse = z.infer<
 export type CatalystItem = {
   id: string;
   primaryValue: number;
+  details?: {
+    name: string;
+    icon: string;
+  };
 };
 
 export type CurrencyData = {
@@ -182,9 +193,22 @@ const processCurrencyData = (
 
     const validItems = catalystItems.filter((i) => i.primaryValue !== 0);
     if (validItems.length > 0) {
-      catalyst = validItems.reduce((min, item) =>
+      const cheapestCatalyst = validItems.reduce((min, item) =>
         item.primaryValue < min.primaryValue ? item : min,
       );
+      catalyst = cheapestCatalyst;
+
+      const details = currencyData.items
+        ?.map((item) => CurrencyItemSchema.safeParse(item))
+        .find(
+          (result) => result.success && result.data.id === cheapestCatalyst.id,
+        );
+      if (details?.success) {
+        catalyst.details = {
+          name: details.data.name,
+          icon: `https://web.poecdn.com${details.data.image}`,
+        };
+      }
     }
   }
 
@@ -205,8 +229,12 @@ const uncached__getCurrencyData = async (
     return {
       data: {
         catalyst: {
-          id: "dev-catalyst",
+          id: "abrasive-catalyst",
           primaryValue: 1,
+          details: {
+            name: "Abrasive Catalyst",
+            icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ2F0YWx5c3RzL0FicmFzaXZlQ2F0YWx5c3QiLCJzY2FsZSI6MX1d/aca49c3cc0/AbrasiveCatalyst.png",
+          },
         },
         divineRate: 0.005, // 200 chaos per divine
       },
