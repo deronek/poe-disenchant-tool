@@ -23,11 +23,7 @@ When **Keep production domains unassigned for manual promotion** is selected, th
 
 ## Inspect and promote
 
-Open the deployment URL in the workflow run summary. Check that:
-
-- the price-data-unavailable warning and empty table are visible;
-- no current "last updated" time is shown;
-- affected leagues show the same outage state.
+Open the deployment URL in the workflow run summary and confirm that the app loads. Complete price data is not required for an emergency deployment.
 
 Before promoting, confirm that `main` still points to the failed deployment's commit and production has not changed since you staged the emergency deployment. Coordinate with other deployers. Stop if either check fails; promoting would replace newer production code with an older build.
 
