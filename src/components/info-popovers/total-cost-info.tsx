@@ -1,9 +1,7 @@
 import type { TotalCostDetails } from "@/lib/efficiency";
-import { Orbit } from "lucide-react";
 
 import { TotalCostIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 
 interface TotalCostInfoProps {
   details: TotalCostDetails;
@@ -35,12 +33,14 @@ export function TotalCostInfo({
         <h4 className="text-sm font-semibold">Total Cost Breakdown</h4>
       </div>
       <p className="text-sm leading-relaxed">
-        Total Cost combines item Price with your selected Chaos valuation of the
-        Gold Fee.
+        Total Cost adds your selected Chaos valuation of the Gold Fee to the
+        item cost.
       </p>
       <div className="grid grid-cols-[auto_auto] gap-x-3 gap-y-2">
         <div>
-          <Badge variant="secondary">Price</Badge>
+          <Badge variant="secondary">
+            {shouldCatalyst ? "Price + Catalysts" : "Price"}
+          </Badge>
         </div>
         <div>
           <Badge variant="outline">
@@ -75,23 +75,6 @@ export function TotalCostInfo({
         per 10,000 Gold. Fees are estimates and may vary for individual
         listings.
       </p>
-
-      {shouldCatalyst && (
-        <>
-          <Separator />
-          <div className="flex items-center gap-2">
-            <Orbit className="h-4 w-4 text-purple-500 dark:text-purple-400" />
-            <h4 className="text-sm font-semibold">Catalyst Recommendation</h4>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <p className="text-sm leading-relaxed">
-              As this jewellery item has a recommended Catalyst usage, Price
-              also includes the cost of 20 Catalysts.
-            </p>
-          </div>
-        </>
-      )}
     </div>
   );
 }
