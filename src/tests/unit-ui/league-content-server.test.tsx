@@ -153,6 +153,7 @@ describe("LeagueContentServer emergency prerender", () => {
       lastUpdated,
       lowStockThreshold: 1,
       divinePriceThreshold: 200,
+      catalyst: { primaryValue: 1, estimated: true },
       dataStatus: {
         prices: {
           failedResources: ["UniqueArmour"],

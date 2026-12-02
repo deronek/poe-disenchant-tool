@@ -21,6 +21,7 @@ export function PriceDataUnavailable({ league }: { league: League }) {
           league={league}
           lowStockThreshold={1}
           divinePriceThreshold={null}
+          catalyst={{ primaryValue: 1, estimated: true }}
         />
       </section>
     </div>
