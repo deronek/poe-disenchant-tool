@@ -14,7 +14,7 @@ export function CatalystInfo() {
   const totalPrice = unitPrice * 20;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 text-wrap">
       <div className="flex items-center gap-2">
         <Orbit className="size-4 text-purple-500 dark:text-purple-400" />
         <h4 className="text-sm font-semibold">Catalyst Recommendation</h4>
