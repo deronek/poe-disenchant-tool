@@ -356,7 +356,6 @@ describe("item data wide event logging", () => {
         {
           resource: "UniqueWeapon",
           line_index: 0,
-          payload: { name: "raw payload must stay server-side" },
           issues: [{ message: "Zod issue must stay server-side" }],
         },
       ],

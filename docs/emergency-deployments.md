@@ -25,7 +25,7 @@ When **Keep production domains unassigned for manual promotion** is selected, th
 
 Open the deployment URL in the workflow run summary and confirm that the app loads. Complete price data is not required for an emergency deployment.
 
-Before promoting, confirm that `main` still points to the failed deployment's commit and production has not changed since you staged the emergency deployment. Coordinate with other deployers. Stop if either check fails; promoting would replace newer production code with an older build.
+Before promoting, confirm that `main` still points to the failed deployment's commit and production has not changed since that failed build. Coordinate with other deployers. Stop if either check fails; promoting would replace newer production code with an older build.
 
 In Vercel, open **Deployments**, select the staged deployment's ellipsis menu, and choose **Promote**.
 

@@ -71,6 +71,8 @@ const toInternalItem = (
   itemType: line.itemType,
 });
 
+type PriceLineIssue = Pick<z.core.$ZodIssue, "code" | "path" | "message">;
+
 export type PriceFetchContext = {
   source: "poe.ninja";
   types_requested: AllowedUnique[];
@@ -82,8 +84,7 @@ export type PriceFetchContext = {
   invalid_line_samples: Array<{
     resource: AllowedUnique;
     line_index: number;
-    payload: unknown;
-    issues: unknown;
+    issues: PriceLineIssue[];
   }>;
   missing_item_type_count: number;
   missing_item_type_counts_by_resource: Partial<Record<AllowedUnique, number>>;
@@ -113,8 +114,7 @@ type PriceTypeData = {
     invalidLineCount: number;
     invalidLineSamples: Array<{
       lineIndex: number;
-      payload: unknown;
-      issues: z.core.$ZodIssue[];
+      issues: PriceLineIssue[];
     }>;
     missingItemTypeItems: Array<{
       lineIndex: number;
@@ -243,8 +243,11 @@ const parsePriceLines = (
       if (invalidLineSamples.length < 10) {
         invalidLineSamples.push({
           lineIndex,
-          payload,
-          issues: parsedLine.error.issues,
+          issues: parsedLine.error.issues.map(({ code, path, message }) => ({
+            code,
+            path,
+            message,
+          })),
         });
       }
       continue;
@@ -437,7 +440,6 @@ const buildPriceFetchContext = ({
       invalidLineSamples.push({
         resource: type,
         line_index: sample.lineIndex,
-        payload: sample.payload,
         issues: sample.issues,
       });
     }

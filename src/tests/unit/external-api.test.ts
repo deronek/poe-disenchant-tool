@@ -233,7 +233,7 @@ describe("external API error handling", () => {
     },
   );
 
-  it("keeps valid rows and raw diagnostics during an emergency build", async () => {
+  it("keeps valid rows and validation diagnostics during an emergency build", async () => {
     const invalidPayload = { name: "Broken", chaosValue: "not-a-number" };
     const fetch = stubPriceFetch((resource) => {
       if (resource !== "UniqueWeapon") {
@@ -281,19 +281,17 @@ describe("external API error handling", () => {
     expect(result.context.invalid_line_samples[0]).toMatchObject({
       resource: "UniqueWeapon",
       line_index: 1,
-      payload: invalidPayload,
       issues: expect.arrayContaining([
         expect.objectContaining({
           code: "invalid_type",
           path: ["chaosValue"],
+          message: "Invalid input: expected number, received string",
         }),
       ]),
     });
-    expect(result.context.invalid_line_samples[0].payload).toBe(invalidPayload);
     expect(result.context.invalid_line_samples[1]).toMatchObject({
       resource: "UniqueWeapon",
       line_index: 3,
-      payload: null,
       issues: expect.any(Array),
     });
     expect(result.context.missing_item_type_items).toEqual([
@@ -385,13 +383,11 @@ describe("external API error handling", () => {
         {
           resource: "UniqueWeapon",
           line_index: 0,
-          payload: { bad: "payload" },
           issues: expect.any(Array),
         },
         {
           resource: "UniqueWeapon",
           line_index: 1,
-          payload: null,
           issues: expect.any(Array),
         },
       ],
@@ -482,13 +478,11 @@ describe("external API error handling", () => {
       {
         resource: "UniqueWeapon",
         line_index: 0,
-        payload: invalidPayload,
         issues: expect.any(Array),
       },
       {
         resource: "UniqueAccessory",
         line_index: 0,
-        payload: null,
         issues: expect.any(Array),
       },
     ]);
