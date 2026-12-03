@@ -142,7 +142,7 @@ test.describe("Card Info Popovers", () => {
   });
 
   for (const [badgeKind, badgeLabel] of [
-    ["few listings", (name: string) => `Listing count details for ${name}`],
+    ["few listings", (name: string) => `Few Listings details for ${name}`],
     [
       "catalyst",
       (name: string) => `Catalyst recommendation details for ${name}`,

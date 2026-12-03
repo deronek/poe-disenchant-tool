@@ -190,7 +190,7 @@ function LowStockBadge({
           <Button
             className="mb-1 inline-flex place-self-end hover:bg-amber-100 hover:dark:bg-amber-900"
             size="sm"
-            aria-label={`Listing count details for ${name}`}
+            aria-label={`Few Listings details for ${name}`}
           >
             <PackageMinus className="mr-1" />
             Few Listings
