@@ -21,8 +21,8 @@ export function CatalystInfo() {
       </div>
 
       <p className="text-sm">
-        Using the cheapest catalyst to reach 20% quality improves this
-        item&apos;s Dust / Chaos and chaos-based Efficiency.
+        Use the cheapest catalyst to reach 20% quality. This improves Dust /
+        Chaos and chaos-based Efficiency.
       </p>
 
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-sm">
@@ -48,7 +48,8 @@ export function CatalystInfo() {
       <Separator />
 
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Price excludes the Catalyst Cost used in these calculations.
+        Price is the raw trade listing. These calculations include Catalyst
+        Cost.
       </p>
     </div>
   );

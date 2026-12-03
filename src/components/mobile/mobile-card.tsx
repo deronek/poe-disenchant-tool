@@ -131,6 +131,7 @@ const GoldInfoPopover = React.memo(function GoldInfoPopover() {
 function TotalCostInfoPopover({
   itemName,
   details,
+  price,
   acquisitionChaosCost,
   goldCost,
   goldValueChaosPer10k,
@@ -138,6 +139,7 @@ function TotalCostInfoPopover({
 }: {
   itemName: string;
   details: TotalCostDetails;
+  price: number;
   acquisitionChaosCost: number;
   goldCost: number;
   goldValueChaosPer10k: number;
@@ -163,6 +165,7 @@ function TotalCostInfoPopover({
       >
         <TotalCostInfo
           details={details}
+          price={price}
           acquisitionChaosCost={acquisitionChaosCost}
           goldCost={goldCost}
           goldValueChaosPer10k={goldValueChaosPer10k}
@@ -409,6 +412,7 @@ function EfficiencySection({ item }: { item: ViewItem }) {
             <TotalCostInfoPopover
               itemName={item.name}
               details={item.totalCostDetails}
+              price={item.chaos}
               acquisitionChaosCost={item.acquisitionChaosCost}
               goldCost={item.goldCost}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}

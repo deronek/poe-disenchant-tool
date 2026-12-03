@@ -283,6 +283,7 @@ const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
           <TooltipContent variant="popover" className="max-w-[340px] text-sm">
             <TotalCostInfo
               details={item.totalCostDetails}
+              price={item.chaos}
               acquisitionChaosCost={item.acquisitionChaosCost}
               goldCost={item.goldCost}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}

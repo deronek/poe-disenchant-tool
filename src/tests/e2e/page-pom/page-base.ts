@@ -1054,6 +1054,7 @@ export abstract class PoEDisenchantPageBase {
 
   async parseTotalCostBreakdown(tooltip: Locator): Promise<{
     price: number;
+    catalystCost: number;
     goldFee: number;
     goldEquivalent: number;
     totalCost: number;
@@ -1068,8 +1069,12 @@ export abstract class PoEDisenchantPageBase {
       }
       return parseFloat(match[1].replace(/,/g, ""));
     };
+    const catalystCostMatch = text.match(/Catalyst Cost\s+([\d,.]+)\s+Chaos/);
     return {
-      price: parse("Price(?: \\+ Catalyst Cost)?", "Chaos"),
+      price: parse("Price", "Chaos"),
+      catalystCost: catalystCostMatch
+        ? parseFloat(catalystCostMatch[1].replace(/,/g, ""))
+        : 0,
       goldFee: parse("Gold Fee", "Gold"),
       goldEquivalent: parse("Gold Fee in Chaos", "Chaos"),
       totalCost: parse("Total Cost", "Chaos"),

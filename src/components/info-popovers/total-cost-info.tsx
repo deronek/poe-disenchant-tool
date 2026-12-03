@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 
 interface TotalCostInfoProps {
   details: TotalCostDetails;
+  price: number;
   acquisitionChaosCost: number;
   goldCost: number;
   goldValueChaosPer10k: number;
@@ -17,6 +18,7 @@ const numberFormatter = new Intl.NumberFormat("en", {
 
 export function TotalCostInfo({
   details,
+  price,
   acquisitionChaosCost,
   goldCost,
   goldValueChaosPer10k,
@@ -39,15 +41,23 @@ export function TotalCostInfo({
       </p>
       <div className="grid grid-cols-[auto_auto] gap-x-3 gap-y-2">
         <div>
-          <Badge variant="secondary">
-            {shouldCatalyst ? "Price + Catalyst Cost" : "Price"}
-          </Badge>
+          <Badge variant="secondary">Price</Badge>
         </div>
         <div>
-          <Badge variant="outline">
-            {numberFormatter.format(acquisitionChaosCost)} Chaos
-          </Badge>
+          <Badge variant="outline">{numberFormatter.format(price)} Chaos</Badge>
         </div>
+        {shouldCatalyst && (
+          <>
+            <div>
+              <Badge variant="secondary">Catalyst Cost</Badge>
+            </div>
+            <div>
+              <Badge variant="purple">
+                {numberFormatter.format(acquisitionChaosCost - price)} Chaos
+              </Badge>
+            </div>
+          </>
+        )}
         <div>
           <Badge variant="secondary">Gold Fee</Badge>
         </div>
@@ -73,8 +83,7 @@ export function TotalCostInfo({
       </div>
       <p className="text-muted-foreground text-xs leading-relaxed">
         Gold is valued at {numberFormatter.format(goldValueChaosPer10k)} Chaos
-        per 10,000 Gold. Fees are estimates and may vary for individual
-        listings.
+        per 10 K Gold. Fees are estimates and may vary for individual listings.
       </p>
     </div>
   );

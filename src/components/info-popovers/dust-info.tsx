@@ -32,15 +32,16 @@ export function DustInfo() {
             <Badge variant="secondary">Jewellery</Badge>
           </div>
           <div>
-            <Badge variant="purple">Higher Dust / Chaos</Badge>
+            <Badge variant="purple">Possible Catalyst Recommendation</Badge>
           </div>
         </div>
 
         <p className="text-muted-foreground space-y-1 text-xs leading-relaxed">
           <span className="block">• 20% quality adds a +40% dust modifier</span>
           <span className="block">
-            • Jewellery uses q0, or q20 with the cheapest catalyst at current
-            prices
+            • A Catalyst Recommendation means using the cheapest catalyst
+            improves Dust / Chaos and chaos-based Efficiency after including its
+            cost
           </span>
           <span className="block">
             • Items with a Catalyst Recommendation are highlighted in purple
