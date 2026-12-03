@@ -1,5 +1,3 @@
-"use client";
-
 import type { ItemDataStatus } from "@/lib/item-data";
 import type { AllowedUnique } from "@/lib/prices";
 import { AlertTriangle, Info, Orbit, TrendingDown } from "lucide-react";
@@ -16,10 +14,22 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-type CurrencyDataStatusProps = {
-  status?: ItemDataStatus["currency"];
-  priceStatus: ItemDataStatus["prices"] | { state: "unavailable" };
-};
+type CurrencyDataStatusProps =
+  | {
+      status?: never;
+      priceStatus: { state: "unavailable" };
+    }
+  | {
+      status: ItemDataStatus["currency"];
+      priceStatus: ItemDataStatus["prices"];
+    };
+
+const isUnavailableStatus = (
+  props: CurrencyDataStatusProps,
+): props is Extract<
+  CurrencyDataStatusProps,
+  { priceStatus: { state: "unavailable" } }
+> => "state" in props.priceStatus;
 
 type PillDefinition = {
   key: "price" | "currency" | "catalyst";
@@ -156,11 +166,8 @@ const catalystContent = (
   </div>
 );
 
-export function CurrencyDataStatus({
-  status,
-  priceStatus,
-}: CurrencyDataStatusProps) {
-  if ("state" in priceStatus) {
+export function CurrencyDataStatus(props: CurrencyDataStatusProps) {
+  if (isUnavailableStatus(props)) {
     return (
       <StatusPill content={priceContent}>
         <AlertTriangle className="size-3.5 shrink-0 text-red-600 dark:text-red-400" />
@@ -171,10 +178,11 @@ export function CurrencyDataStatus({
     );
   }
 
+  const { status, priceStatus } = props;
   const priceDegraded =
     priceStatus.failedResources.length > 0 || priceStatus.invalidLineCount > 0;
-  const catalystDegraded = status?.usedDefaultCatalystPrice === true;
-  const currencyDegraded = status?.usedDefaultDivineRate === true;
+  const catalystDegraded = status.usedDefaultCatalystPrice;
+  const currencyDegraded = status.usedDefaultDivineRate;
 
   if (!priceDegraded && !catalystDegraded && !currencyDegraded) {
     return null;

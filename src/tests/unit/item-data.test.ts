@@ -1,3 +1,5 @@
+import type { CurrencyDataResult } from "@/lib/prices/currency";
+import type { PriceDataResult } from "@/lib/prices/prices";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { unstableCacheMock } = vi.hoisted(() => ({
@@ -40,6 +42,95 @@ vi.mock("@/lib/dust", () => ({
   ],
 }));
 
+type PriceItem = PriceDataResult["items"][number];
+type PriceFetchContext = PriceDataResult["context"];
+
+const makePriceItem = (
+  name = "Known Item",
+  overrides: Partial<PriceItem> = {},
+): PriceItem => ({
+  type: "UniqueWeapon",
+  name,
+  chaos: 10,
+  divine: 0.05,
+  baseType: "Base",
+  icon: "https://example.com/item.png",
+  listingCount: 5,
+  itemType: "Weapon",
+  ...overrides,
+});
+
+const makePriceFetchContext = (
+  overrides: Partial<PriceFetchContext> = {},
+): PriceFetchContext => ({
+  source: "poe.ninja",
+  types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
+  types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
+  resources_failed: [],
+  line_counts_by_resource: { UniqueWeapon: 1 },
+  invalid_line_count: 0,
+  invalid_line_counts_by_resource: {},
+  invalid_line_samples: [],
+  missing_item_type_count: 0,
+  missing_item_type_counts_by_resource: {},
+  missing_item_type_items: [],
+  status_codes_by_resource: { UniqueWeapon: 200 },
+  errors_by_resource: {},
+  attempt_counts_by_resource: { UniqueWeapon: 1 },
+  item_count: 1,
+  ...overrides,
+});
+
+const makePriceDataResult = ({
+  items = [makePriceItem()],
+  context = {},
+}: {
+  items?: PriceItem[];
+  context?: Partial<PriceFetchContext>;
+} = {}): PriceDataResult => ({
+  items,
+  context: makePriceFetchContext({
+    line_counts_by_resource: { UniqueWeapon: items.length },
+    item_count: items.length,
+    ...context,
+  }),
+});
+
+const makeCurrencyDataResult = ({
+  data = {},
+  context = {},
+}: {
+  data?: Partial<CurrencyDataResult["data"]>;
+  context?: Partial<CurrencyDataResult["context"]>;
+} = {}): CurrencyDataResult => {
+  const currencyData = {
+    catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
+    divineRate: 0.005,
+    ...data,
+  };
+
+  return {
+    data: currencyData,
+    context: {
+      source: "poe.ninja",
+      status_code: 200,
+      fetch_failed: false,
+      has_catalyst: currencyData.catalyst !== null,
+      has_divine_rate: currencyData.divineRate !== null,
+      ...context,
+    },
+  };
+};
+
+const currencyDownError: NonNullable<CurrencyDataResult["context"]["error"]> = {
+  source: "currency",
+  league: "standard",
+  resource: "Currency",
+  kind: "http",
+  status_code: 503,
+  message: "currency down",
+};
+
 afterEach(() => {
   vi.restoreAllMocks();
   vi.clearAllMocks();
@@ -59,42 +150,8 @@ describe("item data wide event logging", () => {
       .mockImplementation(() => undefined);
 
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
-          {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
-          },
-        ],
-        context: {
-          source: "poe_ninja",
-          types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          resources_failed: [],
-          line_counts_by_resource: { UniqueWeapon: 1 },
-          status_codes_by_resource: { UniqueWeapon: 200 },
-          item_count: 1,
-        },
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
-        },
-        context: {
-          source: "poe_ninja",
-          status_code: 200,
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+      getPriceData: vi.fn().mockResolvedValue(makePriceDataResult()),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -117,52 +174,20 @@ describe("item data wide event logging", () => {
 
   it("emits one canonical event on success with embedded prices and currency context", async () => {
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
-          {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
-          },
-          {
-            type: "UniqueWeapon",
-            name: "Missing Dust Item",
-            chaos: 12,
-            divine: 0.06,
-            baseType: "Base",
-            icon: "https://example.com/item-2.png",
-            listingCount: 3,
-            itemType: "Weapon",
-          },
-        ],
-        context: {
-          source: "poe_ninja",
-          types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          resources_failed: [],
-          line_counts_by_resource: { UniqueWeapon: 2 },
-          status_codes_by_resource: { UniqueWeapon: 200 },
-          item_count: 2,
-        },
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
-        },
-        context: {
-          source: "poe_ninja",
-          status_code: 200,
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+      getPriceData: vi.fn().mockResolvedValue(
+        makePriceDataResult({
+          items: [
+            makePriceItem(),
+            makePriceItem("Missing Dust Item", {
+              chaos: 12,
+              divine: 0.06,
+              icon: "https://example.com/item-2.png",
+              listingCount: 3,
+            }),
+          ],
+        }),
+      ),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -181,11 +206,11 @@ describe("item data wide event logging", () => {
           missing_dust_examples: ["Missing Dust Item"],
         }),
         prices: expect.objectContaining({
-          source: "poe_ninja",
+          source: "poe.ninja",
           item_count: 2,
         }),
         currency: expect.objectContaining({
-          source: "poe_ninja",
+          source: "poe.ninja",
           fetch_failed: false,
         }),
       }),
@@ -193,42 +218,15 @@ describe("item data wide event logging", () => {
   });
 
   it("throws when filtering leaves no usable items and retains diagnostics", async () => {
-    const priceContext = {
-      source: "poe.ninja",
-      resources_failed: [],
-      invalid_line_count: 0,
-      item_count: 2,
-    };
     const items = ["Missing Dust Item", "Curio of Consumption"].map(
-      (name, index) => ({
-        type: "UniqueWeapon",
-        name,
-        chaos: 10 + index,
-        divine: 0.05,
-        baseType: "Base",
-        icon: "https://example.com/item.png",
-        listingCount: 5,
-        itemType: "Weapon",
-      }),
+      (name, index) => makePriceItem(name, { chaos: 10 + index }),
     );
+    const priceData = makePriceDataResult({ items });
+    const priceContext = priceData.context;
 
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items,
-        context: priceContext,
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
-        },
-        context: {
-          source: "poe.ninja",
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+      getPriceData: vi.fn().mockResolvedValue(priceData),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { ExternalApiError } = await import("@/lib/prices/external-api");
@@ -269,48 +267,25 @@ describe("item data wide event logging", () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build");
     vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
-          {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
-          },
-        ],
-        context: {
-          source: "poe.ninja",
-          types_completed: ["UniqueWeapon", "UniqueAccessory"],
-          resources_failed: ["UniqueArmour"],
-          errors_by_resource: {
-            UniqueArmour: {
-              source: "prices",
-              league: "standard",
-              resource: "UniqueArmour",
-              kind: "http",
-              status_code: 503,
-              message: "armour prices down",
+      getPriceData: vi.fn().mockResolvedValue(
+        makePriceDataResult({
+          context: {
+            types_completed: ["UniqueWeapon", "UniqueAccessory"],
+            resources_failed: ["UniqueArmour"],
+            errors_by_resource: {
+              UniqueArmour: {
+                source: "prices",
+                league: "standard",
+                resource: "UniqueArmour",
+                kind: "http",
+                status_code: 503,
+                message: "armour prices down",
+              },
             },
           },
-          item_count: 1,
-        },
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
-        },
-        context: {
-          source: "poe.ninja",
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+        }),
+      ),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -349,69 +324,57 @@ describe("item data wide event logging", () => {
   it("keeps emergency price diagnostics in the wide event and exposes display-safe status", async () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build");
     vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
-    const priceContext = {
-      source: "poe.ninja",
-      types_requested: ["UniqueWeapon"],
-      types_completed: ["UniqueWeapon"],
-      resources_failed: [],
-      invalid_line_count: 2,
-      invalid_line_counts_by_resource: { UniqueWeapon: 2 },
-      invalid_line_samples: [
-        {
-          resource: "UniqueWeapon",
-          line_index: 0,
-          issues: [{ message: "Zod issue must stay server-side" }],
-        },
-      ],
-      missing_item_type_count: 1,
-      missing_item_type_counts_by_resource: { UniqueWeapon: 1 },
-      missing_item_type_items: [
-        {
-          resource: "UniqueWeapon",
-          line_index: 3,
-          name: "Missing Type Item",
-          details_id: "missing-type-item",
-          base_type: "Base",
-        },
-      ],
-      attempt_counts_by_resource: { UniqueWeapon: 2 },
-      errors_by_resource: {
-        UniqueWeapon: {
-          message: "invalid rows",
-          cause: { message: "error cause must stay server-side" },
-        },
-      },
-      item_count: 1,
-    };
-
-    vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
+    const priceData = makePriceDataResult({
+      context: {
+        types_requested: ["UniqueWeapon"],
+        types_completed: ["UniqueWeapon"],
+        invalid_line_count: 2,
+        invalid_line_counts_by_resource: { UniqueWeapon: 2 },
+        invalid_line_samples: [
           {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
+            resource: "UniqueWeapon",
+            line_index: 0,
+            issues: [
+              {
+                code: "invalid_type",
+                path: [],
+                message: "Zod issue must stay server-side",
+              },
+            ],
           },
         ],
-        context: priceContext,
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
+        missing_item_type_count: 1,
+        missing_item_type_counts_by_resource: { UniqueWeapon: 1 },
+        missing_item_type_items: [
+          {
+            resource: "UniqueWeapon",
+            line_index: 3,
+            name: "Missing Type Item",
+            details_id: "missing-type-item",
+            base_type: "Base",
+          },
+        ],
+        attempt_counts_by_resource: { UniqueWeapon: 2 },
+        errors_by_resource: {
+          UniqueWeapon: {
+            source: "prices",
+            league: "standard",
+            resource: "UniqueWeapon",
+            kind: "schema",
+            message: "invalid rows",
+            cause: {
+              name: "ZodError",
+              message: "error cause must stay server-side",
+            },
+          },
         },
-        context: {
-          source: "poe.ninja",
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+      },
+    });
+    const priceContext = priceData.context;
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue(priceData),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -437,64 +400,35 @@ describe("item data wide event logging", () => {
   });
 
   it("keeps missing itemType diagnostics out of status and reports success alone", async () => {
-    const priceContext = {
-      source: "poe.ninja",
-      types_requested: ["UniqueWeapon"],
-      types_completed: ["UniqueWeapon"],
-      resources_failed: [],
-      invalid_line_count: 0,
-      invalid_line_counts_by_resource: {},
-      invalid_line_samples: [],
-      missing_item_type_count: 2,
-      missing_item_type_counts_by_resource: { UniqueWeapon: 2 },
-      missing_item_type_items: [
-        {
-          resource: "UniqueWeapon",
-          line_index: 1,
-          name: "Missing Type A",
-          details_id: "missing-type-a",
-          base_type: "Base A",
-        },
-        {
-          resource: "UniqueWeapon",
-          line_index: 2,
-          name: "Missing Type B",
-          details_id: "missing-type-b",
-          base_type: "Base B",
-        },
-      ],
-      attempt_counts_by_resource: { UniqueWeapon: 1 },
-      item_count: 1,
-    };
-
-    vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
+    const priceData = makePriceDataResult({
+      context: {
+        types_requested: ["UniqueWeapon"],
+        types_completed: ["UniqueWeapon"],
+        missing_item_type_count: 2,
+        missing_item_type_counts_by_resource: { UniqueWeapon: 2 },
+        missing_item_type_items: [
           {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
+            resource: "UniqueWeapon",
+            line_index: 1,
+            name: "Missing Type A",
+            details_id: "missing-type-a",
+            base_type: "Base A",
+          },
+          {
+            resource: "UniqueWeapon",
+            line_index: 2,
+            name: "Missing Type B",
+            details_id: "missing-type-b",
+            base_type: "Base B",
           },
         ],
-        context: priceContext,
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: { id: "abrasive-catalyst", primaryValue: 2 },
-          divineRate: 0.005,
-        },
-        context: {
-          source: "poe.ninja",
-          fetch_failed: false,
-          has_catalyst: true,
-          has_divine_rate: true,
-        },
-      }),
+      },
+    });
+    const priceContext = priceData.context;
+
+    vi.doMock("@/lib/prices", () => ({
+      getPriceData: vi.fn().mockResolvedValue(priceData),
+      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -520,37 +454,17 @@ describe("item data wide event logging", () => {
 
   it("returns priced items with fulfilled currency fallbacks", async () => {
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
-          {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
+      getPriceData: vi.fn().mockResolvedValue(makePriceDataResult()),
+      getCurrencyData: vi.fn().mockResolvedValue(
+        makeCurrencyDataResult({
+          data: { catalyst: null, divineRate: null },
+          context: {
+            status_code: 503,
+            fetch_failed: true,
+            error: currencyDownError,
           },
-        ],
-        context: {
-          source: "poe.ninja",
-          resources_failed: [],
-          invalid_line_count: 0,
-          item_count: 1,
-        },
-      }),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: { catalyst: null, divineRate: null },
-        context: {
-          source: "poe.ninja",
-          status_code: 503,
-          fetch_failed: true,
-          has_catalyst: false,
-          has_divine_rate: false,
-          error: { message: "currency down" },
-        },
-      }),
+        }),
+      ),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -605,8 +519,7 @@ describe("item data wide event logging", () => {
           message: "prices down",
           status: 503,
           context: {
-            prices: {
-              source: "poe.ninja",
+            prices: makePriceFetchContext({
               types_requested: ["UniqueWeapon"],
               types_completed: [],
               resources_failed: ["UniqueWeapon"],
@@ -623,22 +536,16 @@ describe("item data wide event logging", () => {
                 },
               },
               item_count: 0,
-            },
+            }),
           },
         }),
       ),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: {
-          catalyst: null,
-          divineRate: null,
-        },
-        context: {
-          source: "poe_ninja",
-          fetch_failed: true,
-          has_catalyst: false,
-          has_divine_rate: false,
-        },
-      }),
+      getCurrencyData: vi.fn().mockResolvedValue(
+        makeCurrencyDataResult({
+          data: { catalyst: null, divineRate: null },
+          context: { fetch_failed: true },
+        }),
+      ),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -665,7 +572,7 @@ describe("item data wide event logging", () => {
           item_count: 0,
         }),
         currency: expect.objectContaining({
-          source: "poe_ninja",
+          source: "poe.ninja",
           fetch_failed: true,
         }),
         error: expect.objectContaining({
@@ -677,29 +584,7 @@ describe("item data wide event logging", () => {
 
   it("emits one canonical event before rethrowing upstream currency errors", async () => {
     vi.doMock("@/lib/prices", () => ({
-      getPriceData: vi.fn().mockResolvedValue({
-        items: [
-          {
-            type: "UniqueWeapon",
-            name: "Known Item",
-            chaos: 10,
-            divine: 0.05,
-            baseType: "Base",
-            icon: "https://example.com/item.png",
-            listingCount: 5,
-            itemType: "Weapon",
-          },
-        ],
-        context: {
-          source: "poe_ninja",
-          types_requested: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          types_completed: ["UniqueWeapon", "UniqueArmour", "UniqueAccessory"],
-          resources_failed: [],
-          line_counts_by_resource: { UniqueWeapon: 1 },
-          status_codes_by_resource: { UniqueWeapon: 200 },
-          item_count: 1,
-        },
-      }),
+      getPriceData: vi.fn().mockResolvedValue(makePriceDataResult()),
       getCurrencyData: vi.fn().mockRejectedValue(new Error("currency down")),
     }));
 
@@ -712,7 +597,7 @@ describe("item data wide event logging", () => {
         event_name: "item_data_fetch",
         outcome: "error",
         prices: expect.objectContaining({
-          source: "poe_ninja",
+          source: "poe.ninja",
           item_count: 1,
         }),
         error: expect.objectContaining({
@@ -733,8 +618,7 @@ describe("item data wide event logging", () => {
       message: "prices down",
       status: 503,
       context: {
-        prices: {
-          source: "poe.ninja",
+        prices: makePriceFetchContext({
           types_requested: ["UniqueWeapon"],
           types_completed: [],
           resources_failed: ["UniqueWeapon"],
@@ -751,21 +635,17 @@ describe("item data wide event logging", () => {
             },
           },
           item_count: 0,
-        },
+        }),
       },
     });
     vi.doMock("@/lib/prices", () => ({
       getPriceData: vi.fn().mockRejectedValue(priceError),
-      getCurrencyData: vi.fn().mockResolvedValue({
-        data: { catalyst: null, divineRate: null },
-        context: {
-          source: "poe.ninja",
-          fetch_failed: true,
-          has_catalyst: false,
-          has_divine_rate: false,
-          error: { message: "currency down" },
-        },
-      }),
+      getCurrencyData: vi.fn().mockResolvedValue(
+        makeCurrencyDataResult({
+          data: { catalyst: null, divineRate: null },
+          context: { fetch_failed: true, error: currencyDownError },
+        }),
+      ),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -801,11 +681,12 @@ describe("item data wide event logging", () => {
       kind: "network",
       message: "prices down",
       context: {
-        prices: {
-          source: "poe.ninja",
+        prices: makePriceFetchContext({
+          types_completed: [],
           resources_failed: ["UniqueWeapon"],
+          line_counts_by_resource: { UniqueWeapon: 0 },
           item_count: 0,
-        },
+        }),
       },
     });
     const currencyError = new Error("unexpected currency failure");

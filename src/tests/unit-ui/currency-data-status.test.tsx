@@ -20,12 +20,16 @@ function renderStatus({
   priceStatus?: ItemDataStatus["prices"];
   priceDataUnavailable?: boolean;
 }) {
+  if (priceDataUnavailable) {
+    return render(
+      <CurrencyDataStatus priceStatus={{ state: "unavailable" }} />,
+    );
+  }
+
   return render(
     <CurrencyDataStatus
       status={{ usedDefaultCatalystPrice, usedDefaultDivineRate }}
-      priceStatus={
-        priceDataUnavailable ? { state: "unavailable" } : priceStatus
-      }
+      priceStatus={priceStatus}
     />,
   );
 }
@@ -75,16 +79,8 @@ describe("CurrencyDataStatus", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("replaces currency warnings when all price data is unavailable", async () => {
-    renderStatus({
-      usedDefaultCatalystPrice: true,
-      usedDefaultDivineRate: true,
-      priceStatus: {
-        failedResources: ["UniqueWeapon"],
-        invalidLineCount: 2,
-      },
-      priceDataUnavailable: true,
-    });
+  it("renders the outage pill when all price data is unavailable", async () => {
+    renderStatus({ priceDataUnavailable: true });
 
     expect(screen.queryAllByText(PRICE_MESSAGE).length).toBeGreaterThan(0);
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });

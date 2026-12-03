@@ -235,7 +235,7 @@ const buildItemDataResult = (
       dataStatus: {
         prices: {
           failedResources: priceData.context.resources_failed,
-          invalidLineCount: priceData.context.invalid_line_count ?? 0,
+          invalidLineCount: priceData.context.invalid_line_count,
         },
         currency: {
           usedDefaultCatalystPrice,
