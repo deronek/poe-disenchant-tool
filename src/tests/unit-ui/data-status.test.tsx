@@ -2,7 +2,8 @@ import type { ItemDataStatus } from "@/lib/item-data";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { CurrencyDataStatus } from "@/components/currency-data-status";
+import { DataStatus } from "@/components/data-status";
+import { PriceDataUnavailableStatus } from "@/components/price-data-status";
 
 const PRICE_MESSAGE = "Price data unavailable";
 const PARTIAL_PRICE_MESSAGE = "Price data incomplete";
@@ -21,15 +22,15 @@ function renderStatus({
   priceDataUnavailable?: boolean;
 }) {
   if (priceDataUnavailable) {
-    return render(
-      <CurrencyDataStatus priceStatus={{ state: "unavailable" }} />,
-    );
+    return render(<PriceDataUnavailableStatus />);
   }
 
   return render(
-    <CurrencyDataStatus
-      status={{ usedDefaultCatalystPrice, usedDefaultDivineRate }}
-      priceStatus={priceStatus}
+    <DataStatus
+      status={{
+        prices: priceStatus,
+        currency: { usedDefaultCatalystPrice, usedDefaultDivineRate },
+      }}
     />,
   );
 }
@@ -70,7 +71,7 @@ function expectStatusVisibility({
   }
 }
 
-describe("CurrencyDataStatus", () => {
+describe("DataStatus", () => {
   afterEach(cleanup);
 
   it("renders nothing when all data is healthy", () => {

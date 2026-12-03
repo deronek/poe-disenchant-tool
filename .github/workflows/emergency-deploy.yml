@@ -11,11 +11,6 @@ on:
         type: boolean
         default: true
         required: true
-      skip_domain:
-        description: "Keep production domains unassigned for manual promotion"
-        type: boolean
-        default: true
-        required: true
 
 permissions:
   contents: read
@@ -68,7 +63,6 @@ jobs:
         env:
           ALLOW_UNAVAILABLE_PRERENDER: ${{ inputs.allow_unavailable_prerender && '1' || '0' }}
           COMMIT_SHA: ${{ inputs.commit_sha }}
-          SKIP_DOMAIN: ${{ inputs.skip_domain }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [[ -z "$VERCEL_TOKEN" ]]; then
@@ -77,28 +71,15 @@ jobs:
           fi
 
           COMMIT_SHA="${COMMIT_SHA,,}"
-          if [[ "$SKIP_DOMAIN" != "true" ]]; then
-            git fetch origin main
-            if [[ "$(git rev-parse origin/main)" != "$COMMIT_SHA" ]]; then
-              echo "Automatic production deployment requires main to point to the requested commit."
-              exit 1
-            fi
-          fi
-
           deploy_args=(
             deploy
             --prod
+            --skip-domain
             --project poe-disenchant-tool
             --scope deroneks-projects
             --build-env "ALLOW_UNAVAILABLE_PRERENDER=${ALLOW_UNAVAILABLE_PRERENDER}"
             --yes
           )
-          if [[ "$SKIP_DOMAIN" == "true" ]]; then
-            deploy_args+=(--skip-domain)
-            next_step="Inspect the deployment, then promote it manually in Vercel."
-          else
-            next_step="Vercel assigns the production domains automatically after a successful build."
-          fi
 
           deployment_url="$(pnpm dlx vercel@68.2.0 "${deploy_args[@]}")"
 
@@ -108,8 +89,7 @@ jobs:
             echo
             echo "- Commit: \`${COMMIT_SHA}\`"
             echo "- Override: \`ALLOW_UNAVAILABLE_PRERENDER=${ALLOW_UNAVAILABLE_PRERENDER}\`"
-            echo "- Skip domain: \`${SKIP_DOMAIN}\`"
             echo "- URL: ${deployment_url}"
             echo
-            echo "$next_step"
+            echo "Inspect the deployment, then promote it manually in Vercel."
           } >> "$GITHUB_STEP_SUMMARY"

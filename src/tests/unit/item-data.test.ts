@@ -233,14 +233,12 @@ describe("item data wide event logging", () => {
     const { getItems } = await import("@/lib/item-data/item-data");
     const error = await getItems("standard").catch((reason: unknown) => reason);
 
-    expect(error).toBeInstanceOf(ExternalApiError);
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(ExternalApiError);
     expect(error).toMatchObject({
-      source: "prices",
-      resource: "all-types",
-      kind: "empty-data",
+      name: "Error",
       message:
         "Price fetch produced zero usable items after dust matching for Standard",
-      context: { prices: priceContext },
     });
     expect(emitWideEvent).toHaveBeenCalledTimes(1);
     expect(emitWideEvent).toHaveBeenCalledWith(
@@ -255,7 +253,7 @@ describe("item data wide event logging", () => {
           ignored_item_count: 1,
         }),
         error: expect.objectContaining({
-          name: "ExternalApiError",
+          name: "Error",
           message:
             "Price fetch produced zero usable items after dust matching for Standard",
         }),
@@ -711,13 +709,13 @@ describe("item data wide event logging", () => {
         event_name: "item_data_fetch",
         outcome: "error",
         prices: priceError.context?.prices,
-        currency: {},
         error: expect.objectContaining({
           name: "AggregateError",
           message: "Item data fetch failed",
         }),
       }),
     );
+    expect(emitWideEvent.mock.calls[0][0]).not.toHaveProperty("currency");
   });
 });
 

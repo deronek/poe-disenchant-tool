@@ -9,17 +9,13 @@ Add `VERCEL_TOKEN` to the repository's GitHub Actions secrets. The token must ha
 ## Stage the emergency deployment
 
 1. Push the change through the normal `main` workflow. If its automatic deployment fails because price data is unavailable, record the failed deployment's full commit SHA.
-2. Open **Actions → Emergency deployment → Run workflow**. Select `main` for the workflow version and enter that SHA. Both boolean inputs are selected by default:
-   - **Allow the emergency outage prerender** sets `ALLOW_UNAVAILABLE_PRERENDER=1` for this build only. Clear it to build without the override.
-   - **Keep production domains unassigned for manual promotion** keeps the deployment staged. Clear it to assign production domains automatically after a successful build.
-
-Before clearing **Keep production domains unassigned for manual promotion**, confirm that `main` still points to the failed deployment's commit and production has not changed since that failed build. Coordinate with other deployers. The workflow refuses automatic production deployment if `main` has advanced, but it cannot coordinate other deployment activity for you.
+2. Open **Actions → Emergency deployment → Run workflow**. Select `main` for the workflow version and enter that SHA. **Allow the emergency outage prerender** is selected by default and sets `ALLOW_UNAVAILABLE_PRERENDER=1` for this build only. Clear it to build without the override.
 
 The [workflow](../.github/workflows/emergency-deploy.yml) checks that the commit is reachable from `main`, creates a clean GitHub checkout, and builds on Vercel with the selected override value. No local checkout or Vercel CLI login is needed.
 
 Do not add `ALLOW_UNAVAILABLE_PRERENDER` to Vercel Project Settings or a committed environment file.
 
-When **Keep production domains unassigned for manual promotion** is selected, the build does not receive production traffic. The **Promote** step below assigns the production domains after inspection. When it is cleared, Vercel assigns the domains automatically and no promotion step is needed.
+Every emergency build is staged without production domains. It does not receive production traffic until you promote it.
 
 ## Inspect and promote
 

@@ -13,7 +13,7 @@ import {
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
-import { ExternalApiError } from "@/lib/prices/external-api";
+import { isPriceDataUnavailableError } from "@/lib/prices/external-api";
 import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 
@@ -69,8 +69,8 @@ type ItemDataResult = {
 };
 
 type ItemDataFetchContext = {
-  prices: PriceDataResult["context"] | Record<string, never>;
-  currency: CurrencyDataResult["context"] | Record<string, never>;
+  prices?: PriceDataResult["context"];
+  currency?: CurrencyDataResult["context"];
 };
 
 type ItemDataBuildStats = {
@@ -89,26 +89,11 @@ type ItemDataBuildResult = {
   stats: ItemDataBuildStats;
 };
 
-const emptyFetchContext: Record<string, never> = {};
-
 const createUniqueId = (name: string, variant?: string) =>
   `${name}${variant ? `-${variant}` : ""}`;
 
-const getRejectedFetchContext = <TContext extends object>(
-  error: unknown,
-  target: "prices" | "currency",
-): TContext | Record<string, never> => {
-  if (!(error instanceof ExternalApiError)) {
-    return emptyFetchContext;
-  }
-
-  const context = error.context?.[target];
-  if (context != null && typeof context === "object") {
-    return context as TContext;
-  }
-
-  return emptyFetchContext;
-};
+const getRejectedPriceFetchContext = (error: unknown) =>
+  isPriceDataUnavailableError(error) ? error.context.prices : undefined;
 
 const createItemDataFetchContext = (
   priceResult: PromiseSettledResult<PriceDataResult>,
@@ -117,17 +102,11 @@ const createItemDataFetchContext = (
   prices:
     priceResult.status === "fulfilled"
       ? priceResult.value.context
-      : getRejectedFetchContext<PriceDataResult["context"]>(
-          priceResult.reason,
-          "prices",
-        ),
+      : getRejectedPriceFetchContext(priceResult.reason),
   currency:
     currencyResult.status === "fulfilled"
       ? currencyResult.value.context
-      : getRejectedFetchContext<CurrencyDataResult["context"]>(
-          currencyResult.reason,
-          "currency",
-        ),
+      : undefined,
 });
 
 const createItemDataFetchError = (
@@ -270,9 +249,9 @@ const emitItemDataFetchEventSafely = async ({
   error?: unknown;
 }): Promise<void> => {
   const hasDegradedFetch =
-    (fetchContext.prices.resources_failed?.length ?? 0) > 0 ||
-    (fetchContext.prices.invalid_line_count ?? 0) > 0 ||
-    fetchContext.currency.fetch_failed === true ||
+    (fetchContext.prices?.resources_failed.length ?? 0) > 0 ||
+    (fetchContext.prices?.invalid_line_count ?? 0) > 0 ||
+    fetchContext.currency?.fetch_failed === true ||
     stats?.usedDefaultCatalystPrice === true ||
     stats?.usedDefaultDivineRate === true;
   const outcome =
@@ -289,8 +268,12 @@ const emitItemDataFetchEventSafely = async ({
     league,
     outcome,
     duration_ms: durationMs,
-    prices: fetchContext.prices,
-    currency: fetchContext.currency,
+    ...(fetchContext.prices === undefined
+      ? {}
+      : { prices: fetchContext.prices }),
+    ...(fetchContext.currency === undefined
+      ? {}
+      : { currency: fetchContext.currency }),
   };
 
   if (stats !== undefined) {
@@ -359,14 +342,9 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
     stats = result.stats;
 
     if (result.data.items.length === 0) {
-      throw new ExternalApiError({
-        source: "prices",
-        league,
-        resource: "all-types",
-        kind: "empty-data",
-        message: `Price fetch produced zero usable items after dust matching for ${getLeagueApiName(league)}`,
-        context: { prices: priceResult.value.context },
-      });
+      throw new Error(
+        `Price fetch produced zero usable items after dust matching for ${getLeagueApiName(league)}`,
+      );
     }
 
     scheduleItemDataFetchEvent({

@@ -1,4 +1,4 @@
-import { CurrencyDataStatus } from "@/components/currency-data-status";
+import { DataStatus } from "@/components/data-status";
 import LastUpdatedClient from "@/components/last-updated";
 import { PriceDataUnavailable } from "@/components/price-data-unavailable";
 import { SharedDataView } from "@/components/shared-data-view";
@@ -6,15 +6,12 @@ import { BASE_URL, getDescriptionWithLeague, TITLE } from "@/lib/constants";
 import { GITHUB_AUTHOR_NAME, GITHUB_AUTHOR_URL } from "@/lib/github";
 import { getItems } from "@/lib/item-data";
 import { getLeagueDatePublished, getLeagueName, League } from "@/lib/leagues";
-import { ExternalApiError } from "@/lib/prices/external-api";
+import { isPriceDataUnavailableError } from "@/lib/prices/external-api";
 import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 
 interface LeagueContentServerProps {
   league: League;
 }
-
-const isPriceDataUnavailableError = (error: unknown): boolean =>
-  error instanceof ExternalApiError && error.source === "prices";
 
 export default async function LeagueContentServer({
   league,
@@ -73,10 +70,7 @@ export default async function LeagueContentServer({
       />
       <div className="font-italic text-muted-foreground inline-flex flex-wrap items-center gap-x-2 text-sm">
         <LastUpdatedClient timestamp={lastUpdated} />
-        <CurrencyDataStatus
-          status={dataStatus.currency}
-          priceStatus={dataStatus.prices}
-        />
+        <DataStatus status={dataStatus} />
       </div>
       <section className="py-1">
         <SharedDataView

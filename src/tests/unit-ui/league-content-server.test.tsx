@@ -1,3 +1,4 @@
+import type { PriceFetchContext } from "@/lib/prices/prices";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,23 +16,21 @@ vi.mock("@/lib/item-data", () => ({ getItems: getItemsMock }));
 vi.mock("@/components/last-updated", () => ({
   default: () => <div data-testid="last-updated" />,
 }));
-vi.mock("@/components/currency-data-status", () => ({
-  CurrencyDataStatus: ({
-    priceStatus,
+vi.mock("@/components/data-status", () => ({
+  DataStatus: ({
+    status,
   }: {
-    priceStatus:
-      | { failedResources: unknown[]; invalidLineCount: number }
-      | { state: "unavailable" };
-  }) => {
-    if ("state" in priceStatus) {
-      return <div>Price data unavailable</div>;
-    }
-
-    return priceStatus.failedResources.length > 0 ||
-      priceStatus.invalidLineCount > 0 ? (
+    status: {
+      prices: { failedResources: unknown[]; invalidLineCount: number };
+    };
+  }) =>
+    status.prices.failedResources.length > 0 ||
+    status.prices.invalidLineCount > 0 ? (
       <div>Price data incomplete</div>
-    ) : null;
-  },
+    ) : null,
+}));
+vi.mock("@/components/price-data-status", () => ({
+  PriceDataUnavailableStatus: () => <div>Price data unavailable</div>,
 }));
 vi.mock("@/components/shared-data-view", () => ({
   SharedDataView: ({ items }: { items: unknown[] }) => (
@@ -44,12 +43,30 @@ const loadLeagueContentServer = async () =>
 
 const createExternalApiError = async (source: "prices" | "currency") => {
   const { ExternalApiError } = await import("@/lib/prices/external-api");
+  const prices: PriceFetchContext = {
+    source: "poe.ninja",
+    types_requested: [],
+    types_completed: [],
+    resources_failed: [],
+    line_counts_by_resource: {},
+    invalid_line_count: 0,
+    invalid_line_counts_by_resource: {},
+    invalid_line_samples: [],
+    missing_item_type_count: 0,
+    missing_item_type_counts_by_resource: {},
+    missing_item_type_items: [],
+    status_codes_by_resource: {},
+    errors_by_resource: {},
+    attempt_counts_by_resource: {},
+    item_count: 0,
+  };
   return new ExternalApiError({
     source,
     league: "standard",
     resource: source === "prices" ? "all-types" : "Currency",
     kind: "network",
     message: `${source} unavailable`,
+    context: source === "prices" ? { prices } : undefined,
   });
 };
 
