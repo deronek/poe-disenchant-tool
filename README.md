@@ -48,7 +48,7 @@ Dust values come from community-sourced mappings based on ilvl 84 data.
 
 The Efficiency column ranks items using one of three selectable modes:
 
-- **Dust / Total Cost.** The default mode. Adds the Gold Fee converted to Chaos at your Gold valuation to the item price.
+- **Dust / Total Cost.** The default mode. Adds the Gold Fee converted to Chaos at your Gold valuation to the item price and any Catalyst Cost.
 - **Dust / Chaos / Slot.** Divides Dust / Chaos by the item's inventory slot count, so small items compete with large ones.
 - **Dust / Gold.** Ignores price and compares Dust Value against the Gold Fee.
 

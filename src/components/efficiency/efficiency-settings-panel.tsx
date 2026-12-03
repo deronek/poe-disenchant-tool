@@ -152,8 +152,8 @@ export function EfficiencySettingsPanel({ onClose }: { onClose: () => void }) {
             className="text-muted-foreground text-xs leading-relaxed"
           >
             Sets how much 10,000 Gold is worth to you in Chaos. The Gold Fee is
-            converted at this rate and added to the item price to calculate
-            Total Cost.
+            converted at this rate and added to the item price and any Catalyst
+            Cost to calculate Total Cost.
           </p>
         </div>
       )}
