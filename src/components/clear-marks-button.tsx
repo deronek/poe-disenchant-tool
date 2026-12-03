@@ -26,8 +26,8 @@ export function ClearMarksButton<TData extends RowData>({
       <Button
         variant="secondary"
         onClick={onClearMarks}
-        title="Clear all marked rows"
-        aria-label="Clear all marked rows"
+        title="Clear marks for all items"
+        aria-label="Clear marks for all items"
         disabled={numberOfSelectedRows === 0}
         className={cn("gap-1", className)}
       >

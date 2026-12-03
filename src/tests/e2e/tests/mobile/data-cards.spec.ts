@@ -8,7 +8,7 @@ const METRIC_LABELS = [
   "Price",
   "Dust Value",
   "Gold Fee",
-  "Dust per Chaos",
+  "Dust / Chaos",
 ] as const satisfies readonly CardMetricLabel[];
 
 test.describe("Card Content Rendering", () => {
@@ -37,7 +37,7 @@ test.describe("Card Content Rendering", () => {
       const card = poePage.mobileCard(name);
       await expect(card.locator("img").first()).toBeVisible();
       await expect(
-        card.getByRole("checkbox", { name: `Mark ${name} as completed` }),
+        card.getByRole("checkbox", { name: `Mark ${name} as purchased` }),
       ).toBeVisible();
     }
   });
@@ -142,8 +142,11 @@ test.describe("Card Info Popovers", () => {
   });
 
   for (const [badgeKind, badgeLabel] of [
-    ["low stock", (name: string) => `Low stock details for ${name}`],
-    ["catalyst", () => "Catalyst recommendation details"],
+    ["few listings", (name: string) => `Few Listings details for ${name}`],
+    [
+      "catalyst",
+      (name: string) => `Catalyst recommendation details for ${name}`,
+    ],
   ] as const) {
     test(`should open the ${badgeKind} popover for items showing the badge`, async ({
       poePage,

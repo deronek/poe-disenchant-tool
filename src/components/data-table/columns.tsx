@@ -1,3 +1,4 @@
+import type { EfficiencyMode } from "@/lib/efficiency";
 import type {
   AppColumnDef,
   AppHeaderContext,
@@ -242,25 +243,24 @@ const DustPerChaosCell: AppColumnDef["cell"] =
     );
   };
 
-const EfficiencyHeader: ColumnDefTemplate<AppHeaderContext> =
-  function EfficiencyHeaderComponent() {
-    const { settings } = useEfficiencySettings();
-    const { label, columnLabel } = EFFICIENCY_MODES[settings.mode];
+function EfficiencyHeader({
+  columnLabel,
+  headerName,
+}: {
+  columnLabel: string;
+  headerName: string;
+}) {
+  return (
+    <span className="block truncate whitespace-nowrap" aria-label={headerName}>
+      <span>Efficiency</span>
 
-    return (
-      <span
-        className="block truncate whitespace-nowrap"
-        aria-label={`Efficiency metric: ${label}`}
-      >
-        <span>Efficiency</span>
-
-        <span className="font-normal" aria-hidden="true">
-          {" · "}
-          {columnLabel}
-        </span>
+      <span className="font-normal" aria-hidden="true">
+        {" · "}
+        {columnLabel}
       </span>
-    );
-  };
+    </span>
+  );
+}
 
 const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
   row,
@@ -283,6 +283,7 @@ const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
           <TooltipContent variant="popover" className="max-w-[340px] text-sm">
             <TotalCostInfo
               details={item.totalCostDetails}
+              price={item.chaos}
               acquisitionChaosCost={item.acquisitionChaosCost}
               goldCost={item.goldCost}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}
@@ -430,7 +431,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (low stock warning)" : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
@@ -487,7 +488,7 @@ function MarkCheckbox({ row, name }: { row: AppRow; name: string }) {
         className="border-primary/30 hover:border-primary/40 size-7"
         checked={selected}
         onCheckedChange={(v) => row.toggleSelected(v === true)}
-        aria-label={`Mark ${name} as completed`}
+        aria-label={`Mark ${name} as purchased`}
       />
     </div>
   );
@@ -499,7 +500,11 @@ const MarkCell: AppColumnDef["cell"] = ({ row }) => (
 
 export const createColumns = (
   divinePriceThreshold: number | null,
+  efficiencyMode: EfficiencyMode,
 ): AppColumnDef[] => {
+  const efficiencyColumnLabel = EFFICIENCY_MODES[efficiencyMode].columnLabel;
+  const efficiencyHeaderName = `Efficiency · ${efficiencyColumnLabel}`;
+
   return [
     {
       accessorKey: COLUMN_IDS.ICON,
@@ -574,18 +579,23 @@ export const createColumns = (
           "text-right tabular-nums relative " +
           "bg-gradient-to-l from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent " +
           "after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border",
-        headerName: "Dust per Chaos",
+        headerName: "Dust / Chaos",
       },
       cell: DustPerChaosCell,
     },
     {
       accessorKey: COLUMN_IDS.EFFICIENCY,
-      header: EfficiencyHeader,
+      header: () => (
+        <EfficiencyHeader
+          columnLabel={efficiencyColumnLabel}
+          headerName={efficiencyHeaderName}
+        />
+      ),
       size: 155,
       meta: {
         className:
           "text-right tabular-nums bg-gradient-to-r from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent",
-        headerName: "Efficiency",
+        headerName: efficiencyHeaderName,
       },
       cell: EfficiencyCell,
     },
@@ -599,7 +609,7 @@ export const createColumns = (
     },
     {
       id: COLUMN_IDS.TRADE_LINK,
-      header: "Trade Link",
+      header: "Trade Search",
       size: 80,
       enableSorting: false,
       cell: TradeLinkCell,

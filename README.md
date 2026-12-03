@@ -7,12 +7,12 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 
 ## Usage
 
-1. Sort by Dust per Chaos to find the most efficient trades.
+1. Sort by Dust / Chaos to find the most efficient trades.
    - If you buy through async trades and pay the Gold Fee each time, use the Efficiency column in Dust / Total Cost mode instead so the fee is included.
 2. Apply filters to skip items with low Dust Value or a high Gold Fee.
-3. Open the trade link on an item and buy any listing at a good price.
+3. Open an item's Trade Search and buy any listing at a good price.
 4. Mark purchased items to track progress across sessions.
-5. Stop once your sort metric drops below your target. A common cut-off for Dust per Chaos is 5,000.
+5. Stop once your sort metric drops below your target. A common cut-off for Dust / Chaos is 5,000.
 6. Prices refresh hourly. When fresh listings appear, clear your marks and repeat.
 
 ## Features
@@ -23,38 +23,38 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 - Gold Fee estimates for async trades
 - Catalyst recommendations for jewellery based on catalyst market prices
 - Configurable Efficiency metric (see [Efficiency](#efficiency))
-- Trade search links that honor adjustable settings (see [Advanced trade settings](#advanced-trade-settings))
+- Trade search links that honor adjustable settings (see [Trade settings](#trade-settings))
 - Marks, filters, and user settings persist between sessions
 
 ### Dust Value
 
 Dust values come from community-sourced mappings based on ilvl 84 data.
 
-- Weapons and armor use q20 values.
+- Weapons and armour use q20 values.
   - Items that cannot have quality use q0 values instead.
-- Jewellery uses whichever of two values yields more Dust per Chaos:
-  - Catalyzed, meaning q20 values after buying 20 of the cheapest catalyst on the market.
-  - Uncatalyzed, meaning q0 values as-is.
-- Items worth catalyzing are highlighted in the table.
+- Jewellery uses whichever of two values yields more Dust / Chaos:
+  - With catalysts (q20), after buying 20 of the cheapest catalyst on the market.
+  - Without catalysts (q0), using the item as-is.
+- Items with a Catalyst Recommendation are highlighted in the table.
 
 ### Key metrics
 
-- **Dust per Chaos.** `dustValue / chaosPrice`. Higher is more efficient.
+- **Dust / Chaos.** `dustValue / acquisitionChaosCost`, where acquisition cost is the item price plus any applicable Catalyst Cost. Higher is more efficient.
 - **Gold Fee.** The estimated gold cost charged by the trade site for async trades.
-- **Dust per Gold.** `dustValue / goldFee`. Higher means more dust per gold spent.
-- **Dust per Total Cost.** Dust divided by the item's total cost, which is its price plus your Gold valuation of the Gold Fee (see [Efficiency](#efficiency)).
+- **Dust / Gold.** `dustValue / goldFee`. Higher means more dust per gold spent.
+- **Dust / Total Cost.** Dust divided by the item's Total Cost: its price, any Catalyst Cost, and the Gold Fee converted to Chaos at your Gold valuation (see [Efficiency](#efficiency)).
 
 ### Efficiency
 
 The Efficiency column ranks items using one of three selectable modes:
 
-- **Dust / Total Cost.** The default mode. Adds the Gold Fee to the item price at your Gold valuation.
-- **Dust / Chaos / Slot.** Divides Dust per Chaos by the item's inventory slot count, so small items compete with large ones.
+- **Dust / Total Cost.** The default mode. Adds the Gold Fee converted to Chaos at your Gold valuation to the item price and any Catalyst Cost.
+- **Dust / Chaos / Slot.** Divides Dust / Chaos by the item's inventory slot count, so small items compete with large ones.
 - **Dust / Gold.** Ignores price and compares Dust Value against the Gold Fee.
 
-In Total Cost mode each row shows a breakdown of the effective cost, including the catalyst purchase for jewellery worth catalyzing.
+In Total Cost mode each row shows a breakdown of the Total Cost, including the Catalyst Cost for jewellery with a Catalyst Recommendation.
 
-### Advanced trade settings
+### Trade settings
 
 Trade search links honor these settings:
 

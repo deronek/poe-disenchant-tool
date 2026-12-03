@@ -33,7 +33,7 @@ describe("CatalystInfo", () => {
     expect(screen.getByText("Abrasive Catalyst")).toBeTruthy();
     expect(
       screen.getByText(
-        "This item is valuable enough to use catalysts for quality.",
+        /Use the cheapest catalyst to reach 20% quality\. This improves Dust \/ Chaos and chaos-based Efficiency\./,
       ),
     ).toBeTruthy();
     expect(
@@ -46,7 +46,7 @@ describe("CatalystInfo", () => {
     expect(cost?.querySelectorAll('img[alt="Chaos Orb"]')).toHaveLength(2);
     expect(
       screen.getByText(
-        /Price is the raw trade listing\. Catalyst cost is included in Dust \/ Chaos and chaos-based Efficiency calculations\./,
+        /Price is the raw trade listing\. These calculations include Catalyst Cost\./,
       ),
     ).toBeTruthy();
     expect(screen.queryByText(/Dust \/ Gold/)).toBeNull();
