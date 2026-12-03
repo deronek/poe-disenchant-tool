@@ -14,6 +14,7 @@ import {
   Item as PriceItem,
 } from "@/lib/prices";
 import { ExternalApiError } from "@/lib/prices/external-api";
+import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 
 export type Item = {
@@ -483,8 +484,12 @@ function calculateLowStockThreshold(items: Item[]) {
 }
 
 export const getItems = async (league: League) => {
-  return unstable_cache(async () => uncached__getItems(league), [league], {
-    tags: [`items-${league}`],
-    revalidate: 3600, // 1 hour
-  })();
+  return unstable_cache(
+    async () => uncached__getItems(league),
+    [league, isUnavailablePrerenderAllowed ? "emergency" : "strict"],
+    {
+      tags: [`items-${league}`],
+      revalidate: 3600, // 1 hour
+    },
+  )();
 };

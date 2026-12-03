@@ -1,8 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const { unstableCacheMock } = vi.hoisted(() => ({
+  unstableCacheMock: vi.fn((fn: () => unknown) => fn),
+}));
+
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({
-  unstable_cache: (fn: () => unknown) => fn,
+  unstable_cache: unstableCacheMock,
 }));
 vi.mock("next/server", () => ({
   after: (task: Promise<unknown> | (() => unknown)) => {
@@ -832,6 +836,43 @@ describe("item data wide event logging", () => {
           message: "Item data fetch failed",
         }),
       }),
+    );
+  });
+});
+
+describe("item data cache keys", () => {
+  it.each([
+    {
+      name: "normal build",
+      phase: "phase-production-build",
+      override: undefined,
+      mode: "strict",
+    },
+    {
+      name: "emergency build",
+      phase: "phase-production-build",
+      override: "1",
+      mode: "emergency",
+    },
+    {
+      name: "runtime with the override present",
+      phase: "phase-production-server",
+      override: "1",
+      mode: "strict",
+    },
+  ])("uses the $mode key for a $name", async ({ phase, override, mode }) => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PHASE", phase);
+    if (override) vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", override);
+    unstableCacheMock.mockReturnValueOnce(vi.fn());
+    const { getItems } = await import("@/lib/item-data/item-data");
+
+    await getItems("standard");
+
+    expect(unstableCacheMock).toHaveBeenCalledWith(
+      expect.any(Function),
+      ["standard", mode],
+      { tags: ["items-standard"], revalidate: 3600 },
     );
   });
 });
