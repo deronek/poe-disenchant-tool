@@ -39,7 +39,7 @@ Dust values come from community-sourced mappings based on ilvl 84 data.
 
 ### Key metrics
 
-- **Dust / Chaos.** `dustValue / chaosPrice`. Higher is more efficient.
+- **Dust / Chaos.** `dustValue / acquisitionChaosCost`, where acquisition cost is the item price plus any applicable Catalyst Cost. Higher is more efficient.
 - **Gold Fee.** The estimated gold cost charged by the trade site for async trades.
 - **Dust / Gold.** `dustValue / goldFee`. Higher means more dust per gold spent.
 - **Dust / Total Cost.** Dust divided by the item's Total Cost: its price, any Catalyst Cost, and the Gold Fee converted to Chaos at your Gold valuation (see [Efficiency](#efficiency)).
