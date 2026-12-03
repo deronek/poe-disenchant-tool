@@ -608,7 +608,7 @@ export abstract class PoEDisenchantPageBase {
   get tabbedFilterPopover() {
     return this.page
       .locator('[role="dialog"]')
-      .filter({ hasText: /apply filter/i });
+      .filter({ hasText: /range filters/i });
   }
 
   get priceTabTrigger() {
@@ -1022,7 +1022,7 @@ export abstract class PoEDisenchantPageBase {
 
   // Gold Valuation Slider (visible in total-cost mode only)
   get goldValuationSlider() {
-    return this.sliderRootNamed("Chaos value per ten thousand Gold");
+    return this.sliderRootNamed("Gold valuation in Chaos per 10,000 Gold");
   }
 
   get goldValuationThumb() {
@@ -1069,9 +1069,9 @@ export abstract class PoEDisenchantPageBase {
       return parseFloat(match[1].replace(/,/g, ""));
     };
     return {
-      price: parse("Price(?: \\+ Catalysts)?", "Chaos"),
+      price: parse("Price(?: \\+ Catalyst Cost)?", "Chaos"),
       goldFee: parse("Gold Fee", "Gold"),
-      goldEquivalent: parse("Gold Equivalent", "Chaos"),
+      goldEquivalent: parse("Gold Fee in Chaos", "Chaos"),
       totalCost: parse("Total Cost", "Chaos"),
     };
   }

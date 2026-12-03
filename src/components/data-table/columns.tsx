@@ -245,12 +245,12 @@ const DustPerChaosCell: AppColumnDef["cell"] =
 const EfficiencyHeader: ColumnDefTemplate<AppHeaderContext> =
   function EfficiencyHeaderComponent() {
     const { settings } = useEfficiencySettings();
-    const { label, columnLabel } = EFFICIENCY_MODES[settings.mode];
+    const { columnLabel } = EFFICIENCY_MODES[settings.mode];
 
     return (
       <span
         className="block truncate whitespace-nowrap"
-        aria-label={`Efficiency metric: ${label}`}
+        aria-label={`Efficiency · ${columnLabel}`}
       >
         <span>Efficiency</span>
 
@@ -430,7 +430,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (low stock warning)" : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
@@ -487,7 +487,7 @@ function MarkCheckbox({ row, name }: { row: AppRow; name: string }) {
         className="border-primary/30 hover:border-primary/40 size-7"
         checked={selected}
         onCheckedChange={(v) => row.toggleSelected(v === true)}
-        aria-label={`Mark ${name} as completed`}
+        aria-label={`Mark ${name} as purchased`}
       />
     </div>
   );
@@ -574,7 +574,7 @@ export const createColumns = (
           "text-right tabular-nums relative " +
           "bg-gradient-to-l from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent " +
           "after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border",
-        headerName: "Dust per Chaos",
+        headerName: "Dust / Chaos",
       },
       cell: DustPerChaosCell,
     },
@@ -599,7 +599,7 @@ export const createColumns = (
     },
     {
       id: COLUMN_IDS.TRADE_LINK,
-      header: "Trade Link",
+      header: "Trade Search",
       size: 80,
       enableSorting: false,
       cell: TradeLinkCell,

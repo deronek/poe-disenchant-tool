@@ -12,16 +12,15 @@ export function DustInfo() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm leading-relaxed">
-          Dust value considers optimal quality investment based on real-time
-          catalyst pricing.
+          Quality rules depend on the item type.
         </p>
 
         <div className="grid grid-cols-[auto_auto] gap-x-3 gap-y-2">
           <div>
-            <Badge variant="secondary">Weapons & Armors</Badge>
+            <Badge variant="secondary">Weapons & Armour</Badge>
           </div>
           <div>
-            <Badge variant="green">Always Quality to 20%</Badge>
+            <Badge variant="green">Always 20% Quality</Badge>
           </div>
           <div>
             <Badge variant="secondary">Quivers</Badge>
@@ -33,18 +32,18 @@ export function DustInfo() {
             <Badge variant="secondary">Jewellery</Badge>
           </div>
           <div>
-            <Badge variant="purple">Smart Quality Investment</Badge>
+            <Badge variant="purple">Higher Dust / Chaos</Badge>
           </div>
         </div>
 
         <p className="text-muted-foreground space-y-1 text-xs leading-relaxed">
           <span className="block">• 20% quality adds a +40% dust modifier</span>
           <span className="block">
-            • Jewellery quality is considered using the cheapest catalyst on the
-            market
+            • Jewellery uses q0, or q20 with the cheapest catalyst at current
+            prices
           </span>
           <span className="block">
-            • Items worth catalyst investment are highlighted in purple
+            • Items with a Catalyst Recommendation are highlighted in purple
           </span>
         </p>
       </div>

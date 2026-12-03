@@ -16,7 +16,7 @@ test.describe("Efficiency Column Headers", () => {
     );
     const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
     expect(ariaLabel).toBe(
-      `Efficiency metric: ${EFFICIENCY_MODES[defaultMode].label}`,
+      `Efficiency · ${EFFICIENCY_MODES[defaultMode].columnLabel}`,
     );
   });
 
@@ -31,7 +31,7 @@ test.describe("Efficiency Column Headers", () => {
       );
       const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
       expect(ariaLabel).toBe(
-        `Efficiency metric: ${EFFICIENCY_MODES[mode].label}`,
+        `Efficiency · ${EFFICIENCY_MODES[mode].columnLabel}`,
       );
     });
   }
@@ -138,7 +138,7 @@ test.describe("Total Cost Breakdown", () => {
     await expect(tooltip).toContainText("Total Cost Breakdown");
     await expect(tooltip).toContainText("Price");
     await expect(tooltip).toContainText("Gold Fee");
-    await expect(tooltip).toContainText("Gold Equivalent");
+    await expect(tooltip).toContainText("Gold Fee in Chaos");
     await expect(tooltip).toContainText("Total Cost");
     await expect(tooltip).toContainText("per 10,000 Gold");
   });
@@ -238,7 +238,7 @@ test.describe("Total Cost Breakdown", () => {
     for (const item of items) {
       const tooltip = await poePage.openTotalCostBreakdown(item.name);
       const hasCatalystCost =
-        (await tooltip.getByText("Price + Catalysts").count()) > 0;
+        (await tooltip.getByText("Price + Catalyst Cost").count()) > 0;
 
       if (hasCatalystCost) {
         catalystItemFound = true;

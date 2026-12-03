@@ -275,9 +275,9 @@ test.describe("Last Updated Functionality", () => {
     await poePage.verifyDateTimeAttribute(lastUpdated);
   });
 
-  test("should show absolute time in tooltip", async ({ poePage }) => {
+  test("should show exact time in tooltip", async ({ poePage }) => {
     const tooltip = await poePage.getLastUpdatedTooltip();
-    expect(tooltip).toHaveText(/absolute time/i);
+    expect(tooltip).toHaveText(/exact time/i);
 
     const absoluteTime = tooltip.locator("time").first();
     const displayedText = await absoluteTime.innerText();

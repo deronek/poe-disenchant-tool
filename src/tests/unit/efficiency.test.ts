@@ -28,9 +28,9 @@ describe("efficiency calculations", () => {
   });
 
   it("calculates Dust per cost, guarding against zero cost", () => {
-    // Dust per Gold: 150k dust / 10k gold fee
+    // Dust / Gold: 150k dust / 10k gold fee
     expect(calculateDustPerCost(150_000, 10_000)).toBe(15);
-    // Dust per Total Cost: effective cost of (acq 10 + 10k gold @ 5c/10k) = 15
+    // Dust / Total Cost: Total Cost of (acq 10 + 10k gold @ 5c/10k) = 15
     expect(calculateDustPerCost(150_000, 15)).toBe(10_000);
     expect(calculateDustPerCost(150_000, 0)).toBe(0);
   });

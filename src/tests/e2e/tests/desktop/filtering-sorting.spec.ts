@@ -382,8 +382,9 @@ test.describe("Tabbed Filter Functionality", () => {
     poePage,
   }) => {
     await poePage.openTabbedFilter();
-    // Set price filter
+    // Set price filter with both bounds, which still counts as one filter
     await poePage.setFilterValuePercent("price", "lower", 50);
+    await poePage.setFilterValuePercent("price", "upper", 90);
     await poePage.verifyFilterChipVisible("price", true);
 
     // Set dust filter
@@ -393,6 +394,10 @@ test.describe("Tabbed Filter Functionality", () => {
     // Set gold fee filter
     await poePage.setFilterValuePercent("gold", "lower", 25);
     await poePage.verifyFilterChipVisible("gold", true);
+
+    await expect(poePage.tabbedFilterResetAllButton).toHaveText(
+      "Clear All (3)",
+    );
 
     // Reset all
     await poePage.tabbedFilterResetAllButton.click();

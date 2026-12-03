@@ -23,12 +23,12 @@ test.describe("League Selector Functionality", () => {
 });
 
 test.describe("Last Updated Functionality", () => {
-  test("should show absolute time in a tap popover instead of a hover tooltip", async ({
+  test("should show exact time in a tap popover instead of a hover tooltip", async ({
     poePage,
   }) => {
     const popover = await poePage.getLastUpdatedPopover();
 
-    await expect(popover).toHaveText(/absolute time/i);
+    await expect(popover).toHaveText(/exact time/i);
     const absoluteTime = popover.locator("time").first();
     const displayedText = await absoluteTime.innerText();
     expect(displayedText.trim().length).toBeGreaterThan(0);

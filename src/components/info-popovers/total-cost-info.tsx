@@ -33,13 +33,14 @@ export function TotalCostInfo({
         <h4 className="text-sm font-semibold">Total Cost Breakdown</h4>
       </div>
       <p className="text-sm leading-relaxed">
-        Total Cost adds your selected Chaos valuation of the Gold Fee to the
-        item cost.
+        Total Cost is the item price
+        {shouldCatalyst ? " and Catalyst Cost" : ""} plus the Gold Fee converted
+        to Chaos.
       </p>
       <div className="grid grid-cols-[auto_auto] gap-x-3 gap-y-2">
         <div>
           <Badge variant="secondary">
-            {shouldCatalyst ? "Price + Catalysts" : "Price"}
+            {shouldCatalyst ? "Price + Catalyst Cost" : "Price"}
           </Badge>
         </div>
         <div>
@@ -54,7 +55,7 @@ export function TotalCostInfo({
           <Badge variant="amber">{numberFormatter.format(goldCost)} Gold</Badge>
         </div>
         <div>
-          <Badge variant="secondary">Gold Equivalent</Badge>
+          <Badge variant="secondary">Gold Fee in Chaos</Badge>
         </div>
         <div>
           <Badge variant="blue">

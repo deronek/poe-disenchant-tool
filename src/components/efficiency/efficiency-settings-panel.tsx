@@ -119,7 +119,7 @@ export function EfficiencySettingsPanel({ onClose }: { onClose: () => void }) {
             value={[draftGoldValue]}
             onValueChange={([v]) => setDraftGoldValue(v)}
             onValueCommit={([v]) => updateSettings({ goldValueChaosPer10k: v })}
-            aria-label="Chaos value per ten thousand Gold"
+            aria-label="Gold valuation in Chaos per 10,000 Gold"
             aria-describedby="gold-valuation-description"
           />
           <div className="text-muted-foreground grid grid-cols-3 text-xs">
@@ -151,8 +151,9 @@ export function EfficiencySettingsPanel({ onClose }: { onClose: () => void }) {
             id="gold-valuation-description"
             className="text-muted-foreground text-xs leading-relaxed"
           >
-            Sets how much 10,000 Gold is worth to you in Chaos. This value is
-            added to the item price when calculating Total Cost.
+            Sets how much 10,000 Gold is worth to you in Chaos. The Gold Fee is
+            converted at this rate and added to the item price to calculate
+            Total Cost.
           </p>
         </div>
       )}

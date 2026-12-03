@@ -10,10 +10,10 @@ export function ItemMarkingInfo() {
         <h4 className="text-sm font-semibold">Item Marking</h4>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="leading-relaxed">Mark items you have traded recently.</p>
+        <p className="leading-relaxed">Mark items you have purchased.</p>
         <div className="flex items-center gap-2">
           <Badge variant="secondary" className="text-xs">
-            Local Storage
+            Saved Locally
           </Badge>
           <Badge variant="outline" className="text-xs">
             Visual Only

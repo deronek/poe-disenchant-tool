@@ -9,7 +9,7 @@ test("should display correct column headers", async ({ poePage }) => {
     "Dust Value",
     "Dust / Chaos",
     "Gold Fee",
-    "Trade Link",
+    "Trade Search",
     "Mark",
   ];
 
