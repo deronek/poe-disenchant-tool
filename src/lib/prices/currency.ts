@@ -3,12 +3,11 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { z } from "zod";
 
-import type { ApiResult } from "./external-api";
 import { getLeagueApiName, League } from "../leagues";
 import { isDevelopment } from "../utils-server";
 import {
-  createExternalApiError,
-  getApiResultStatusCode,
+  ExternalApiError,
+  fetchExternalApiJson,
   toExternalApiErrorContext,
 } from "./external-api";
 import { USER_AGENT } from "./utils";
@@ -72,104 +71,21 @@ export type CurrencyDataResult = {
   context: CurrencyFetchContext;
 };
 
-const createCurrencyFetchError = ({
-  league,
-  status,
-  kind,
-  message,
-  cause,
-}: {
-  league: League;
-  status?: number;
-  kind: "http" | "network" | "schema";
-  message: string;
-  cause?: unknown;
-}) => {
-  return createExternalApiError({
-    source: "currency",
-    league,
-    resource: "Currency",
-    kind,
-    status,
-    message,
-    cause,
-  });
-};
-
-// Fetch currency data from poe.ninja API
-const fetchCurrencyData = async (
-  league: League,
-): Promise<ApiResult<CurrencyOverviewResponse>> => {
+const fetchCurrencyData = async (league: League) => {
   const leagueApiName = getLeagueApiName(league);
   const url = `https://poe.ninja/poe1/api/economy/exchange/current/overview?league=${encodeURIComponent(leagueApiName)}&type=Currency`;
 
-  try {
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": USER_AGENT,
-      },
-    });
-
-    if (!response.ok) {
-      return {
-        ok: false,
-        error: createCurrencyFetchError({
-          league,
-          status: response.status,
-          kind: "http",
-          message: `Failed to fetch currency data for ${leagueApiName}: ${response.status} ${response.statusText}`,
-        }),
-      };
-    }
-
-    let json: unknown;
-
-    try {
-      json = await response.json();
-    } catch (error) {
-      return {
-        ok: false,
-        error: createCurrencyFetchError({
-          league,
-          status: response.status,
-          kind: "schema",
-          message: `Malformed JSON for currency payload for ${leagueApiName}`,
-          cause: error,
-        }),
-      };
-    }
-
-    const parsed = CurrencyOverviewResponseSchema.safeParse(json);
-
-    if (!parsed.success) {
-      return {
-        ok: false,
-        error: createCurrencyFetchError({
-          league,
-          status: response.status,
-          kind: "schema",
-          message: `Invalid currency payload for ${leagueApiName}`,
-          cause: parsed.error,
-        }),
-      };
-    }
-
-    return {
-      ok: true,
-      data: parsed.data,
-      statusCode: response.status,
-    };
-  } catch (error) {
-    return {
-      ok: false,
-      error: createCurrencyFetchError({
-        league,
-        kind: "network",
-        message: `Failed to fetch currency data for ${leagueApiName}`,
-        cause: error,
-      }),
-    };
-  }
+  return fetchExternalApiJson(url, {
+    schema: CurrencyOverviewResponseSchema,
+    headers: {
+      "User-Agent": USER_AGENT,
+    },
+    source: "currency",
+    league,
+    resource: "Currency",
+    name: "currency data",
+    payloadName: "currency",
+  });
 };
 
 // Process raw currency data into useful format
@@ -221,6 +137,20 @@ const processCurrencyData = (
   };
 };
 
+const createCurrencyDataFallback = (
+  error: ExternalApiError,
+): CurrencyDataResult => ({
+  data: { catalyst: null, divineRate: null },
+  context: {
+    source: "poe.ninja",
+    status_code: error.status,
+    fetch_failed: true,
+    has_catalyst: false,
+    has_divine_rate: false,
+    error: toExternalApiErrorContext(error),
+  },
+});
+
 // Uncached version that does the actual work
 const uncached__getCurrencyData = async (
   league: League,
@@ -250,17 +180,7 @@ const uncached__getCurrencyData = async (
 
   const rawData = await fetchCurrencyData(league);
   if (!rawData.ok) {
-    return {
-      data: { catalyst: null, divineRate: null },
-      context: {
-        source: "poe.ninja",
-        status_code: getApiResultStatusCode(rawData),
-        fetch_failed: true,
-        has_catalyst: false,
-        has_divine_rate: false,
-        error: toExternalApiErrorContext(rawData.error),
-      },
-    };
+    return createCurrencyDataFallback(rawData.error);
   }
 
   const data = processCurrencyData(rawData.data);
@@ -268,7 +188,7 @@ const uncached__getCurrencyData = async (
     data,
     context: {
       source: "poe.ninja",
-      status_code: getApiResultStatusCode(rawData),
+      status_code: rawData.statusCode,
       fetch_failed: false,
       has_catalyst: data.catalyst !== null,
       has_divine_rate: data.divineRate !== null,
