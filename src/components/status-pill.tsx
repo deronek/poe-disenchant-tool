@@ -63,23 +63,3 @@ export function StatusPillItem({ children }: { children: ReactNode }) {
     </span>
   );
 }
-
-export function StatusPillGroup({
-  visibleCount,
-  children,
-}: {
-  visibleCount: number;
-  children: ReactNode;
-}) {
-  if (visibleCount === 0) return null;
-
-  if (visibleCount > 1) {
-    return (
-      <span className="inline-flex flex-wrap items-center gap-2">
-        {children}
-      </span>
-    );
-  }
-
-  return <span className="contents">{children}</span>;
-}

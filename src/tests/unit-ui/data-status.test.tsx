@@ -74,10 +74,11 @@ function expectStatusVisibility({
 describe("DataStatus", () => {
   afterEach(cleanup);
 
-  it("renders nothing when all data is healthy", () => {
+  it("hides the status group when all data is healthy", () => {
     const { container } = renderStatus({});
 
-    expect(container.firstChild).toBeNull();
+    expect(container.firstElementChild?.className).toContain("empty:hidden");
+    expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
   });
 
   it("renders the outage pill when all price data is unavailable", async () => {

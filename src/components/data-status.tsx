@@ -5,19 +5,14 @@ import {
   isPriceDataDegraded,
   PriceDataStatus,
 } from "@/components/price-data-status";
-import { StatusPillGroup } from "@/components/status-pill";
 
 export function DataStatus({ status }: { status: ItemDataStatus }) {
   const priceDegraded = isPriceDataDegraded(status.prices);
-  const visibleCount =
-    Number(priceDegraded) +
-    Number(status.currency.usedDefaultDivineRate) +
-    Number(status.currency.usedDefaultCatalystPrice);
 
   return (
-    <StatusPillGroup visibleCount={visibleCount}>
+    <span className="inline-flex flex-wrap items-center gap-2 empty:hidden">
       {priceDegraded && <PriceDataStatus status={status.prices} />}
       <CurrencyDataStatus status={status.currency} />
-    </StatusPillGroup>
+    </span>
   );
 }

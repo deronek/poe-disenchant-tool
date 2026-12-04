@@ -2,7 +2,6 @@ import type { ErrorObject } from "serialize-error";
 import type { ZodType } from "zod";
 import { serializeError } from "serialize-error";
 
-import type { PriceFetchContext } from "./prices";
 import { getLeagueApiName, League } from "../leagues";
 
 export type ExternalApiSource = "prices" | "currency";
@@ -50,17 +49,6 @@ export class ExternalApiError extends Error {
     this.context = context;
   }
 }
-
-export type PriceDataUnavailableError = ExternalApiError & {
-  context: { prices: PriceFetchContext };
-};
-
-export const isPriceDataUnavailableError = (
-  error: unknown,
-): error is PriceDataUnavailableError =>
-  error instanceof ExternalApiError &&
-  error.source === "prices" &&
-  error.context?.prices !== undefined;
 
 export const createExternalApiError = (
   params: ExternalApiErrorParams,

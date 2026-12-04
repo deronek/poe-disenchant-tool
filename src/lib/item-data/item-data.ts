@@ -13,7 +13,7 @@ import {
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
-import { isPriceDataUnavailableError } from "@/lib/prices/external-api";
+import { isPriceDataUnavailableError } from "@/lib/prices/prices";
 import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 

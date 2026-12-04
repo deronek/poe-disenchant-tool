@@ -6,7 +6,7 @@ import { BASE_URL, getDescriptionWithLeague, TITLE } from "@/lib/constants";
 import { GITHUB_AUTHOR_NAME, GITHUB_AUTHOR_URL } from "@/lib/github";
 import { getItems } from "@/lib/item-data";
 import { getLeagueDatePublished, getLeagueName, League } from "@/lib/leagues";
-import { isPriceDataUnavailableError } from "@/lib/prices/external-api";
+import { isPriceDataUnavailableError } from "@/lib/prices/prices";
 import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 
 interface LeagueContentServerProps {

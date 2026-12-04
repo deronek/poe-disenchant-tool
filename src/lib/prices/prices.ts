@@ -108,6 +108,17 @@ export type PriceDataResult = {
   context: PriceFetchContext;
 };
 
+export type PriceDataUnavailableError = ExternalApiError & {
+  context: { prices: PriceFetchContext };
+};
+
+export const isPriceDataUnavailableError = (
+  error: unknown,
+): error is PriceDataUnavailableError =>
+  error instanceof ExternalApiError &&
+  error.source === "prices" &&
+  error.context?.prices !== undefined;
+
 type PriceTypeData = {
   items: InternalItem[];
   diagnostics: {

@@ -261,7 +261,7 @@ describe("item data wide event logging", () => {
     );
   });
 
-  it("returns emergency partial item data and emits a degraded event", async () => {
+  it("returns emergency partial item data with currency fallbacks", async () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build");
     vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
     vi.doMock("@/lib/prices", () => ({
@@ -283,7 +283,12 @@ describe("item data wide event logging", () => {
           },
         }),
       ),
-      getCurrencyData: vi.fn().mockResolvedValue(makeCurrencyDataResult()),
+      getCurrencyData: vi.fn().mockResolvedValue(
+        makeCurrencyDataResult({
+          data: { catalyst: null, divineRate: null },
+          context: { fetch_failed: true, error: currencyDownError },
+        }),
+      ),
     }));
 
     const { getItems } = await import("@/lib/item-data/item-data");
@@ -298,8 +303,8 @@ describe("item data wide event logging", () => {
           invalidLineCount: 0,
         },
         currency: {
-          usedDefaultCatalystPrice: false,
-          usedDefaultDivineRate: false,
+          usedDefaultCatalystPrice: true,
+          usedDefaultDivineRate: true,
         },
       },
     });
@@ -315,6 +320,7 @@ describe("item data wide event logging", () => {
             UniqueArmour: expect.objectContaining({ kind: "http" }),
           }),
         }),
+        currency: expect.objectContaining({ fetch_failed: true }),
       }),
     );
   });

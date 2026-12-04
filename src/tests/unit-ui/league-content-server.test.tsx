@@ -4,14 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { getItemsMock } = vi.hoisted(() => ({ getItemsMock: vi.fn() }));
 
-vi.mock("@/lib/utils-server", () => ({
-  get isUnavailablePrerenderAllowed() {
-    return (
-      process.env.NEXT_PHASE === "phase-production-build" &&
-      process.env.ALLOW_UNAVAILABLE_PRERENDER === "1"
-    );
-  },
-}));
 vi.mock("@/lib/item-data", () => ({ getItems: getItemsMock }));
 vi.mock("@/components/last-updated", () => ({
   default: () => <div data-testid="last-updated" />,
