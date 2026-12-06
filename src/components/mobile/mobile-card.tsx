@@ -129,21 +129,13 @@ const GoldInfoPopover = React.memo(function GoldInfoPopover() {
 });
 
 function TotalCostInfoPopover({
-  itemName,
+  item,
   details,
-  price,
-  acquisitionChaosCost,
-  goldCost,
   goldValueChaosPer10k,
-  shouldCatalyst,
 }: {
-  itemName: string;
+  item: ViewItem;
   details: TotalCostDetails;
-  price: number;
-  acquisitionChaosCost: number;
-  goldCost: number;
   goldValueChaosPer10k: number;
-  shouldCatalyst: boolean;
 }) {
   return (
     <Popover>
@@ -152,7 +144,7 @@ function TotalCostInfoPopover({
           variant="ghost"
           size="sm"
           className="hover:text-foreground size-6 p-0 text-blue-600 dark:text-blue-400"
-          aria-label={`Show total cost breakdown for ${itemName}`}
+          aria-label={`Show total cost breakdown for ${item.name}`}
         >
           <Info className="size-5" />
         </Button>
@@ -164,12 +156,9 @@ function TotalCostInfoPopover({
         align="start"
       >
         <TotalCostInfo
+          item={item}
           details={details}
-          price={price}
-          acquisitionChaosCost={acquisitionChaosCost}
-          goldCost={goldCost}
           goldValueChaosPer10k={goldValueChaosPer10k}
-          shouldCatalyst={shouldCatalyst}
         />
       </PopoverContent>
     </Popover>
@@ -397,6 +386,7 @@ function DustPerChaosSection({
 function EfficiencySection({ item }: { item: ViewItem }) {
   const { settings } = useEfficiencySettings();
   const { lowStockThreshold } = useLeagueSession();
+  const details = item.totalCostDetails;
 
   return (
     <div className="flex justify-between gap-3">
@@ -408,15 +398,11 @@ function EfficiencySection({ item }: { item: ViewItem }) {
             {EFFICIENCY_MODES[settings.mode].columnLabel}
           </p>
 
-          {item.totalCostDetails !== null && (
+          {details !== null && (
             <TotalCostInfoPopover
-              itemName={item.name}
-              details={item.totalCostDetails}
-              price={item.chaos}
-              acquisitionChaosCost={item.acquisitionChaosCost}
-              goldCost={item.goldCost}
+              item={item}
+              details={details}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}
-              shouldCatalyst={item.shouldCatalyst}
             />
           )}
         </div>

@@ -267,11 +267,12 @@ const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
 }) {
   const { settings } = useEfficiencySettings();
   const item = row.original;
+  const details = item.totalCostDetails;
   const value = row.getValue(COLUMN_IDS.EFFICIENCY) as number;
 
   return (
     <span className="flex w-full items-center justify-end gap-1">
-      {item.totalCostDetails !== null && (
+      {details !== null && (
         <Tooltip>
           <TooltipTrigger
             aria-label={`Show total cost breakdown for ${item.name}`}
@@ -282,12 +283,9 @@ const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
 
           <TooltipContent variant="popover" className="max-w-[340px] text-sm">
             <TotalCostInfo
-              details={item.totalCostDetails}
-              price={item.chaos}
-              acquisitionChaosCost={item.acquisitionChaosCost}
-              goldCost={item.goldCost}
+              item={item}
+              details={details}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}
-              shouldCatalyst={item.shouldCatalyst}
             />
           </TooltipContent>
         </Tooltip>

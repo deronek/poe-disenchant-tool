@@ -1,15 +1,18 @@
 import type { TotalCostDetails } from "@/lib/efficiency";
+import type { Item } from "@/lib/item-data";
 
 import { TotalCostIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 
+type TotalCostItem = Pick<
+  Item,
+  "chaos" | "acquisitionChaosCost" | "goldCost" | "shouldCatalyst"
+>;
+
 interface TotalCostInfoProps {
+  item: TotalCostItem;
   details: TotalCostDetails;
-  price: number;
-  acquisitionChaosCost: number;
-  goldCost: number;
   goldValueChaosPer10k: number;
-  shouldCatalyst: boolean;
 }
 
 const numberFormatter = new Intl.NumberFormat("en", {
@@ -17,13 +20,13 @@ const numberFormatter = new Intl.NumberFormat("en", {
 });
 
 export function TotalCostInfo({
+  item,
   details,
-  price,
-  acquisitionChaosCost,
-  goldCost,
   goldValueChaosPer10k,
-  shouldCatalyst,
 }: TotalCostInfoProps) {
+  const { chaos: price, acquisitionChaosCost, goldCost, shouldCatalyst } = item;
+  const { goldChaosCost, effectiveChaosCost } = details;
+
   return (
     <div className="flex flex-col gap-3 text-wrap">
       <div className="flex items-center gap-2">
@@ -69,7 +72,7 @@ export function TotalCostInfo({
         </div>
         <div>
           <Badge variant="blue">
-            {numberFormatter.format(details.goldChaosCost)} Chaos
+            {numberFormatter.format(goldChaosCost)} Chaos
           </Badge>
         </div>
         <div>
@@ -77,7 +80,7 @@ export function TotalCostInfo({
         </div>
         <div>
           <Badge variant="green">
-            {numberFormatter.format(details.effectiveChaosCost)} Chaos
+            {numberFormatter.format(effectiveChaosCost)} Chaos
           </Badge>
         </div>
       </div>
