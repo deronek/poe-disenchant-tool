@@ -14,10 +14,6 @@ test.describe("Efficiency Column Headers", () => {
     await poePage.verifyEfficiencyColumnHeader(
       EFFICIENCY_MODES[defaultMode].columnLabel,
     );
-    const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
-    expect(ariaLabel).toBe(
-      `Efficiency · ${EFFICIENCY_MODES[defaultMode].columnLabel}`,
-    );
   });
 
   for (const mode of EfficiencyModeSchema.options) {
@@ -28,10 +24,6 @@ test.describe("Efficiency Column Headers", () => {
 
       await poePage.verifyEfficiencyColumnHeader(
         EFFICIENCY_MODES[mode].columnLabel,
-      );
-      const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
-      expect(ariaLabel).toBe(
-        `Efficiency · ${EFFICIENCY_MODES[mode].columnLabel}`,
       );
     });
   }

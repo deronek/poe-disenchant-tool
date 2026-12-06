@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/popover";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES } from "@/lib/efficiency";
+import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { useRowSelected } from "@/lib/use-row-selected";
 
 // Compact number formatter for mobile cards
@@ -393,9 +393,7 @@ function EfficiencySection({ item }: { item: ViewItem }) {
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex h-6 items-center gap-1">
           <p className="text-muted-foreground min-w-0 truncate text-xs">
-            Efficiency
-            <span aria-hidden="true"> · </span>
-            {EFFICIENCY_MODES[settings.mode].columnLabel}
+            {getEfficiencyColumnHeaderName(settings.mode)}
           </p>
 
           {details !== null && (

@@ -36,7 +36,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES } from "@/lib/efficiency";
+import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { rangeFilterFn } from "@/lib/filters";
 import { useRowSelected } from "@/lib/use-row-selected";
 import { cn } from "@/lib/utils";
@@ -242,25 +242,6 @@ const DustPerChaosCell: AppColumnDef["cell"] =
       </span>
     );
   };
-
-function EfficiencyHeader({
-  columnLabel,
-  headerName,
-}: {
-  columnLabel: string;
-  headerName: string;
-}) {
-  return (
-    <span className="block truncate whitespace-nowrap" aria-label={headerName}>
-      <span>Efficiency</span>
-
-      <span className="font-normal" aria-hidden="true">
-        {" · "}
-        {columnLabel}
-      </span>
-    </span>
-  );
-}
 
 const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
   row,
@@ -500,9 +481,6 @@ export const createColumns = (
   divinePriceThreshold: number | null,
   efficiencyMode: EfficiencyMode,
 ): AppColumnDef[] => {
-  const efficiencyColumnLabel = EFFICIENCY_MODES[efficiencyMode].columnLabel;
-  const efficiencyHeaderName = `Efficiency · ${efficiencyColumnLabel}`;
-
   return [
     {
       accessorKey: COLUMN_IDS.ICON,
@@ -583,17 +561,11 @@ export const createColumns = (
     },
     {
       accessorKey: COLUMN_IDS.EFFICIENCY,
-      header: () => (
-        <EfficiencyHeader
-          columnLabel={efficiencyColumnLabel}
-          headerName={efficiencyHeaderName}
-        />
-      ),
+      header: getEfficiencyColumnHeaderName(efficiencyMode),
       size: 155,
       meta: {
         className:
           "text-right tabular-nums bg-gradient-to-r from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent",
-        headerName: efficiencyHeaderName,
       },
       cell: EfficiencyCell,
     },

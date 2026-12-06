@@ -4,6 +4,7 @@ import {
   calculateDustPerCost,
   EFFICIENCY_MODES,
   EfficiencyModeSchema,
+  getEfficiencyColumnHeaderName,
   getEfficiencyResult,
 } from "./efficiency";
 import {
@@ -19,6 +20,7 @@ export {
   calculateDustPerCost,
   EFFICIENCY_MODES,
   EfficiencyModeSchema,
+  getEfficiencyColumnHeaderName,
   getEfficiencyResult,
   DEFAULT_EFFICIENCY_SETTINGS,
   EFFICIENCY_SETTINGS_STORAGE_KEY,

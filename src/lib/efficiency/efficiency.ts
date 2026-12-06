@@ -87,6 +87,10 @@ export const EFFICIENCY_MODES: Record<
   },
 };
 
+export function getEfficiencyColumnHeaderName(mode: EfficiencyMode): string {
+  return `Efficiency · ${EFFICIENCY_MODES[mode].columnLabel}`;
+}
+
 export function getEfficiencyResult(
   item: EfficiencyComputeInput,
   settings: EfficiencySettings,

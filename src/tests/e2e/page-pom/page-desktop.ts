@@ -358,15 +358,6 @@ export class PoEDisenchantDesktopPage extends PoEDisenchantPageBase {
     ).toBeVisible();
   }
 
-  async getEfficiencyHeaderAriaLabel(): Promise<string | null> {
-    const colIndex = await this.getColumnIndex("Efficiency");
-    const header = this.dataTableHeaders.nth(colIndex);
-    return header
-      .locator("span[aria-label]")
-      .first()
-      .getAttribute("aria-label");
-  }
-
   // ---------------------------
   // Total Cost Breakdown Tooltip (total-cost mode only)
   // ---------------------------

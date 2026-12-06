@@ -27,7 +27,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UnitSeparator } from "@/components/unit-separator";
 import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES, EfficiencyMode } from "@/lib/efficiency";
+import {
+  EfficiencyMode,
+  getEfficiencyColumnHeaderName,
+} from "@/lib/efficiency";
 import { assertNever, cn } from "@/lib/utils";
 
 type SortOption = {
@@ -126,7 +129,7 @@ export function MobileSortingControls<TData extends RowData>({
     },
     {
       id: COLUMN_IDS.EFFICIENCY,
-      label: `Efficiency · ${EFFICIENCY_MODES[settings.mode].columnLabel}`,
+      label: getEfficiencyColumnHeaderName(settings.mode),
       icons: <EfficiencyIcons mode={settings.mode} />,
     },
     {
