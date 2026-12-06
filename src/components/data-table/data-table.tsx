@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-table";
 import { ChevronDown } from "lucide-react";
 
-import { useEfficiencySettings } from "@/components/efficiency";
 import { MobileCardLayout, MobileToolbar } from "@/components/mobile";
 import { DataTableToolbar } from "@/components/toolbar";
 import {
@@ -21,8 +20,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES } from "@/lib/efficiency";
 import { features } from "@/lib/table-features";
 import { useRowSelected } from "@/lib/use-row-selected";
 import { DataTablePagination } from "./data-table-pagination";
@@ -69,7 +66,6 @@ export function DataTable<TData extends ViewItem>({
   data,
 }: DataTableProps<TData>) {
   const { sorting, columnFilters, columnSizing } = useDataTableState();
-  const { settings } = useEfficiencySettings();
 
   // External rowSelection atom - single source of truth
   const rowSelection = useCreateAtom<RowSelectionState>({});
@@ -162,12 +158,10 @@ export function DataTable<TData extends ViewItem>({
                     : undefined;
 
                   const headerName =
-                    header.column.id === COLUMN_IDS.EFFICIENCY
-                      ? `Efficiency · ${EFFICIENCY_MODES[settings.mode].columnLabel}`
-                      : (header.column.columnDef.meta?.headerName ??
-                        (typeof header.column.columnDef.header === "string"
-                          ? header.column.columnDef.header
-                          : undefined));
+                    header.column.columnDef.meta?.headerName ??
+                    (typeof header.column.columnDef.header === "string"
+                      ? header.column.columnDef.header
+                      : undefined);
 
                   return (
                     <TableHead
