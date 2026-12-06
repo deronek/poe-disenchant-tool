@@ -140,7 +140,7 @@ test.describe("Total Cost Breakdown", () => {
     await expect(tooltip).toContainText("Gold Fee");
     await expect(tooltip).toContainText("Gold Fee in Chaos");
     await expect(tooltip).toContainText("Total Cost");
-    await expect(tooltip).toContainText("per 10 K Gold");
+    await expect(tooltip).toContainText("per 10,000 Gold");
   });
 
   test("should show a consistent total cost breakdown", async ({ poePage }) => {

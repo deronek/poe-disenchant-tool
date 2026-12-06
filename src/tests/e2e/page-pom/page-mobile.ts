@@ -181,7 +181,7 @@ export class PoEDisenchantMobilePage extends PoEDisenchantPageBase {
   get lastUpdatedPopoverContent() {
     return this.page
       .locator("[data-slot='popover-content']")
-      .filter({ hasText: /exact time/i });
+      .filter({ hasText: /absolute time/i });
   }
 
   async getLastUpdatedPopover() {

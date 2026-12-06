@@ -83,7 +83,8 @@ export function TotalCostInfo({
       </div>
       <p className="text-muted-foreground text-xs leading-relaxed">
         Gold is valued at {numberFormatter.format(goldValueChaosPer10k)} Chaos
-        per 10 K Gold. Fees are estimates and may vary for individual listings.
+        per 10,000 Gold. Fees are estimates and may vary for individual
+        listings.
       </p>
     </div>
   );

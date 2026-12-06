@@ -1,4 +1,3 @@
-import type { EfficiencyMode } from "@/lib/efficiency";
 import type {
   AppColumnDef,
   AppHeaderContext,
@@ -243,24 +242,25 @@ const DustPerChaosCell: AppColumnDef["cell"] =
     );
   };
 
-function EfficiencyHeader({
-  columnLabel,
-  headerName,
-}: {
-  columnLabel: string;
-  headerName: string;
-}) {
-  return (
-    <span className="block truncate whitespace-nowrap" aria-label={headerName}>
-      <span>Efficiency</span>
+const EfficiencyHeader: ColumnDefTemplate<AppHeaderContext> =
+  function EfficiencyHeaderComponent() {
+    const { settings } = useEfficiencySettings();
+    const { columnLabel } = EFFICIENCY_MODES[settings.mode];
 
-      <span className="font-normal" aria-hidden="true">
-        {" · "}
-        {columnLabel}
+    return (
+      <span
+        className="block truncate whitespace-nowrap"
+        aria-label={`Efficiency · ${columnLabel}`}
+      >
+        <span>Efficiency</span>
+
+        <span className="font-normal" aria-hidden="true">
+          {" · "}
+          {columnLabel}
+        </span>
       </span>
-    </span>
-  );
-}
+    );
+  };
 
 const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
   row,
@@ -500,11 +500,7 @@ const MarkCell: AppColumnDef["cell"] = ({ row }) => (
 
 export const createColumns = (
   divinePriceThreshold: number | null,
-  efficiencyMode: EfficiencyMode,
 ): AppColumnDef[] => {
-  const efficiencyColumnLabel = EFFICIENCY_MODES[efficiencyMode].columnLabel;
-  const efficiencyHeaderName = `Efficiency · ${efficiencyColumnLabel}`;
-
   return [
     {
       accessorKey: COLUMN_IDS.ICON,
@@ -585,17 +581,12 @@ export const createColumns = (
     },
     {
       accessorKey: COLUMN_IDS.EFFICIENCY,
-      header: () => (
-        <EfficiencyHeader
-          columnLabel={efficiencyColumnLabel}
-          headerName={efficiencyHeaderName}
-        />
-      ),
+      header: EfficiencyHeader,
       size: 155,
       meta: {
         className:
           "text-right tabular-nums bg-gradient-to-r from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent",
-        headerName: efficiencyHeaderName,
+        headerName: "Efficiency",
       },
       cell: EfficiencyCell,
     },

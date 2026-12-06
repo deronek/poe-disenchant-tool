@@ -58,7 +58,7 @@ export default function LastUpdated({ timestamp }: LastUpdatedProps) {
         </div>
         <div className="space-y-1">
           <div className="text-muted-foreground text-xs font-semibold">
-            Exact Time
+            Absolute Time
           </div>
           <time
             className="text-sm font-semibold"

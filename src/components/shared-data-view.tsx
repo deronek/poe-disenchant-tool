@@ -30,8 +30,8 @@ function EfficiencyDataView({
   const { settings } = useEfficiencySettings();
 
   const columns = React.useMemo(
-    () => createColumns(divinePriceThreshold, settings.mode),
-    [divinePriceThreshold, settings.mode],
+    () => createColumns(divinePriceThreshold),
+    [divinePriceThreshold],
   );
 
   const viewItems = React.useMemo<ViewItem[]>(
