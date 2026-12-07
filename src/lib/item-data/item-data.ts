@@ -6,14 +6,15 @@ import { after } from "next/server";
 import { emitWideEvent, normalizeError } from "@/lib/axiom/server";
 import { Item as DustItem, getDustData } from "@/lib/dust";
 import { calculateDustPerCost } from "@/lib/efficiency";
-import { League } from "@/lib/leagues";
+import { getLeagueApiName, League } from "@/lib/leagues";
 import {
   AllowedUnique,
   getCurrencyData,
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
-import { ExternalApiError } from "@/lib/prices/external-api";
+import { isPriceDataUnavailableError } from "@/lib/prices/prices";
+import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
 
 export type Item = {
@@ -38,6 +39,10 @@ export type Item = {
 };
 
 export type ItemDataStatus = {
+  prices: {
+    failedResources: AllowedUnique[];
+    invalidLineCount: number;
+  };
   currency: {
     usedDefaultCatalystPrice: boolean;
     usedDefaultDivineRate: boolean;
@@ -64,8 +69,8 @@ type ItemDataResult = {
 };
 
 type ItemDataFetchContext = {
-  prices: PriceDataResult["context"] | Record<string, never>;
-  currency: CurrencyDataResult["context"] | Record<string, never>;
+  prices?: PriceDataResult["context"];
+  currency?: CurrencyDataResult["context"];
 };
 
 type ItemDataBuildStats = {
@@ -84,26 +89,11 @@ type ItemDataBuildResult = {
   stats: ItemDataBuildStats;
 };
 
-const emptyFetchContext: Record<string, never> = {};
-
 const createUniqueId = (name: string, variant?: string) =>
   `${name}${variant ? `-${variant}` : ""}`;
 
-const getRejectedFetchContext = <TContext extends object>(
-  error: unknown,
-  target: "prices" | "currency",
-): TContext | Record<string, never> => {
-  if (!(error instanceof ExternalApiError)) {
-    return emptyFetchContext;
-  }
-
-  const context = error.context?.[target];
-  if (context != null && typeof context === "object") {
-    return context as TContext;
-  }
-
-  return emptyFetchContext;
-};
+const getRejectedPriceFetchContext = (error: unknown) =>
+  isPriceDataUnavailableError(error) ? error.context.prices : undefined;
 
 const createItemDataFetchContext = (
   priceResult: PromiseSettledResult<PriceDataResult>,
@@ -112,17 +102,11 @@ const createItemDataFetchContext = (
   prices:
     priceResult.status === "fulfilled"
       ? priceResult.value.context
-      : getRejectedFetchContext<PriceDataResult["context"]>(
-          priceResult.reason,
-          "prices",
-        ),
+      : getRejectedPriceFetchContext(priceResult.reason),
   currency:
     currencyResult.status === "fulfilled"
       ? currencyResult.value.context
-      : getRejectedFetchContext<CurrencyDataResult["context"]>(
-          currencyResult.reason,
-          "currency",
-        ),
+      : undefined,
 });
 
 const createItemDataFetchError = (
@@ -144,7 +128,7 @@ const createItemDataFetchError = (
 };
 
 const buildItemDataResult = (
-  priceData: PriceDataResult["items"],
+  priceData: PriceDataResult,
   currencyData: CurrencyDataResult["data"],
 ): ItemDataBuildResult => {
   const dustData = getDustData();
@@ -166,7 +150,7 @@ const buildItemDataResult = (
   const merged: Item[] = [];
   let id = 0;
 
-  for (const priceItem of priceData) {
+  for (const priceItem of priceData.items) {
     if (ITEMS_TO_IGNORE.includes(priceItem.name)) {
       ignoredItemCount += 1;
       continue;
@@ -228,6 +212,10 @@ const buildItemDataResult = (
         details: currencyData.catalyst?.details,
       },
       dataStatus: {
+        prices: {
+          failedResources: priceData.context.resources_failed,
+          invalidLineCount: priceData.context.invalid_line_count,
+        },
         currency: {
           usedDefaultCatalystPrice,
           usedDefaultDivineRate,
@@ -260,19 +248,32 @@ const emitItemDataFetchEventSafely = async ({
   stats?: ItemDataBuildStats;
   error?: unknown;
 }): Promise<void> => {
-  const outcome = error === undefined ? "success" : "error";
+  const hasDegradedFetch =
+    (fetchContext.prices?.resources_failed.length ?? 0) > 0 ||
+    (fetchContext.prices?.invalid_line_count ?? 0) > 0 ||
+    fetchContext.currency?.fetch_failed === true ||
+    stats?.usedDefaultCatalystPrice === true ||
+    stats?.usedDefaultDivineRate === true;
+  const outcome =
+    error !== undefined ? "error" : hasDegradedFetch ? "degraded" : "success";
   const event: LogRecord = {
     event_name: "item_data_fetch",
     message:
-      outcome === "success"
-        ? "Item data fetch completed"
-        : "Item data fetch failed",
+      outcome === "error"
+        ? "Item data fetch failed"
+        : outcome === "degraded"
+          ? "Item data fetch completed with errors"
+          : "Item data fetch completed",
     operation: "getItems",
     league,
     outcome,
     duration_ms: durationMs,
-    prices: fetchContext.prices,
-    currency: fetchContext.currency,
+    ...(fetchContext.prices === undefined
+      ? {}
+      : { prices: fetchContext.prices }),
+    ...(fetchContext.currency === undefined
+      ? {}
+      : { currency: fetchContext.currency }),
   };
 
   if (stats !== undefined) {
@@ -286,7 +287,9 @@ const emitItemDataFetchEventSafely = async ({
       catalyst_fallback_used: stats.usedDefaultCatalystPrice,
       divine_rate_fallback_used: stats.usedDefaultDivineRate,
     };
-  } else {
+  }
+
+  if (error !== undefined) {
     event.error = normalizeError(error);
   }
 
@@ -322,6 +325,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
     getCurrencyData(league),
   ]);
   const fetchContext = createItemDataFetchContext(priceResult, currencyResult);
+  let stats: ItemDataBuildStats | undefined;
 
   try {
     if (
@@ -332,9 +336,16 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
     }
 
     const result = buildItemDataResult(
-      priceResult.value.items,
+      priceResult.value,
       currencyResult.value.data,
     );
+    stats = result.stats;
+
+    if (result.data.items.length === 0) {
+      throw new Error(
+        `Price fetch produced zero usable items after dust matching for ${getLeagueApiName(league)}`,
+      );
+    }
 
     scheduleItemDataFetchEvent({
       league,
@@ -349,6 +360,7 @@ const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
       league,
       durationMs: Date.now() - startedAt,
       fetchContext,
+      stats,
       error,
     });
 
@@ -450,8 +462,12 @@ function calculateLowStockThreshold(items: Item[]) {
 }
 
 export const getItems = async (league: League) => {
-  return unstable_cache(async () => uncached__getItems(league), [league], {
-    tags: [`items-${league}`],
-    revalidate: 3600, // 1 hour
-  })();
+  return unstable_cache(
+    async () => uncached__getItems(league),
+    [league, isUnavailablePrerenderAllowed ? "emergency" : "strict"],
+    {
+      tags: [`items-${league}`],
+      revalidate: 3600, // 1 hour
+    },
+  )();
 };
