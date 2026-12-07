@@ -115,6 +115,30 @@ test.describe("Card Info Popovers", () => {
     });
   }
 
+  test("should fit the catalyst recommendation badge without wrapping", async ({
+    poePage,
+  }) => {
+    const [name] = await poePage.getCardNames(1);
+    const popover = await poePage.openCardInfoPopover(
+      name,
+      "Learn more about dust value calculation",
+    );
+    const badge = popover.getByText("Catalyst Recommendation", {
+      exact: true,
+    });
+
+    await expect(badge).toBeVisible();
+    await expect(badge).toHaveCSS("white-space", "nowrap");
+    const popoverBox = await popover.boundingBox();
+    const badgeBox = await badge.boundingBox();
+    expect(popoverBox).not.toBeNull();
+    expect(badgeBox).not.toBeNull();
+    expect(badgeBox!.x).toBeGreaterThanOrEqual(popoverBox!.x);
+    expect(badgeBox!.x + badgeBox!.width).toBeLessThanOrEqual(
+      popoverBox!.x + popoverBox!.width,
+    );
+  });
+
   test("should open the total cost breakdown popover on tap", async ({
     poePage,
   }) => {

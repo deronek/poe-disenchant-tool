@@ -95,7 +95,7 @@ const DustInfoPopover = React.memo(function DustInfoPopover() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[min(var(--radix-popover-content-available-width,9999px),calc(var(--spacing)*84))] min-w-77 text-sm"
+        className="w-[min(var(--radix-popover-content-available-width,9999px),calc(var(--spacing)*96))] min-w-77 text-sm"
         side="bottom"
       >
         <DustInfo />

@@ -46,7 +46,7 @@ describe("CatalystInfo", () => {
     expect(cost?.querySelectorAll('img[alt="Chaos Orb"]')).toHaveLength(2);
     expect(
       screen.getByText(
-        /Price is the raw trade listing\. These calculations include Catalyst Cost\./,
+        /Price is the raw trade listing\. Dust \/ Chaos and chaos-based Efficiency include Catalyst Cost\./,
       ),
     ).toBeTruthy();
     expect(screen.queryByText(/Dust \/ Gold/)).toBeNull();

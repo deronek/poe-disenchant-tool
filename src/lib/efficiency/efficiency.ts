@@ -67,8 +67,7 @@ export const EFFICIENCY_MODES: Record<
   "total-cost": {
     label: "Dust / Total Cost",
     columnLabel: "Total Cost",
-    description:
-      "Adds the Chaos value of the Gold Fee to the item price and any Catalyst Cost.",
+    description: "Compares Dust Value with Total Cost.",
     compute: (item, settings) => {
       const goldChaosCost = calculateGoldChaosCost(
         item.goldCost,

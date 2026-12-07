@@ -48,8 +48,8 @@ export function CatalystInfo() {
       <Separator />
 
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Price is the raw trade listing. These calculations include Catalyst
-        Cost.
+        Price is the raw trade listing. Dust / Chaos and chaos-based Efficiency
+        include Catalyst Cost.
       </p>
     </div>
   );

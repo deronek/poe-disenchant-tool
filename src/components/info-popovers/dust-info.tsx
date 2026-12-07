@@ -32,7 +32,7 @@ export function DustInfo() {
             <Badge variant="secondary">Jewellery</Badge>
           </div>
           <div>
-            <Badge variant="purple">Possible Catalyst Recommendation</Badge>
+            <Badge variant="purple">Catalyst Recommendation</Badge>
           </div>
         </div>
 
