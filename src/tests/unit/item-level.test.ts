@@ -1,16 +1,24 @@
 import { describe, expect, it } from "vitest";
 
+import { getDustData } from "@/lib/dust";
 import { getItemLevelCap, getItemLevelDustMultiplier } from "@/lib/item-level";
 
+function getCapForName(name: string): number {
+  const item = getDustData().find((item) => item.name === name);
+  if (item === undefined) throw new Error(`Missing dust item: ${name}`);
+  return getItemLevelCap(item);
+}
+
 describe("item level caps", () => {
-  it("uses the normal cap for items with restricted acquisition", () => {
-    expect(getItemLevelCap("Waxen Soul")).toBe(83);
-    expect(getItemLevelCap("Chains of Emancipation")).toBe(82);
-    expect(getItemLevelCap("Oni-Goroshi")).toBe(80);
+  it("reads restricted acquisition caps from the dust dataset", () => {
+    expect(getCapForName("Waxen Soul")).toBe(83);
+    expect(getCapForName("Chains of Emancipation")).toBe(82);
+    expect(getCapForName("Oni-Goroshi")).toBe(80);
   });
 
   it("uses ilvl 84 for items without an exception", () => {
-    expect(getItemLevelCap("Headhunter")).toBe(84);
+    expect(getCapForName("Headhunter")).toBe(84);
+    expect(getItemLevelCap({})).toBe(84);
   });
 
   it("matches the dust formula relative to ilvl 84", () => {

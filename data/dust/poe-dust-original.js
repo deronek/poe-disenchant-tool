@@ -337,6 +337,7 @@ const data = [
   },
   {
     name: "Stranglegasp",
+    tradeItemLevelCap: 83,
     baseType: "Onyx Amulet",
     dustVal: 203.28,
     w: 1,
@@ -979,6 +980,7 @@ const data = [
   },
   {
     name: "Sporeguard",
+    tradeItemLevelCap: 83,
     baseType: "Saint's Hauberk",
     dustVal: 42.21,
     w: 2,
@@ -1440,6 +1442,7 @@ const data = [
   },
   {
     name: "Qotra's Regulator",
+    tradeItemLevelCap: 83,
     baseType: "Sovereign Spiked Shield",
     dustVal: 28.74,
     w: 2,
@@ -1539,6 +1542,7 @@ const data = [
   },
   {
     name: "Winds of Change",
+    tradeItemLevelCap: 83,
     baseType: "Ancient Gauntlets",
     dustVal: 23.37,
     w: 2,
@@ -1611,6 +1615,7 @@ const data = [
   },
   {
     name: "Hand of the Fervent",
+    tradeItemLevelCap: 83,
     baseType: "Zealot Gloves",
     dustVal: 20.76,
     w: 2,
@@ -1804,6 +1809,7 @@ const data = [
   },
   {
     name: "Blackflame",
+    tradeItemLevelCap: 83,
     baseType: "Amethyst Ring",
     dustVal: 17.91,
     w: 1,
@@ -1897,6 +1903,7 @@ const data = [
   },
   {
     name: "Death's Door",
+    tradeItemLevelCap: 83,
     baseType: "Crusader Boots",
     dustVal: 17.3,
     w: 2,
@@ -1969,6 +1976,7 @@ const data = [
   },
   {
     name: "Maw of Mischief",
+    tradeItemLevelCap: 80,
     baseType: "Bone Helmet",
     dustVal: 16.8,
     w: 2,
@@ -3084,6 +3092,7 @@ const data = [
   },
   {
     name: "Breathstealer",
+    tradeItemLevelCap: 83,
     baseType: "Hydrascale Gauntlets",
     dustVal: 11.11,
     w: 2,
@@ -3111,6 +3120,7 @@ const data = [
   },
   {
     name: "Gamblesprint",
+    tradeItemLevelCap: 83,
     baseType: "Hydrascale Boots",
     dustVal: 11.11,
     w: 2,
@@ -3192,6 +3202,7 @@ const data = [
   },
   {
     name: "Unyielding Flame",
+    tradeItemLevelCap: 83,
     baseType: "Archon Kite Shield",
     dustVal: 10.82,
     w: 2,
@@ -3498,6 +3509,7 @@ const data = [
   },
   {
     name: "Temptation Step",
+    tradeItemLevelCap: 83,
     baseType: "Shagreen Boots",
     dustVal: 9.87,
     w: 2,
@@ -4083,6 +4095,7 @@ const data = [
   },
   {
     name: "The Scales of Justice",
+    tradeItemLevelCap: 83,
     baseType: "Chiming Spirit Shield",
     dustVal: 8.26,
     w: 2,
@@ -4200,6 +4213,7 @@ const data = [
   },
   {
     name: "The Stampede",
+    tradeItemLevelCap: 83,
     baseType: "Assassin's Boots",
     dustVal: 7.81,
     w: 2,
@@ -4416,6 +4430,7 @@ const data = [
   },
   {
     name: "Rotblood Promise",
+    tradeItemLevelCap: 83,
     baseType: "Unset Ring",
     dustVal: 7.34,
     w: 1,
@@ -4533,6 +4548,7 @@ const data = [
   },
   {
     name: "Cowl of the Thermophile",
+    tradeItemLevelCap: 83,
     baseType: "Ezomyte Burgonet",
     dustVal: 7.15,
     w: 2,
@@ -4542,6 +4558,7 @@ const data = [
   },
   {
     name: "Cowl of the Cryophile",
+    tradeItemLevelCap: 83,
     baseType: "Silken Hood",
     dustVal: 7.15,
     w: 2,
@@ -4632,6 +4649,7 @@ const data = [
   },
   {
     name: "Cowl of the Ceraunophile",
+    tradeItemLevelCap: 83,
     baseType: "Solaris Circlet",
     dustVal: 6.94,
     w: 2,
@@ -5343,6 +5361,7 @@ const data = [
   },
   {
     name: "The Fledgling",
+    tradeItemLevelCap: 83,
     baseType: "Lacquered Helmet",
     dustVal: 5.48,
     w: 2,
@@ -5577,6 +5596,7 @@ const data = [
   },
   {
     name: "Steelworm",
+    tradeItemLevelCap: 83,
     baseType: "Broadhead Arrow Quiver",
     dustVal: 5.17,
     w: 2,
@@ -5820,6 +5840,7 @@ const data = [
   },
   {
     name: "Xirgil's Crank",
+    tradeItemLevelCap: 83,
     baseType: "Coiled Staff",
     dustVal: 4.71,
     w: 2,
@@ -5856,6 +5877,7 @@ const data = [
   },
   {
     name: "Relic of the Pact",
+    tradeItemLevelCap: 83,
     baseType: "Sage Wand",
     dustVal: 4.71,
     w: 1,
@@ -7053,6 +7075,7 @@ const data = [
   },
   {
     name: "Survivor's Guilt",
+    tradeItemLevelCap: 83,
     baseType: "Heavy Belt",
     dustVal: 2.61,
     w: 2,
@@ -7675,6 +7698,7 @@ const data = [
   },
   {
     name: "Chains of Emancipation",
+    tradeItemLevelCap: 82,
     baseType: "Chain Belt",
     dustVal: 2.06,
     w: 2,
@@ -9070,6 +9094,7 @@ const data = [
   },
   {
     name: "Oni-Goroshi",
+    tradeItemLevelCap: 80,
     baseType: "Charan's Sword",
     dustVal: 1.03,
     w: 2,
@@ -9360,6 +9385,7 @@ const data = [
   },
   {
     name: "The Hateful Accuser",
+    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 43.48,
     w: 1,
@@ -9396,6 +9422,7 @@ const data = [
   },
   {
     name: "The Queller of Minds",
+    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 7.25,
     w: 1,
@@ -9405,6 +9432,7 @@ const data = [
   },
   {
     name: "The Selfish Shepherd",
+    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 7.25,
     w: 1,
@@ -10099,6 +10127,7 @@ const data = [
    },
    {
     name: "Waxen Soul",
+    tradeItemLevelCap: 83,
     baseType: "Saint's Hauberk",
     dustVal: 122.94,
     w: 2,

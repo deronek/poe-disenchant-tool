@@ -18,6 +18,7 @@ vi.mock("@/lib/dust", () => ({
   getDustData: () => [
     {
       name: "Waxen Soul",
+      tradeItemLevelCap: 83,
       slots: 6,
       goldCost: 100,
       dustValIlvl84: 100,
@@ -25,6 +26,7 @@ vi.mock("@/lib/dust", () => ({
     },
     {
       name: "Chains of Emancipation",
+      tradeItemLevelCap: 82,
       slots: 2,
       goldCost: 100,
       dustValIlvl84: 100,
@@ -32,6 +34,7 @@ vi.mock("@/lib/dust", () => ({
     },
     {
       name: "Oni-Goroshi",
+      tradeItemLevelCap: 80,
       slots: 6,
       goldCost: 100,
       dustValIlvl84: 100,

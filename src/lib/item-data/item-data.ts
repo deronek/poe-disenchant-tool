@@ -384,7 +384,7 @@ function calculateDustEfficiency(
   chaosCost: number;
   itemLevelCap: number;
 } {
-  const itemLevelCap = getItemLevelCap(priceItem.name);
+  const itemLevelCap = getItemLevelCap(dustItem);
   const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
   const dustAtCap = Math.round(dustItem.dustValIlvl84 * dustMultiplier);
   const dustAtCapQ20 = Math.round(dustItem.dustValIlvl84Q20 * dustMultiplier);
@@ -464,8 +464,12 @@ function calculateLowStockThreshold(items: Item[]) {
 }
 
 export const getItems = async (league: League) => {
-  return unstable_cache(async () => uncached__getItems(league), [league], {
-    tags: [`items-${league}`],
-    revalidate: 3600, // 1 hour
-  })();
+  return unstable_cache(
+    async () => uncached__getItems(league),
+    [league, "item-level-cap-v1"],
+    {
+      tags: [`items-${league}`],
+      revalidate: 3600, // 1 hour
+    },
+  )();
 };

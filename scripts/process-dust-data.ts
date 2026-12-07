@@ -25,6 +25,7 @@ const InputItemSchema = z.strictObject({
   slots: z.int().positive(),
   link: z.url().optional(),
   influenceCount: z.int().min(0).optional().default(0),
+  tradeItemLevelCap: z.int().min(65).max(84).optional().default(84),
 });
 const InputItemDataSchema = z.array(InputItemSchema);
 type InputItem = z.infer<typeof InputItemSchema>;
@@ -166,6 +167,7 @@ async function main() {
         dustValIlvl84Q20,
         goldCost,
         slots: item.slots,
+        tradeItemLevelCap: item.tradeItemLevelCap,
       };
       return outputItem;
     });

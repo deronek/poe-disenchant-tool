@@ -6,6 +6,7 @@ const data = [
     dustValIlvl84Q20: 3951115,
     goldCost: 47280,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Headhunter",
@@ -14,6 +15,7 @@ const data = [
     dustValIlvl84Q20: 3119060,
     goldCost: 42520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mageblood",
@@ -22,6 +24,7 @@ const data = [
     dustValIlvl84Q20: 3119060,
     goldCost: 42520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Defiance of Destiny",
@@ -30,6 +33,7 @@ const data = [
     dustValIlvl84Q20: 3119060,
     goldCost: 42520,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Reefbane",
@@ -38,6 +42,7 @@ const data = [
     dustValIlvl84Q20: 2979340,
     goldCost: 41640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Shroud of the Lightless",
@@ -46,6 +51,7 @@ const data = [
     dustValIlvl84Q20: 2771230,
     goldCost: 40300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stasis Prison",
@@ -54,6 +60,7 @@ const data = [
     dustValIlvl84Q20: 2771230,
     goldCost: 40300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Squire",
@@ -62,6 +69,7 @@ const data = [
     dustValIlvl84Q20: 2690520,
     goldCost: 39780,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rakiata's Dance",
@@ -70,6 +78,7 @@ const data = [
     dustValIlvl84Q20: 2690520,
     goldCost: 39780,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Angler's Plait",
@@ -78,6 +87,7 @@ const data = [
     dustValIlvl84Q20: 2570015,
     goldCost: 38960,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Starforge",
@@ -86,6 +96,7 @@ const data = [
     dustValIlvl84Q20: 3341578,
     goldCost: 57330,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidforge",
@@ -94,6 +105,7 @@ const data = [
     dustValIlvl84Q20: 4220940,
     goldCost: 76440,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Kongor's Undying Rage",
@@ -102,6 +114,7 @@ const data = [
     dustValIlvl84Q20: 2462215,
     goldCost: 38220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Echoforge",
@@ -110,6 +123,7 @@ const data = [
     dustValIlvl84Q20: 2462215,
     goldCost: 38220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lioneye's Glare",
@@ -118,6 +132,7 @@ const data = [
     dustValIlvl84Q20: 2390500,
     goldCost: 37720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Divinarius",
@@ -126,6 +141,7 @@ const data = [
     dustValIlvl84Q20: 2390500,
     goldCost: 37720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Essentia Sanguis",
@@ -134,6 +150,7 @@ const data = [
     dustValIlvl84Q20: 2390500,
     goldCost: 37720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kingmaker",
@@ -142,6 +159,7 @@ const data = [
     dustValIlvl84Q20: 2390500,
     goldCost: 37720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soul Taker",
@@ -150,6 +168,7 @@ const data = [
     dustValIlvl84Q20: 2320885,
     goldCost: 37220,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voltaxic Rift",
@@ -158,6 +177,7 @@ const data = [
     dustValIlvl84Q20: 2253265,
     goldCost: 36720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Disfavour",
@@ -166,6 +186,7 @@ const data = [
     dustValIlvl84Q20: 2253265,
     goldCost: 36720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Duskdawn",
@@ -174,6 +195,7 @@ const data = [
     dustValIlvl84Q20: 2253265,
     goldCost: 36720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodseeker",
@@ -182,6 +204,7 @@ const data = [
     dustValIlvl84Q20: 2123940,
     goldCost: 35760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Saviour",
@@ -190,6 +213,7 @@ const data = [
     dustValIlvl84Q20: 2123940,
     goldCost: 35760,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Tukohama's Fortress",
@@ -198,6 +222,7 @@ const data = [
     dustValIlvl84Q20: 2062060,
     goldCost: 35280,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kalandra's Touch",
@@ -206,6 +231,7 @@ const data = [
     dustValIlvl84Q20: 2002000,
     goldCost: 34820,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bino's Kitchen Knife",
@@ -214,6 +240,7 @@ const data = [
     dustValIlvl84Q20: 1887095,
     goldCost: 33900,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Marohi Erqi",
@@ -222,6 +249,7 @@ const data = [
     dustValIlvl84Q20: 1832110,
     goldCost: 33460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Winds of Fate",
@@ -230,6 +258,7 @@ const data = [
     dustValIlvl84Q20: 1726935,
     goldCost: 32580,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hateforge",
@@ -238,6 +267,7 @@ const data = [
     dustValIlvl84Q20: 1363250,
     goldCost: 29300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uul-Netol's Vow",
@@ -246,6 +276,7 @@ const data = [
     dustValIlvl84Q20: 1285025,
     goldCost: 28520,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soul Ascension",
@@ -254,6 +285,7 @@ const data = [
     dustValIlvl84Q20: 1508790,
     goldCost: 40080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nimis",
@@ -262,6 +294,7 @@ const data = [
     dustValIlvl84Q20: 1111740,
     goldCost: 26720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Headhunter",
@@ -270,6 +303,7 @@ const data = [
     dustValIlvl84Q20: 1108450,
     goldCost: 26680,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Yoke of Suffering",
@@ -278,6 +312,7 @@ const data = [
     dustValIlvl84Q20: 827260,
     goldCost: 23400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Manastorm",
@@ -286,6 +321,7 @@ const data = [
     dustValIlvl84Q20: 735000,
     goldCost: 22180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Bated Breath",
@@ -294,6 +330,7 @@ const data = [
     dustValIlvl84Q20: 721000,
     goldCost: 22000,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stranglegasp",
@@ -302,6 +339,7 @@ const data = [
     dustValIlvl84Q20: 711480,
     goldCost: 21860,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Replica Farrul's Fur",
@@ -310,6 +348,7 @@ const data = [
     dustValIlvl84Q20: 653030,
     goldCost: 21040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kitava's Feast",
@@ -318,6 +357,7 @@ const data = [
     dustValIlvl84Q20: 634025,
     goldCost: 20760,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Nebulis",
@@ -326,6 +366,7 @@ const data = [
     dustValIlvl84Q20: 634025,
     goldCost: 20760,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Mark",
@@ -334,6 +375,7 @@ const data = [
     dustValIlvl84Q20: 615545,
     goldCost: 20480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Windripper",
@@ -342,6 +384,7 @@ const data = [
     dustValIlvl84Q20: 597625,
     goldCost: 20220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tidebreaker",
@@ -350,6 +393,7 @@ const data = [
     dustValIlvl84Q20: 580230,
     goldCost: 19940,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Eternity Shroud",
@@ -358,6 +402,7 @@ const data = [
     dustValIlvl84Q20: 994680,
     goldCost: 39880,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Annihilation's Approach",
@@ -366,6 +411,7 @@ const data = [
     dustValIlvl84Q20: 580230,
     goldCost: 19940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eternal Damnation",
@@ -374,6 +420,7 @@ const data = [
     dustValIlvl84Q20: 580230,
     goldCost: 19940,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Duskdawn",
@@ -382,6 +429,7 @@ const data = [
     dustValIlvl84Q20: 563325,
     goldCost: 19680,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Brine Crown",
@@ -390,6 +438,7 @@ const data = [
     dustValIlvl84Q20: 546910,
     goldCost: 19420,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Atziri's Acuity",
@@ -398,6 +447,7 @@ const data = [
     dustValIlvl84Q20: 546910,
     goldCost: 19420,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Garukhan's Flight",
@@ -406,6 +456,7 @@ const data = [
     dustValIlvl84Q20: 530985,
     goldCost: 19160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tukohama's Fortress",
@@ -414,6 +465,7 @@ const data = [
     dustValIlvl84Q20: 515515,
     goldCost: 18920,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Entropic Devastation",
@@ -422,6 +474,7 @@ const data = [
     dustValIlvl84Q20: 640253,
     goldCost: 27270,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cloak of Tawm'r Isley",
@@ -430,6 +483,7 @@ const data = [
     dustValIlvl84Q20: 444675,
     goldCost: 17700,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Arakaali's Fang",
@@ -438,6 +492,7 @@ const data = [
     dustValIlvl84Q20: 406945,
     goldCost: 17000,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Martyr of Innocence",
@@ -446,6 +501,7 @@ const data = [
     dustValIlvl84Q20: 395115,
     goldCost: 16780,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Song of the Sirens",
@@ -454,6 +510,7 @@ const data = [
     dustValIlvl84Q20: 391825,
     goldCost: 16720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Alberon's Warpath",
@@ -462,6 +519,7 @@ const data = [
     dustValIlvl84Q20: 361585,
     goldCost: 16120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Maloney's Mechanism",
@@ -470,6 +528,7 @@ const data = [
     dustValIlvl84Q20: 321265,
     goldCost: 15280,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Trypanon",
@@ -478,6 +537,7 @@ const data = [
     dustValIlvl84Q20: 277130,
     goldCost: 14300,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gruthkul's Pelt",
@@ -486,6 +546,7 @@ const data = [
     dustValIlvl84Q20: 261205,
     goldCost: 13920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dialla's Malefaction",
@@ -494,6 +555,7 @@ const data = [
     dustValIlvl84Q20: 253610,
     goldCost: 13740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ralakesh's Impatience",
@@ -502,6 +564,7 @@ const data = [
     dustValIlvl84Q20: 246225,
     goldCost: 13560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skyforth",
@@ -510,6 +573,7 @@ const data = [
     dustValIlvl84Q20: 244195,
     goldCost: 13520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wraithlord",
@@ -518,6 +582,7 @@ const data = [
     dustValIlvl84Q20: 232085,
     goldCost: 13200,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eyes of the Greatwolf",
@@ -526,6 +591,7 @@ const data = [
     dustValIlvl84Q20: 959000,
     goldCost: 25000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Dark Seer",
@@ -534,6 +600,7 @@ const data = [
     dustValIlvl84Q20: 218750,
     goldCost: 12860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ryslatha's Coil",
@@ -542,6 +609,7 @@ const data = [
     dustValIlvl84Q20: 218750,
     goldCost: 12860,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shade of Solaris",
@@ -550,6 +618,7 @@ const data = [
     dustValIlvl84Q20: 206185,
     goldCost: 12520,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Void Battery",
@@ -558,6 +627,7 @@ const data = [
     dustValIlvl84Q20: 198555,
     goldCost: 12300,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Quills",
@@ -566,6 +636,7 @@ const data = [
     dustValIlvl84Q20: 198555,
     goldCost: 12300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Brass Dome",
@@ -574,6 +645,7 @@ const data = [
     dustValIlvl84Q20: 198555,
     goldCost: 12300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Light of Lunaris",
@@ -582,6 +654,7 @@ const data = [
     dustValIlvl84Q20: 194355,
     goldCost: 12200,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Seven-League Step",
@@ -590,6 +663,7 @@ const data = [
     dustValIlvl84Q20: 187145,
     goldCost: 11980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Warrior's Legacy",
@@ -598,6 +672,7 @@ const data = [
     dustValIlvl84Q20: 187145,
     goldCost: 11980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Astral Projector",
@@ -606,6 +681,7 @@ const data = [
     dustValIlvl84Q20: 187145,
     goldCost: 11980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Aegis Aurora",
@@ -614,6 +690,7 @@ const data = [
     dustValIlvl84Q20: 176400,
     goldCost: 11680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Splendour",
@@ -622,6 +699,7 @@ const data = [
     dustValIlvl84Q20: 171255,
     goldCost: 11520,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shroud of the Lightless",
@@ -630,6 +708,7 @@ const data = [
     dustValIlvl84Q20: 166285,
     goldCost: 11360,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voll's Devotion",
@@ -638,6 +717,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shavronne's Revelation",
@@ -646,6 +726,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Windripper",
@@ -654,6 +735,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Magna Eclipsis",
@@ -662,6 +744,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doryani's Fist",
@@ -670,6 +753,7 @@ const data = [
     dustValIlvl84Q20: 156730,
     goldCost: 11060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Indigon",
@@ -678,6 +762,7 @@ const data = [
     dustValIlvl84Q20: 268680,
     goldCost: 22120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Farrul's Fur",
@@ -686,6 +771,7 @@ const data = [
     dustValIlvl84Q20: 156730,
     goldCost: 11060,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Farrul's Chase",
@@ -694,6 +780,7 @@ const data = [
     dustValIlvl84Q20: 156730,
     goldCost: 11060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Heart",
@@ -702,6 +789,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rathpith Globe",
@@ -710,6 +798,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Prism Guardian",
@@ -718,6 +807,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Broken Faith",
@@ -726,6 +816,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cospri's Malice",
@@ -734,6 +825,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Inpulsa's Broken Heart",
@@ -742,6 +834,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hand of Wisdom and Action",
@@ -750,6 +843,7 @@ const data = [
     dustValIlvl84Q20: 4900,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Red Trail",
@@ -758,6 +852,7 @@ const data = [
     dustValIlvl84Q20: 4900,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doryani's Delusion",
@@ -766,6 +861,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Queen's Hunger",
@@ -774,6 +870,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maloney's Mechanism",
@@ -782,6 +879,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Badge of the Brotherhood",
@@ -790,6 +888,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Immortal Will",
@@ -798,6 +897,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Kaom's Heart",
@@ -806,6 +906,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Red Trail",
@@ -814,6 +915,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Viridi's Veil",
@@ -822,6 +924,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doppelgänger Guise",
@@ -830,6 +933,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thunderfist",
@@ -838,6 +942,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Steppan Eard",
@@ -846,6 +951,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Heretic's Veil",
@@ -854,6 +960,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Machina Mitts",
@@ -862,6 +969,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sporeguard",
@@ -870,6 +978,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 6,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Doryani's Prototype",
@@ -878,6 +987,7 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Paradoxica",
@@ -886,6 +996,7 @@ const data = [
     dustValIlvl84Q20: 143430,
     goldCost: 10640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Yielding Mortality",
@@ -894,6 +1005,7 @@ const data = [
     dustValIlvl84Q20: 143430,
     goldCost: 10640,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Paradoxica",
@@ -902,6 +1014,7 @@ const data = [
     dustValIlvl84Q20: 143430,
     goldCost: 10640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Allure",
@@ -910,6 +1023,7 @@ const data = [
     dustValIlvl84Q20: 143430,
     goldCost: 10640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyrri's Ire",
@@ -918,6 +1032,7 @@ const data = [
     dustValIlvl84Q20: 139265,
     goldCost: 10500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Formless Inferno",
@@ -926,6 +1041,7 @@ const data = [
     dustValIlvl84Q20: 24360,
     goldCost: 4780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Perfect Form",
@@ -934,6 +1050,7 @@ const data = [
     dustValIlvl84Q20: 24360,
     goldCost: 4780,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Skin",
@@ -942,6 +1059,7 @@ const data = [
     dustValIlvl84Q20: 139265,
     goldCost: 10500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Eternity Shroud",
@@ -950,6 +1068,7 @@ const data = [
     dustValIlvl84Q20: 238740,
     goldCost: 21000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Perfect Form",
@@ -958,6 +1077,7 @@ const data = [
     dustValIlvl84Q20: 139265,
     goldCost: 10500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Hyrri's Ire",
@@ -966,6 +1086,7 @@ const data = [
     dustValIlvl84Q20: 139265,
     goldCost: 10500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Varunastra",
@@ -974,6 +1095,7 @@ const data = [
     dustValIlvl84Q20: 2253265,
     goldCost: 36720,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uul-Netol's Embrace",
@@ -982,6 +1104,7 @@ const data = [
     dustValIlvl84Q20: 23660,
     goldCost: 4720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Surrender",
@@ -990,6 +1113,7 @@ const data = [
     dustValIlvl84Q20: 135205,
     goldCost: 10360,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Disintegrator",
@@ -998,6 +1122,7 @@ const data = [
     dustValIlvl84Q20: 231780,
     goldCost: 20720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Loreweave",
@@ -1006,6 +1131,7 @@ const data = [
     dustValIlvl84Q20: 135205,
     goldCost: 10360,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Loreweave",
@@ -1014,6 +1140,7 @@ const data = [
     dustValIlvl84Q20: 135205,
     goldCost: 10360,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Yaomac's Accord",
@@ -1022,6 +1149,7 @@ const data = [
     dustValIlvl84Q20: 135205,
     goldCost: 10360,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Stampede",
@@ -1030,6 +1158,7 @@ const data = [
     dustValIlvl84Q20: 131250,
     goldCost: 10220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shavronne's Wrappings",
@@ -1038,6 +1167,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Darkscorn",
@@ -1046,6 +1176,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kintsugi",
@@ -1054,6 +1185,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tulfall",
@@ -1062,6 +1194,7 @@ const data = [
     dustValIlvl84Q20: 4095,
     goldCost: 2140,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Esh's Visage",
@@ -1070,6 +1203,7 @@ const data = [
     dustValIlvl84Q20: 22295,
     goldCost: 4600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Arborix",
@@ -1078,6 +1212,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Apep's Supremacy",
@@ -1086,6 +1221,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Surging Thoughts",
@@ -1094,6 +1230,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Admiral",
@@ -1102,6 +1239,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Cold Iron Point",
@@ -1110,6 +1248,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Tulfall",
@@ -1118,6 +1257,7 @@ const data = [
     dustValIlvl84Q20: 127435,
     goldCost: 10080,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Abberath's Hooves",
@@ -1126,6 +1266,7 @@ const data = [
     dustValIlvl84Q20: 121135,
     goldCost: 9860,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mjölner",
@@ -1134,6 +1275,7 @@ const data = [
     dustValIlvl84Q20: 120120,
     goldCost: 9820,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Abyssus",
@@ -1142,6 +1284,7 @@ const data = [
     dustValIlvl84Q20: 120120,
     goldCost: 9820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Mistwall",
@@ -1150,6 +1293,7 @@ const data = [
     dustValIlvl84Q20: 120120,
     goldCost: 9820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Iron Fortress",
@@ -1158,6 +1302,7 @@ const data = [
     dustValIlvl84Q20: 116620,
     goldCost: 9680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Iron Heart",
@@ -1166,6 +1311,7 @@ const data = [
     dustValIlvl84Q20: 116620,
     goldCost: 9680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Farrul's Pounce",
@@ -1174,6 +1320,7 @@ const data = [
     dustValIlvl84Q20: 116620,
     goldCost: 9680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fleshcrafter",
@@ -1182,6 +1329,7 @@ const data = [
     dustValIlvl84Q20: 116620,
     goldCost: 9680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gravebind",
@@ -1190,6 +1338,7 @@ const data = [
     dustValIlvl84Q20: 116620,
     goldCost: 9680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Xoph's Nurture",
@@ -1198,6 +1347,7 @@ const data = [
     dustValIlvl84Q20: 3640,
     goldCost: 2040,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crown of the Tyrant",
@@ -1206,6 +1356,7 @@ const data = [
     dustValIlvl84Q20: 113225,
     goldCost: 9560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crest of Desire",
@@ -1214,6 +1365,7 @@ const data = [
     dustValIlvl84Q20: 113225,
     goldCost: 9560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Farrul's Bite",
@@ -1222,6 +1374,7 @@ const data = [
     dustValIlvl84Q20: 109935,
     goldCost: 9440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Offering to the Serpent",
@@ -1230,6 +1383,7 @@ const data = [
     dustValIlvl84Q20: 109935,
     goldCost: 9440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Garb of the Ephemeral",
@@ -1238,6 +1392,7 @@ const data = [
     dustValIlvl84Q20: 106715,
     goldCost: 9300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maata's Teaching",
@@ -1246,6 +1401,7 @@ const data = [
     dustValIlvl84Q20: 106715,
     goldCost: 9300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Corpsewalker",
@@ -1254,6 +1410,7 @@ const data = [
     dustValIlvl84Q20: 103600,
     goldCost: 9180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Fourth Vow",
@@ -1262,6 +1419,7 @@ const data = [
     dustValIlvl84Q20: 103600,
     goldCost: 9180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Devouring Diadem",
@@ -1270,6 +1428,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Qotra's Regulator",
@@ -1278,6 +1437,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Atziri's Reflection",
@@ -1286,6 +1446,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sandstorm Visage",
@@ -1294,6 +1455,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Utula's Hunger",
@@ -1302,6 +1464,7 @@ const data = [
     dustValIlvl84Q20: 97685,
     goldCost: 8940,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cloak of Defiance",
@@ -1310,6 +1473,7 @@ const data = [
     dustValIlvl84Q20: 94815,
     goldCost: 8820,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skin of the Lords",
@@ -1318,6 +1482,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Zerphi's Heart",
@@ -1326,6 +1491,7 @@ const data = [
     dustValIlvl84Q20: 92820,
     goldCost: 8740,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Frostbreath",
@@ -1334,6 +1500,7 @@ const data = [
     dustValIlvl84Q20: 89390,
     goldCost: 8600,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Covenant",
@@ -1342,6 +1509,7 @@ const data = [
     dustValIlvl84Q20: 86765,
     goldCost: 8480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Anathema",
@@ -1350,6 +1518,7 @@ const data = [
     dustValIlvl84Q20: 86765,
     goldCost: 8480,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Covenant",
@@ -1358,6 +1527,7 @@ const data = [
     dustValIlvl84Q20: 86765,
     goldCost: 8480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Winds of Change",
@@ -1366,6 +1536,7 @@ const data = [
     dustValIlvl84Q20: 81795,
     goldCost: 8260,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Death Rush",
@@ -1374,6 +1545,7 @@ const data = [
     dustValIlvl84Q20: 79415,
     goldCost: 8140,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Emperor's Vigilance",
@@ -1382,6 +1554,7 @@ const data = [
     dustValIlvl84Q20: 79415,
     goldCost: 8140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mahuxotl's Machination",
@@ -1390,6 +1563,7 @@ const data = [
     dustValIlvl84Q20: 79415,
     goldCost: 8140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Pariah",
@@ -1398,6 +1572,7 @@ const data = [
     dustValIlvl84Q20: 77105,
     goldCost: 8039,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Abhorrent Interrogation",
@@ -1406,6 +1581,7 @@ const data = [
     dustValIlvl84Q20: 77105,
     goldCost: 8039,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tempest's Liberation",
@@ -1414,6 +1590,7 @@ const data = [
     dustValIlvl84Q20: 77105,
     goldCost: 8039,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perfidy",
@@ -1422,6 +1599,7 @@ const data = [
     dustValIlvl84Q20: 76720,
     goldCost: 8020,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hand of the Fervent",
@@ -1430,6 +1608,7 @@ const data = [
     dustValIlvl84Q20: 72660,
     goldCost: 7840,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Impresence",
@@ -1438,6 +1617,7 @@ const data = [
     dustValIlvl84Q20: 98135,
     goldCost: 11730,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Assailum",
@@ -1446,6 +1626,7 @@ const data = [
     dustValIlvl84Q20: 72310,
     goldCost: 7820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mark of the Elder",
@@ -1454,6 +1635,7 @@ const data = [
     dustValIlvl84Q20: 92530,
     goldCost: 11400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mark of the Shaper",
@@ -1462,6 +1644,7 @@ const data = [
     dustValIlvl84Q20: 92530,
     goldCost: 11400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Polaric Devastation",
@@ -1470,6 +1653,7 @@ const data = [
     dustValIlvl84Q20: 68180,
     goldCost: 7600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Soul Strike",
@@ -1478,6 +1662,7 @@ const data = [
     dustValIlvl84Q20: 66500,
     goldCost: 7520,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Midnight Bargain",
@@ -1486,6 +1671,7 @@ const data = [
     dustValIlvl84Q20: 66500,
     goldCost: 7520,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brain Rattler",
@@ -1494,6 +1680,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Razor of the Seventh Sun",
@@ -1502,6 +1689,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Snakepit",
@@ -1510,6 +1698,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Scourge",
@@ -1518,6 +1707,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Memory Vault",
@@ -1526,6 +1716,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Grelwood Shank",
@@ -1534,6 +1725,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Beltimber Blade",
@@ -1542,6 +1734,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vulconus",
@@ -1550,6 +1743,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Augyre",
@@ -1558,6 +1752,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gloomfang",
@@ -1566,6 +1761,7 @@ const data = [
     dustValIlvl84Q20: 66185,
     goldCost: 7500,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Gull",
@@ -1574,6 +1770,7 @@ const data = [
     dustValIlvl84Q20: 62685,
     goldCost: 7320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Severed in Sleep",
@@ -1582,6 +1779,7 @@ const data = [
     dustValIlvl84Q20: 2030,
     goldCost: 1560,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "United in Dream",
@@ -1590,6 +1788,7 @@ const data = [
     dustValIlvl84Q20: 10955,
     goldCost: 3340,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blackflame",
@@ -1598,6 +1797,7 @@ const data = [
     dustValIlvl84Q20: 62685,
     goldCost: 7320,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Maligaro's Virtuosity",
@@ -1606,6 +1806,7 @@ const data = [
     dustValIlvl84Q20: 62370,
     goldCost: 7320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Asenath's Gentle Touch",
@@ -1614,6 +1815,7 @@ const data = [
     dustValIlvl84Q20: 62370,
     goldCost: 7320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perandus Signet",
@@ -1622,6 +1824,7 @@ const data = [
     dustValIlvl84Q20: 62370,
     goldCost: 7320,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nebuloch",
@@ -1630,6 +1833,7 @@ const data = [
     dustValIlvl84Q20: 84645,
     goldCost: 10980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hopeshredder",
@@ -1638,6 +1842,7 @@ const data = [
     dustValIlvl84Q20: 84645,
     goldCost: 10980,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shimmeron",
@@ -1646,6 +1851,7 @@ const data = [
     dustValIlvl84Q20: 84645,
     goldCost: 10980,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Beacon of Madness",
@@ -1654,6 +1860,7 @@ const data = [
     dustValIlvl84Q20: 62370,
     goldCost: 7320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sunblast",
@@ -1662,6 +1869,7 @@ const data = [
     dustValIlvl84Q20: 60865,
     goldCost: 7240,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doon Cuebiyari",
@@ -1670,6 +1878,7 @@ const data = [
     dustValIlvl84Q20: 60550,
     goldCost: 7220,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Death's Door",
@@ -1678,6 +1887,7 @@ const data = [
     dustValIlvl84Q20: 60550,
     goldCost: 7220,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Auxium",
@@ -1686,6 +1896,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Flamesight",
@@ -1694,6 +1905,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Galesight",
@@ -1702,6 +1914,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thundersight",
@@ -1710,6 +1923,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Ivory Tower",
@@ -1718,6 +1932,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Leash of Oblation",
@@ -1726,6 +1941,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mistwall",
@@ -1734,6 +1950,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maw of Mischief",
@@ -1742,6 +1959,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 80,
   },
   {
     name: "The Burden of Truth",
@@ -1750,6 +1968,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shadowstitch",
@@ -1758,6 +1977,7 @@ const data = [
     dustValIlvl84Q20: 57085,
     goldCost: 7020,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hegemony's Era",
@@ -1766,6 +1986,7 @@ const data = [
     dustValIlvl84Q20: 55440,
     goldCost: 6940,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Restless Ward",
@@ -1774,6 +1995,7 @@ const data = [
     dustValIlvl84Q20: 55440,
     goldCost: 6940,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lioneye's Remorse",
@@ -1782,6 +2004,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Incandescent Heart",
@@ -1790,6 +2013,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Hungry Loop",
@@ -1798,6 +2022,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chains of Command",
@@ -1806,6 +2031,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Black Zenith",
@@ -1814,6 +2040,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crown of Eyes",
@@ -1822,6 +2049,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ylfeban's Trickery",
@@ -1830,6 +2058,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidwalker",
@@ -1838,6 +2067,7 @@ const data = [
     dustValIlvl84Q20: 70918,
     goldCost: 10140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bubonic Trail",
@@ -1846,6 +2076,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Craiceann's Pincers",
@@ -1854,6 +2085,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Usurper's Penance",
@@ -1862,6 +2094,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Voidwalker",
@@ -1870,6 +2103,7 @@ const data = [
     dustValIlvl84Q20: 70918,
     goldCost: 10140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vorana's March",
@@ -1878,6 +2112,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Spirit",
@@ -1886,6 +2121,7 @@ const data = [
     dustValIlvl84Q20: 52255,
     goldCost: 6760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Shattered Divinity",
@@ -1894,6 +2130,7 @@ const data = [
     dustValIlvl84Q20: 50960,
     goldCost: 6680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mon'tregul's Grasp",
@@ -1902,6 +2139,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pledge of Hands",
@@ -1910,6 +2148,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Roots",
@@ -1918,6 +2157,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voll's Vision",
@@ -1926,6 +2166,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Vision",
@@ -1934,6 +2175,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cospri's Will",
@@ -1942,6 +2184,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tinkerskin",
@@ -1950,6 +2193,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hand of Thought and Motion",
@@ -1958,6 +2202,7 @@ const data = [
     dustValIlvl84Q20: 7140,
     goldCost: 2760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Infinite Pursuit",
@@ -1966,6 +2211,7 @@ const data = [
     dustValIlvl84Q20: 7140,
     goldCost: 2760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Unshattered Will",
@@ -1974,6 +2220,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Invictus Solaris",
@@ -1982,6 +2229,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cyclopean Coil",
@@ -1990,6 +2238,7 @@ const data = [
     dustValIlvl84Q20: 68828,
     goldCost: 9990,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blasphemer's Grasp",
@@ -1998,6 +2247,7 @@ const data = [
     dustValIlvl84Q20: 68828,
     goldCost: 9990,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Grey Spire",
@@ -2006,6 +2256,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bitterbind Point",
@@ -2014,6 +2265,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nebulis",
@@ -2022,6 +2274,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Rule",
@@ -2030,6 +2283,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cadigan's Crown",
@@ -2038,6 +2292,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Taming",
@@ -2046,6 +2301,7 @@ const data = [
     dustValIlvl84Q20: 49490,
     goldCost: 6580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Bringer of Rain",
@@ -2054,6 +2310,7 @@ const data = [
     dustValIlvl84Q20: 49245,
     goldCost: 6580,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Oro's Sacrifice",
@@ -2062,6 +2319,7 @@ const data = [
     dustValIlvl84Q20: 49245,
     goldCost: 6580,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dawnbreaker",
@@ -2070,6 +2328,7 @@ const data = [
     dustValIlvl84Q20: 49245,
     goldCost: 6580,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dreamfeather",
@@ -2078,6 +2337,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Repentance",
@@ -2086,6 +2346,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shaper's Touch",
@@ -2094,6 +2355,7 @@ const data = [
     dustValIlvl84Q20: 64885,
     goldCost: 9720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Enmity Divine",
@@ -2102,6 +2364,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vix Lunaris",
@@ -2110,6 +2373,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidfletcher",
@@ -2118,6 +2382,7 @@ const data = [
     dustValIlvl84Q20: 81960,
     goldCost: 12960,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hands of the High Templar",
@@ -2126,6 +2391,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Font of Thunder",
@@ -2134,6 +2400,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Dreamfeather",
@@ -2142,6 +2409,7 @@ const data = [
     dustValIlvl84Q20: 47810,
     goldCost: 6480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Goddess Scorned",
@@ -2150,6 +2418,7 @@ const data = [
     dustValIlvl84Q20: 46655,
     goldCost: 6420,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rime Gaze",
@@ -2158,6 +2427,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Infernal Mantle",
@@ -2166,6 +2436,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ming's Heart",
@@ -2174,6 +2445,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Jack, the Axe",
@@ -2182,6 +2454,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doomsower",
@@ -2190,6 +2463,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Scold's Bridle",
@@ -2198,6 +2472,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Formless Flame",
@@ -2206,6 +2481,7 @@ const data = [
     dustValIlvl84Q20: 8540,
     goldCost: 2980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Snowblind Grace",
@@ -2214,6 +2490,7 @@ const data = [
     dustValIlvl84Q20: 8540,
     goldCost: 2980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saqawal's Nest",
@@ -2222,6 +2499,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fenumus' Shroud",
@@ -2230,6 +2508,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hale Negator",
@@ -2238,6 +2517,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Echoes of Creation",
@@ -2246,6 +2526,7 @@ const data = [
     dustValIlvl84Q20: 62985,
     goldCost: 9600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Taryn's Shiver",
@@ -2254,6 +2535,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Alpha's Howl",
@@ -2262,6 +2544,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rebuke of the Vaal",
@@ -2270,6 +2553,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hezmana's Bloodlust",
@@ -2278,6 +2562,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Reach of the Council",
@@ -2286,6 +2571,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uul-Netol's Kiss",
@@ -2294,6 +2580,7 @@ const data = [
     dustValIlvl84Q20: 8295,
     goldCost: 2940,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Anticipation",
@@ -2302,6 +2589,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Alpha's Howl",
@@ -2310,6 +2598,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Daresso's Defiance",
@@ -2318,6 +2607,7 @@ const data = [
     dustValIlvl84Q20: 43750,
     goldCost: 6240,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Acuity",
@@ -2326,6 +2616,7 @@ const data = [
     dustValIlvl84Q20: 2253265,
     goldCost: 36720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fenumus' Spinnerets",
@@ -2334,6 +2625,7 @@ const data = [
     dustValIlvl84Q20: 43750,
     goldCost: 6240,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crown of the Inward Eye",
@@ -2342,6 +2634,7 @@ const data = [
     dustValIlvl84Q20: 43750,
     goldCost: 6240,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Astramentis",
@@ -2350,6 +2643,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Presence of Chayula",
@@ -2358,6 +2652,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Aul's Uprising",
@@ -2366,6 +2661,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Solstice Vigil",
@@ -2374,6 +2670,7 @@ const data = [
     dustValIlvl84Q20: 57950,
     goldCost: 9240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Leadership's Price",
@@ -2382,6 +2679,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crystallised Omniscience",
@@ -2390,6 +2688,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ashes of the Stars",
@@ -2398,6 +2697,7 @@ const data = [
     dustValIlvl84Q20: 42700,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stormfire",
@@ -2406,6 +2706,7 @@ const data = [
     dustValIlvl84Q20: 42595,
     goldCost: 6160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Searing Touch",
@@ -2414,6 +2715,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Carcass Jack",
@@ -2422,6 +2724,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Death's Oath",
@@ -2430,6 +2733,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Vertex",
@@ -2438,6 +2742,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tulborn",
@@ -2446,6 +2751,7 @@ const data = [
     dustValIlvl84Q20: 5985,
     goldCost: 2540,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Esh's Mirror",
@@ -2454,6 +2760,7 @@ const data = [
     dustValIlvl84Q20: 7840,
     goldCost: 2880,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Yriel's Fostering",
@@ -2462,6 +2769,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Rippling Thoughts",
@@ -2470,6 +2778,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perepiteia",
@@ -2478,6 +2787,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fractal Thoughts",
@@ -2486,6 +2796,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cold Iron Point",
@@ -2494,6 +2805,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Law of the Wilds",
@@ -2502,6 +2814,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blunderbore",
@@ -2510,6 +2823,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Wings of Entropy",
@@ -2518,6 +2832,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Glimpse of Chaos",
@@ -2526,6 +2841,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dawnstrider",
@@ -2534,6 +2850,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Savagery",
@@ -2542,6 +2859,7 @@ const data = [
     dustValIlvl84Q20: 41370,
     goldCost: 6080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Command",
@@ -2550,6 +2868,7 @@ const data = [
     dustValIlvl84Q20: 41370,
     goldCost: 6080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Slivertongue",
@@ -2558,6 +2877,7 @@ const data = [
     dustValIlvl84Q20: 41370,
     goldCost: 6080,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Obscurantis",
@@ -2566,6 +2886,7 @@ const data = [
     dustValIlvl84Q20: 41370,
     goldCost: 6080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Inya's Epiphany",
@@ -2574,6 +2895,7 @@ const data = [
     dustValIlvl84Q20: 41230,
     goldCost: 6060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Inya's Epiphany",
@@ -2582,6 +2904,7 @@ const data = [
     dustValIlvl84Q20: 41230,
     goldCost: 6060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Abyssus",
@@ -2590,6 +2913,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lightning Coil",
@@ -2598,6 +2922,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Null's Inclination",
@@ -2606,6 +2931,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dyadian Dawn",
@@ -2614,6 +2940,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Curse",
@@ -2622,6 +2949,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Grip of the Council",
@@ -2630,6 +2958,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saqawal's Flock",
@@ -2638,6 +2967,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Iron Mass",
@@ -2646,6 +2976,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Hidden Blade",
@@ -2654,6 +2985,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Fulcrum",
@@ -2662,6 +2994,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Grip of the Council",
@@ -2670,6 +3003,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cameria's Avarice",
@@ -2678,6 +3012,7 @@ const data = [
     dustValIlvl84Q20: 40040,
     goldCost: 5980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Contract: The Twins",
@@ -2686,6 +3021,7 @@ const data = [
     dustValIlvl84Q20: 39515,
     goldCost: 5960,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Algor Mortis",
@@ -2694,6 +3030,7 @@ const data = [
     dustValIlvl84Q20: 38990,
     goldCost: 5920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saffell's Frame",
@@ -2702,6 +3039,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Queen of the Forest",
@@ -2710,6 +3048,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saqawal's Talons",
@@ -2718,6 +3057,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Breathstealer",
@@ -2726,6 +3066,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Expedition's End",
@@ -2734,6 +3075,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wilma's Requital",
@@ -2742,6 +3084,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gamblesprint",
@@ -2750,6 +3093,7 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Contract: Death to Darnaw",
@@ -2758,6 +3102,7 @@ const data = [
     dustValIlvl84Q20: 38360,
     goldCost: 5880,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Unyielding Flame",
@@ -2766,6 +3111,7 @@ const data = [
     dustValIlvl84Q20: 37870,
     goldCost: 5840,
     slots: 6,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Xoph's Inception",
@@ -2774,6 +3120,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Craiceann's Chitin",
@@ -2782,6 +3129,7 @@ const data = [
     dustValIlvl84Q20: 37730,
     goldCost: 5840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mask of the Stitched Demon",
@@ -2790,6 +3138,7 @@ const data = [
     dustValIlvl84Q20: 37730,
     goldCost: 5840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Storm's Gift",
@@ -2798,6 +3147,7 @@ const data = [
     dustValIlvl84Q20: 37730,
     goldCost: 5840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mask of the Tribunal",
@@ -2806,6 +3156,7 @@ const data = [
     dustValIlvl84Q20: 37730,
     goldCost: 5840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Contract: Heart of Glory",
@@ -2814,6 +3165,7 @@ const data = [
     dustValIlvl84Q20: 37240,
     goldCost: 5800,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Magnate",
@@ -2822,6 +3174,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Torrent's Reclamation",
@@ -2830,6 +3183,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Soul Tether",
@@ -2838,6 +3192,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Ungil's Gauche",
@@ -2846,6 +3201,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Badge of the Brotherhood",
@@ -2854,6 +3210,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perseverance",
@@ -2862,6 +3219,7 @@ const data = [
     dustValIlvl84Q20: 36750,
     goldCost: 5760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Black Cane",
@@ -2870,6 +3228,7 @@ const data = [
     dustValIlvl84Q20: 36750,
     goldCost: 5760,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Willowgift",
@@ -2878,6 +3237,7 @@ const data = [
     dustValIlvl84Q20: 36750,
     goldCost: 5760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eye of Malice",
@@ -2886,6 +3246,7 @@ const data = [
     dustValIlvl84Q20: 36750,
     goldCost: 5760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ancient Skull",
@@ -2894,6 +3255,7 @@ const data = [
     dustValIlvl84Q20: 36750,
     goldCost: 5760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mind of the Council",
@@ -2902,6 +3264,7 @@ const data = [
     dustValIlvl84Q20: 36645,
     goldCost: 5760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Crimson Storm",
@@ -2910,6 +3273,7 @@ const data = [
     dustValIlvl84Q20: 36645,
     goldCost: 5760,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Binding",
@@ -2918,6 +3282,7 @@ const data = [
     dustValIlvl84Q20: 36645,
     goldCost: 5760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Contract: Breaking the Unbreakable",
@@ -2926,6 +3291,7 @@ const data = [
     dustValIlvl84Q20: 36155,
     goldCost: 5720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Contract: The Slaver King",
@@ -2934,6 +3300,7 @@ const data = [
     dustValIlvl84Q20: 36155,
     goldCost: 5720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Rat Cage",
@@ -2942,6 +3309,7 @@ const data = [
     dustValIlvl84Q20: 35560,
     goldCost: 5680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Craiceann's Carapace",
@@ -2950,6 +3318,7 @@ const data = [
     dustValIlvl84Q20: 35560,
     goldCost: 5680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fate of the Vaal",
@@ -2958,6 +3327,7 @@ const data = [
     dustValIlvl84Q20: 35560,
     goldCost: 5680,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Dragonfang's Flight",
@@ -2966,6 +3336,7 @@ const data = [
     dustValIlvl84Q20: 35560,
     goldCost: 5680,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lioneye's Vision",
@@ -2974,6 +3345,7 @@ const data = [
     dustValIlvl84Q20: 34650,
     goldCost: 5620,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brinerot Mark",
@@ -2982,6 +3354,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Redblade Band",
@@ -2990,6 +3363,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mutewind Seal",
@@ -2998,6 +3372,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ngamahu's Flame",
@@ -3006,6 +3381,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Omeyocan",
@@ -3014,6 +3390,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tavukai",
@@ -3022,6 +3399,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Three-step Assault",
@@ -3030,6 +3408,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Temptation Step",
@@ -3038,6 +3417,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Great Old One's Tentacles",
@@ -3046,6 +3426,7 @@ const data = [
     dustValIlvl84Q20: 33635,
     goldCost: 5540,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ceaseless Feast",
@@ -3054,6 +3435,7 @@ const data = [
     dustValIlvl84Q20: 33635,
     goldCost: 5540,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Inextricable Fate",
@@ -3062,6 +3444,7 @@ const data = [
     dustValIlvl84Q20: 33635,
     goldCost: 5540,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chitus' Apex",
@@ -3070,6 +3453,7 @@ const data = [
     dustValIlvl84Q20: 33530,
     goldCost: 5520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Daresso's Courage",
@@ -3078,6 +3462,7 @@ const data = [
     dustValIlvl84Q20: 33530,
     goldCost: 5520,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Craiceann's Tracks",
@@ -3086,6 +3471,7 @@ const data = [
     dustValIlvl84Q20: 33530,
     goldCost: 5520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fenumus' Toxins",
@@ -3094,6 +3480,7 @@ const data = [
     dustValIlvl84Q20: 33530,
     goldCost: 5520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eye of Innocence",
@@ -3102,6 +3489,7 @@ const data = [
     dustValIlvl84Q20: 33075,
     goldCost: 5500,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Leper's Alms",
@@ -3110,6 +3498,7 @@ const data = [
     dustValIlvl84Q20: 33075,
     goldCost: 5500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Foible",
@@ -3118,6 +3507,7 @@ const data = [
     dustValIlvl84Q20: 32725,
     goldCost: 5460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahkeli's Meadow",
@@ -3126,6 +3516,7 @@ const data = [
     dustValIlvl84Q20: 32725,
     goldCost: 5460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Emberwake",
@@ -3134,6 +3525,7 @@ const data = [
     dustValIlvl84Q20: 32725,
     goldCost: 5460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dyadus",
@@ -3142,6 +3534,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Step",
@@ -3150,6 +3543,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cherrubim's Maleficence",
@@ -3158,6 +3552,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eber's Unification",
@@ -3166,6 +3561,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Medved's Challenge",
@@ -3174,6 +3570,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rainbowstride",
@@ -3182,6 +3579,7 @@ const data = [
     dustValIlvl84Q20: 32550,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Apep's Rage",
@@ -3190,6 +3588,7 @@ const data = [
     dustValIlvl84Q20: 32550,
     goldCost: 5460,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lightpoacher",
@@ -3198,6 +3597,7 @@ const data = [
     dustValIlvl84Q20: 32550,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Forbidden Shako",
@@ -3206,6 +3606,7 @@ const data = [
     dustValIlvl84Q20: 32550,
     goldCost: 5460,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Infractem",
@@ -3214,6 +3615,7 @@ const data = [
     dustValIlvl84Q20: 32550,
     goldCost: 5460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Beast Fur Shawl",
@@ -3222,6 +3624,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Touch of Anguish",
@@ -3230,6 +3633,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahn's Contempt",
@@ -3238,6 +3642,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahn's Might",
@@ -3246,6 +3651,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gorgon's Gaze",
@@ -3254,6 +3660,7 @@ const data = [
     dustValIlvl84Q20: 31605,
     goldCost: 5380,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Profane Proxy",
@@ -3262,6 +3669,7 @@ const data = [
     dustValIlvl84Q20: 31605,
     goldCost: 5380,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Witchhunter's Judgment",
@@ -3270,6 +3678,7 @@ const data = [
     dustValIlvl84Q20: 31605,
     goldCost: 5380,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Akoya's Gaze",
@@ -3278,6 +3687,7 @@ const data = [
     dustValIlvl84Q20: 31605,
     goldCost: 5380,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Ephemeral Bond",
@@ -3286,6 +3696,7 @@ const data = [
     dustValIlvl84Q20: 31185,
     goldCost: 5360,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kongor's Undying Rage",
@@ -3294,6 +3705,7 @@ const data = [
     dustValIlvl84Q20: 30765,
     goldCost: 5320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahn's Heritage",
@@ -3302,6 +3714,7 @@ const data = [
     dustValIlvl84Q20: 30765,
     goldCost: 5320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saqawal's Winds",
@@ -3310,6 +3723,7 @@ const data = [
     dustValIlvl84Q20: 30695,
     goldCost: 5320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Legacy of Fury",
@@ -3318,6 +3732,7 @@ const data = [
     dustValIlvl84Q20: 30695,
     goldCost: 5320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Devoto's Devotion",
@@ -3326,6 +3741,7 @@ const data = [
     dustValIlvl84Q20: 30275,
     goldCost: 5280,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodgrip",
@@ -3334,6 +3750,7 @@ const data = [
     dustValIlvl84Q20: 30275,
     goldCost: 5280,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Agnerod East",
@@ -3342,6 +3759,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Agnerod North",
@@ -3350,6 +3768,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Agnerod South",
@@ -3358,6 +3777,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Agnerod West",
@@ -3366,6 +3786,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Breath of the Council",
@@ -3374,6 +3795,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Poised Prism",
@@ -3382,6 +3804,7 @@ const data = [
     dustValIlvl84Q20: 29890,
     goldCost: 5260,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Andvarius",
@@ -3390,6 +3813,7 @@ const data = [
     dustValIlvl84Q20: 29785,
     goldCost: 5240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Star of Wraeclast",
@@ -3398,6 +3822,7 @@ const data = [
     dustValIlvl84Q20: 29785,
     goldCost: 5240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fenumus' Weave",
@@ -3406,6 +3831,7 @@ const data = [
     dustValIlvl84Q20: 29785,
     goldCost: 5240,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Victario's Charity",
@@ -3414,6 +3840,7 @@ const data = [
     dustValIlvl84Q20: 29785,
     goldCost: 5240,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Heartbreaker",
@@ -3422,6 +3849,7 @@ const data = [
     dustValIlvl84Q20: 29785,
     goldCost: 5240,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Worldcarver",
@@ -3430,6 +3858,7 @@ const data = [
     dustValIlvl84Q20: 29400,
     goldCost: 5220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Painseeker",
@@ -3438,6 +3867,7 @@ const data = [
     dustValIlvl84Q20: 29400,
     goldCost: 5220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Poet's Pen",
@@ -3446,6 +3876,7 @@ const data = [
     dustValIlvl84Q20: 29085,
     goldCost: 5180,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Putembo's Mountain",
@@ -3454,6 +3885,7 @@ const data = [
     dustValIlvl84Q20: 29085,
     goldCost: 5180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rise of the Phoenix",
@@ -3462,6 +3894,7 @@ const data = [
     dustValIlvl84Q20: 29015,
     goldCost: 5180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Darkray Vectors",
@@ -3470,6 +3903,7 @@ const data = [
     dustValIlvl84Q20: 29015,
     goldCost: 5180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vis Mortis",
@@ -3478,6 +3912,7 @@ const data = [
     dustValIlvl84Q20: 29015,
     goldCost: 5180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ventor's Gamble",
@@ -3486,6 +3921,7 @@ const data = [
     dustValIlvl84Q20: 29015,
     goldCost: 5180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Loop",
@@ -3494,6 +3930,7 @@ const data = [
     dustValIlvl84Q20: 29015,
     goldCost: 5180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cane of Kulemak",
@@ -3502,6 +3939,7 @@ const data = [
     dustValIlvl84Q20: 28910,
     goldCost: 5180,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Scales of Justice",
@@ -3510,6 +3948,7 @@ const data = [
     dustValIlvl84Q20: 28910,
     goldCost: 5180,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Bound Fate",
@@ -3518,6 +3957,7 @@ const data = [
     dustValIlvl84Q20: 28910,
     goldCost: 5180,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Death's Hand",
@@ -3526,6 +3966,7 @@ const data = [
     dustValIlvl84Q20: 28560,
     goldCost: 5140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doryani's Catalyst",
@@ -3534,6 +3975,7 @@ const data = [
     dustValIlvl84Q20: 28175,
     goldCost: 5120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soul Strike",
@@ -3542,6 +3984,7 @@ const data = [
     dustValIlvl84Q20: 28175,
     goldCost: 5120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Geofri's Sanctuary",
@@ -3550,6 +3993,7 @@ const data = [
     dustValIlvl84Q20: 28175,
     goldCost: 5120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyrri's Truth",
@@ -3558,6 +4002,7 @@ const data = [
     dustValIlvl84Q20: 28175,
     goldCost: 5120,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rashkaldor's Patience",
@@ -3566,6 +4011,7 @@ const data = [
     dustValIlvl84Q20: 28070,
     goldCost: 5100,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maw of Conquest",
@@ -3574,6 +4020,7 @@ const data = [
     dustValIlvl84Q20: 28070,
     goldCost: 5100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Jinxed Juju",
@@ -3582,6 +4029,7 @@ const data = [
     dustValIlvl84Q20: 28070,
     goldCost: 5100,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Restless Ward",
@@ -3590,6 +4038,7 @@ const data = [
     dustValIlvl84Q20: 27720,
     goldCost: 5080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Siegebreaker",
@@ -3598,6 +4047,7 @@ const data = [
     dustValIlvl84Q20: 27405,
     goldCost: 5040,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Speaker's Wreath",
@@ -3606,6 +4056,7 @@ const data = [
     dustValIlvl84Q20: 27335,
     goldCost: 5040,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Stampede",
@@ -3614,6 +4065,7 @@ const data = [
     dustValIlvl84Q20: 27335,
     goldCost: 5040,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Actum",
@@ -3622,6 +4074,7 @@ const data = [
     dustValIlvl84Q20: 27335,
     goldCost: 5040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cerberus Limb",
@@ -3630,6 +4083,7 @@ const data = [
     dustValIlvl84Q20: 27265,
     goldCost: 5040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Kalisa's Grace",
@@ -3638,6 +4092,7 @@ const data = [
     dustValIlvl84Q20: 27265,
     goldCost: 5040,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Innsbury Edge",
@@ -3646,6 +4101,7 @@ const data = [
     dustValIlvl84Q20: 27265,
     goldCost: 5040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Jaws of Agony",
@@ -3654,6 +4110,7 @@ const data = [
     dustValIlvl84Q20: 26915,
     goldCost: 5000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rive",
@@ -3662,6 +4119,7 @@ const data = [
     dustValIlvl84Q20: 26915,
     goldCost: 5000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mercenary's Lot",
@@ -3670,6 +4128,7 @@ const data = [
     dustValIlvl84Q20: 26915,
     goldCost: 5000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Oppressor",
@@ -3678,6 +4137,7 @@ const data = [
     dustValIlvl84Q20: 26915,
     goldCost: 5000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyaon's Fury",
@@ -3686,6 +4146,7 @@ const data = [
     dustValIlvl84Q20: 26565,
     goldCost: 4980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Singularity",
@@ -3694,6 +4155,7 @@ const data = [
     dustValIlvl84Q20: 26565,
     goldCost: 4980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Apep's Slumber",
@@ -3702,6 +4164,7 @@ const data = [
     dustValIlvl84Q20: 26565,
     goldCost: 4980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Belly of the Beast",
@@ -3710,6 +4173,7 @@ const data = [
     dustValIlvl84Q20: 26460,
     goldCost: 4980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Redblade Tramplers",
@@ -3718,6 +4182,7 @@ const data = [
     dustValIlvl84Q20: 26460,
     goldCost: 4980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Veruso's Battering Rams",
@@ -3726,6 +4191,7 @@ const data = [
     dustValIlvl84Q20: 26110,
     goldCost: 4940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Asenath's Mark",
@@ -3734,6 +4200,7 @@ const data = [
     dustValIlvl84Q20: 25830,
     goldCost: 4920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uzaza's Valley",
@@ -3742,6 +4209,7 @@ const data = [
     dustValIlvl84Q20: 25830,
     goldCost: 4920,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Scorpion's Call",
@@ -3750,6 +4218,7 @@ const data = [
     dustValIlvl84Q20: 25760,
     goldCost: 4920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soulthirst",
@@ -3758,6 +4227,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tempest's Binding",
@@ -3766,6 +4236,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Slavedriver's Hand",
@@ -3774,6 +4245,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vivinsect",
@@ -3782,6 +4254,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Malachai's Artifice",
@@ -3790,6 +4263,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Voideye",
@@ -3798,6 +4272,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rotblood Promise",
@@ -3806,6 +4281,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Triumvirate Authority",
@@ -3814,6 +4290,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Izaro's Dilemma",
@@ -3822,6 +4299,7 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nuro's Harp",
@@ -3830,6 +4308,7 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Xoph's Blood",
@@ -3838,6 +4317,7 @@ const data = [
     dustValIlvl84Q20: 25060,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Pandemonius",
@@ -3846,6 +4326,7 @@ const data = [
     dustValIlvl84Q20: 25060,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Choir of the Storm",
@@ -3854,6 +4335,7 @@ const data = [
     dustValIlvl84Q20: 25060,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Hyrri's Truth",
@@ -3862,6 +4344,7 @@ const data = [
     dustValIlvl84Q20: 25060,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Starkonja's Head",
@@ -3870,6 +4353,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Romira's Banquet",
@@ -3878,6 +4362,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Scaeva",
@@ -3886,6 +4371,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cane of Unravelling",
@@ -3894,6 +4380,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soulwrest",
@@ -3902,6 +4389,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cowl of the Thermophile",
@@ -3910,6 +4398,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Cowl of the Cryophile",
@@ -3918,6 +4407,7 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "The Blood Dance",
@@ -3926,6 +4416,7 @@ const data = [
     dustValIlvl84Q20: 24955,
     goldCost: 4840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hinekora's Sight",
@@ -3934,6 +4425,7 @@ const data = [
     dustValIlvl84Q20: 24955,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Hinekora's Sight",
@@ -3942,6 +4434,7 @@ const data = [
     dustValIlvl84Q20: 24955,
     goldCost: 4840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Oro's Sacrifice",
@@ -3950,6 +4443,7 @@ const data = [
     dustValIlvl84Q20: 24605,
     goldCost: 4820,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Surgebinders",
@@ -3958,6 +4452,7 @@ const data = [
     dustValIlvl84Q20: 24605,
     goldCost: 4820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Piscator's Vigil",
@@ -3966,6 +4461,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Dancing Dervish",
@@ -3974,6 +4470,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hiltless",
@@ -3982,6 +4479,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dendrobate",
@@ -3990,6 +4488,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cowl of the Ceraunophile",
@@ -3998,6 +4497,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Haemophilia",
@@ -4006,6 +4506,7 @@ const data = [
     dustValIlvl84Q20: 24220,
     goldCost: 4780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Volkuur's Guidance",
@@ -4014,6 +4515,7 @@ const data = [
     dustValIlvl84Q20: 24220,
     goldCost: 4780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Volkuur's Guidance",
@@ -4022,6 +4524,7 @@ const data = [
     dustValIlvl84Q20: 24220,
     goldCost: 4780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Callinellus Malleus",
@@ -4030,6 +4533,7 @@ const data = [
     dustValIlvl84Q20: 23905,
     goldCost: 4740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Goddess Unleashed",
@@ -4038,6 +4542,7 @@ const data = [
     dustValIlvl84Q20: 23905,
     goldCost: 4740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Allure",
@@ -4046,6 +4551,7 @@ const data = [
     dustValIlvl84Q20: 23905,
     goldCost: 4740,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Debeon's Dirge",
@@ -4054,6 +4560,7 @@ const data = [
     dustValIlvl84Q20: 23905,
     goldCost: 4740,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "White Wind",
@@ -4062,6 +4569,7 @@ const data = [
     dustValIlvl84Q20: 23905,
     goldCost: 4740,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Primacy",
@@ -4070,6 +4578,7 @@ const data = [
     dustValIlvl84Q20: 113225,
     goldCost: 9560,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Snakebite",
@@ -4078,6 +4587,7 @@ const data = [
     dustValIlvl84Q20: 23590,
     goldCost: 4720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ichimonji",
@@ -4086,6 +4596,7 @@ const data = [
     dustValIlvl84Q20: 23590,
     goldCost: 4720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mask of the Spirit Drinker",
@@ -4094,6 +4605,7 @@ const data = [
     dustValIlvl84Q20: 23590,
     goldCost: 4720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Ghastly Theatre",
@@ -4102,6 +4614,7 @@ const data = [
     dustValIlvl84Q20: 23590,
     goldCost: 4720,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Gluttonous Tide",
@@ -4110,6 +4623,7 @@ const data = [
     dustValIlvl84Q20: 23590,
     goldCost: 4720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mutewind Pennant",
@@ -4118,6 +4632,7 @@ const data = [
     dustValIlvl84Q20: 23520,
     goldCost: 4720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mutewind Whispersteps",
@@ -4126,6 +4641,7 @@ const data = [
     dustValIlvl84Q20: 23520,
     goldCost: 4720,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tainted Pact",
@@ -4134,6 +4650,7 @@ const data = [
     dustValIlvl84Q20: 23520,
     goldCost: 4720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Null and Void",
@@ -4142,6 +4659,7 @@ const data = [
     dustValIlvl84Q20: 22890,
     goldCost: 4660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kiloava's Bluster",
@@ -4150,6 +4668,7 @@ const data = [
     dustValIlvl84Q20: 22890,
     goldCost: 4660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Supreme Truth",
@@ -4158,6 +4677,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nycta's Lantern",
@@ -4166,6 +4686,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tremor Rod",
@@ -4174,6 +4695,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brinerot Whalers",
@@ -4182,6 +4704,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Allelopathy",
@@ -4190,6 +4713,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Allelopathy",
@@ -4198,6 +4722,7 @@ const data = [
     dustValIlvl84Q20: 22820,
     goldCost: 4640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mark of the Doubting Knight",
@@ -4206,6 +4731,7 @@ const data = [
     dustValIlvl84Q20: 22540,
     goldCost: 4620,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skin of the Loyal",
@@ -4214,6 +4740,7 @@ const data = [
     dustValIlvl84Q20: 3885,
     goldCost: 2100,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Atziri's Foible",
@@ -4222,6 +4749,7 @@ const data = [
     dustValIlvl84Q20: 22295,
     goldCost: 4600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Greed's Embrace",
@@ -4230,6 +4758,7 @@ const data = [
     dustValIlvl84Q20: 22225,
     goldCost: 4600,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Story of the Vaal",
@@ -4238,6 +4767,7 @@ const data = [
     dustValIlvl84Q20: 22225,
     goldCost: 4600,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Storm Secret",
@@ -4246,6 +4776,7 @@ const data = [
     dustValIlvl84Q20: 22225,
     goldCost: 4600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahuana's Bite",
@@ -4254,6 +4785,7 @@ const data = [
     dustValIlvl84Q20: 22225,
     goldCost: 4600,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Marylene's Fallacy",
@@ -4262,6 +4794,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Call of the Brotherhood",
@@ -4270,6 +4803,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Emberwake",
@@ -4278,6 +4812,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Trypanon",
@@ -4286,6 +4821,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voice of the Storm",
@@ -4294,6 +4830,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fury Valve",
@@ -4302,6 +4839,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mother's Embrace",
@@ -4310,6 +4848,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blood Price",
@@ -4318,6 +4857,7 @@ const data = [
     dustValIlvl84Q20: 22155,
     goldCost: 4580,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thousand Teeth Temu",
@@ -4326,6 +4866,7 @@ const data = [
     dustValIlvl84Q20: 21875,
     goldCost: 4560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Broken Crown",
@@ -4334,6 +4875,7 @@ const data = [
     dustValIlvl84Q20: 21875,
     goldCost: 4560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Retch",
@@ -4342,6 +4884,7 @@ const data = [
     dustValIlvl84Q20: 21630,
     goldCost: 4540,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidbringer",
@@ -4350,6 +4893,7 @@ const data = [
     dustValIlvl84Q20: 21595,
     goldCost: 4540,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dance of the Offered",
@@ -4358,6 +4902,7 @@ const data = [
     dustValIlvl84Q20: 21595,
     goldCost: 4540,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sin Trek",
@@ -4366,6 +4911,7 @@ const data = [
     dustValIlvl84Q20: 21245,
     goldCost: 4500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chin Sol",
@@ -4374,6 +4920,7 @@ const data = [
     dustValIlvl84Q20: 21245,
     goldCost: 4500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wings of Entropy",
@@ -4382,6 +4929,7 @@ const data = [
     dustValIlvl84Q20: 21245,
     goldCost: 4500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sinvicta's Mettle",
@@ -4390,6 +4938,7 @@ const data = [
     dustValIlvl84Q20: 21245,
     goldCost: 4500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidhome",
@@ -4398,6 +4947,7 @@ const data = [
     dustValIlvl84Q20: 20965,
     goldCost: 4480,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pyroshock Clasp",
@@ -4406,6 +4956,7 @@ const data = [
     dustValIlvl84Q20: 20965,
     goldCost: 4480,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Nostalgia",
@@ -4414,6 +4965,7 @@ const data = [
     dustValIlvl84Q20: 20895,
     goldCost: 4460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chernobog's Pillar",
@@ -4422,6 +4974,7 @@ const data = [
     dustValIlvl84Q20: 20615,
     goldCost: 4440,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kingsguard",
@@ -4430,6 +4983,7 @@ const data = [
     dustValIlvl84Q20: 20615,
     goldCost: 4440,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kondo's Pride",
@@ -4438,6 +4992,7 @@ const data = [
     dustValIlvl84Q20: 20615,
     goldCost: 4440,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Geofri's Crest",
@@ -4446,6 +5001,7 @@ const data = [
     dustValIlvl84Q20: 20335,
     goldCost: 4420,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bronn's Lithe",
@@ -4454,6 +5010,7 @@ const data = [
     dustValIlvl84Q20: 20335,
     goldCost: 4420,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Consuming Dark",
@@ -4462,6 +5019,7 @@ const data = [
     dustValIlvl84Q20: 20335,
     goldCost: 4420,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Coming Calamity",
@@ -4470,6 +5028,7 @@ const data = [
     dustValIlvl84Q20: 20335,
     goldCost: 4420,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Command of the Pit",
@@ -4478,6 +5037,7 @@ const data = [
     dustValIlvl84Q20: 20300,
     goldCost: 4420,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Harvest",
@@ -4486,6 +5046,7 @@ const data = [
     dustValIlvl84Q20: 20300,
     goldCost: 4420,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cameria's Maul",
@@ -4494,6 +5055,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Balefire",
@@ -4502,6 +5064,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Wasp Nest",
@@ -4510,6 +5073,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Taproot",
@@ -4518,6 +5082,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Druggery",
@@ -4526,6 +5091,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Goblinedge",
@@ -4534,6 +5100,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Redblade",
@@ -4542,6 +5109,7 @@ const data = [
     dustValIlvl84Q20: 20020,
     goldCost: 4380,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Victario's Influence",
@@ -4550,6 +5118,7 @@ const data = [
     dustValIlvl84Q20: 19740,
     goldCost: 4360,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crown of the Pale King",
@@ -4558,6 +5127,7 @@ const data = [
     dustValIlvl84Q20: 19740,
     goldCost: 4360,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Oskarm",
@@ -4566,6 +5136,7 @@ const data = [
     dustValIlvl84Q20: 19740,
     goldCost: 4360,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Aurseize",
@@ -4574,6 +5145,7 @@ const data = [
     dustValIlvl84Q20: 19705,
     goldCost: 4360,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tombfist",
@@ -4582,6 +5154,7 @@ const data = [
     dustValIlvl84Q20: 19705,
     goldCost: 4360,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vixen's Entrapment",
@@ -4590,6 +5163,7 @@ const data = [
     dustValIlvl84Q20: 19705,
     goldCost: 4360,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Moonsorrow",
@@ -4598,6 +5172,7 @@ const data = [
     dustValIlvl84Q20: 19425,
     goldCost: 4320,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Obliteration",
@@ -4606,6 +5181,7 @@ const data = [
     dustValIlvl84Q20: 19425,
     goldCost: 4320,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Soul Taker",
@@ -4614,6 +5190,7 @@ const data = [
     dustValIlvl84Q20: 19425,
     goldCost: 4320,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Dancing Duo",
@@ -4622,6 +5199,7 @@ const data = [
     dustValIlvl84Q20: 19425,
     goldCost: 4320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Fledgling",
@@ -4630,6 +5208,7 @@ const data = [
     dustValIlvl84Q20: 19180,
     goldCost: 4300,
     slots: 4,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Voll's Protector",
@@ -4638,6 +5217,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Meginord's Vise",
@@ -4646,6 +5226,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Redblade Banner",
@@ -4654,6 +5235,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Xoph's Heart",
@@ -4662,6 +5244,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Halcyon",
@@ -4670,6 +5253,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Earendel's Embrace",
@@ -4678,6 +5262,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gang's Momentum",
@@ -4686,6 +5271,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Femurs of the Saints",
@@ -4694,6 +5280,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "March of the Legion",
@@ -4702,6 +5289,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sign of the Sin Eater",
@@ -4710,6 +5298,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rotting Legion",
@@ -4718,6 +5307,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Burden of Shadows",
@@ -4726,6 +5316,7 @@ const data = [
     dustValIlvl84Q20: 18865,
     goldCost: 4260,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Warped Timepiece",
@@ -4734,6 +5325,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Heartbound Loop",
@@ -4742,6 +5334,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Frostbreath",
@@ -4750,6 +5343,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Darkness Enthroned",
@@ -4758,6 +5352,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perquil's Toe",
@@ -4766,6 +5361,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nametaker",
@@ -4774,6 +5370,7 @@ const data = [
     dustValIlvl84Q20: 18620,
     goldCost: 4240,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soul Mantle",
@@ -4782,6 +5379,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Alberon's Warpath",
@@ -4790,6 +5388,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sire of Shards",
@@ -4798,6 +5397,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wyrmsign",
@@ -4806,6 +5406,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Venopuncture",
@@ -4814,6 +5415,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Icefang Orbit",
@@ -4822,6 +5424,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shattershard",
@@ -4830,6 +5433,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Steelworm",
@@ -4838,6 +5442,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 6,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Tanu Ahi",
@@ -4846,6 +5451,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodsoaked Medallion",
@@ -4854,6 +5460,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Windscream",
@@ -4862,6 +5469,7 @@ const data = [
     dustValIlvl84Q20: 18025,
     goldCost: 4180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Deidbell",
@@ -4870,6 +5478,7 @@ const data = [
     dustValIlvl84Q20: 18025,
     goldCost: 4180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Whispering Ice",
@@ -4878,6 +5487,7 @@ const data = [
     dustValIlvl84Q20: 18025,
     goldCost: 4180,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gluttony",
@@ -4886,6 +5496,7 @@ const data = [
     dustValIlvl84Q20: 17535,
     goldCost: 4140,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nightgrip",
@@ -4894,6 +5505,7 @@ const data = [
     dustValIlvl84Q20: 17535,
     goldCost: 4140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Olroth's Charge",
@@ -4902,6 +5514,7 @@ const data = [
     dustValIlvl84Q20: 17535,
     goldCost: 4140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sudden Dawn",
@@ -4910,6 +5523,7 @@ const data = [
     dustValIlvl84Q20: 17535,
     goldCost: 4140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ephemeral Edge",
@@ -4918,6 +5532,7 @@ const data = [
     dustValIlvl84Q20: 875035,
     goldCost: 24000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Death's Harp",
@@ -4926,6 +5541,7 @@ const data = [
     dustValIlvl84Q20: 17500,
     goldCost: 4120,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bitterdream",
@@ -4934,6 +5550,7 @@ const data = [
     dustValIlvl84Q20: 17500,
     goldCost: 4120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Iron Commander",
@@ -4942,6 +5559,7 @@ const data = [
     dustValIlvl84Q20: 17500,
     goldCost: 4120,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hrimnor's Resolve",
@@ -4950,6 +5568,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rat's Nest",
@@ -4958,6 +5577,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maloney's Nightfall",
@@ -4966,6 +5586,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Three-step Assault",
@@ -4974,6 +5595,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Ascetic",
@@ -4982,6 +5604,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Highwayman",
@@ -4990,6 +5613,7 @@ const data = [
     dustValIlvl84Q20: 17255,
     goldCost: 4100,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Innsbury Edge",
@@ -4998,6 +5622,7 @@ const data = [
     dustValIlvl84Q20: 17045,
     goldCost: 4080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Fracturing Spinner",
@@ -5006,6 +5631,7 @@ const data = [
     dustValIlvl84Q20: 16975,
     goldCost: 4080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Atziri's Mirror",
@@ -5014,6 +5640,7 @@ const data = [
     dustValIlvl84Q20: 16765,
     goldCost: 4040,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Great Old One's Ward",
@@ -5022,6 +5649,7 @@ const data = [
     dustValIlvl84Q20: 16555,
     goldCost: 4019,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Advancing Fortress",
@@ -5030,6 +5658,7 @@ const data = [
     dustValIlvl84Q20: 16555,
     goldCost: 4019,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kahuturoa's Certainty",
@@ -5038,6 +5667,7 @@ const data = [
     dustValIlvl84Q20: 16555,
     goldCost: 4019,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Umbilicus Immortalis",
@@ -5046,6 +5676,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Xirgil's Crank",
@@ -5054,6 +5685,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 8,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Bisco's Collar",
@@ -5062,6 +5694,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bisco's Leash",
@@ -5070,6 +5703,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Lioneye's Paws",
@@ -5078,6 +5712,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Relic of the Pact",
@@ -5086,6 +5721,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 3,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Infractem",
@@ -5094,6 +5730,7 @@ const data = [
     dustValIlvl84Q20: 16275,
     goldCost: 4000,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Prismatic Eclipse",
@@ -5102,6 +5739,7 @@ const data = [
     dustValIlvl84Q20: 16275,
     goldCost: 4000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Empire's Grasp",
@@ -5110,6 +5748,7 @@ const data = [
     dustValIlvl84Q20: 16275,
     goldCost: 4000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Forbidden Shako",
@@ -5118,6 +5757,7 @@ const data = [
     dustValIlvl84Q20: 16275,
     goldCost: 4000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Geofri's Legacy",
@@ -5126,6 +5766,7 @@ const data = [
     dustValIlvl84Q20: 16275,
     goldCost: 4000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voideye",
@@ -5134,6 +5775,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Artifice",
@@ -5142,6 +5784,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kongming's Stratagem",
@@ -5150,6 +5793,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Essence Worm",
@@ -5158,6 +5802,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Architect's Hand",
@@ -5166,6 +5811,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Annihilating Light",
@@ -5174,6 +5820,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stormseeker",
@@ -5182,6 +5829,7 @@ const data = [
     dustValIlvl84Q20: 16065,
     goldCost: 3980,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Geomantic Gyre",
@@ -5190,6 +5838,7 @@ const data = [
     dustValIlvl84Q20: 15820,
     goldCost: 3940,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maligaro's Restraint",
@@ -5198,6 +5847,7 @@ const data = [
     dustValIlvl84Q20: 15610,
     goldCost: 3920,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Jorrhast's Blacksteel",
@@ -5206,6 +5856,7 @@ const data = [
     dustValIlvl84Q20: 15610,
     goldCost: 3920,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Natural Hierarchy",
@@ -5214,6 +5865,7 @@ const data = [
     dustValIlvl84Q20: 74865,
     goldCost: 7940,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ascent From Flesh",
@@ -5222,6 +5874,7 @@ const data = [
     dustValIlvl84Q20: 15610,
     goldCost: 3920,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kitava's Thirst",
@@ -5230,6 +5883,7 @@ const data = [
     dustValIlvl84Q20: 15610,
     goldCost: 3920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Soulbound",
@@ -5238,6 +5892,7 @@ const data = [
     dustValIlvl84Q20: 15610,
     goldCost: 3920,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doomfletch",
@@ -5246,6 +5901,7 @@ const data = [
     dustValIlvl84Q20: 15540,
     goldCost: 3920,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brutus' Lead Sprinkler",
@@ -5254,6 +5910,7 @@ const data = [
     dustValIlvl84Q20: 15540,
     goldCost: 3920,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Terminus Est",
@@ -5262,6 +5919,7 @@ const data = [
     dustValIlvl84Q20: 15330,
     goldCost: 3880,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Black Sun Crest",
@@ -5270,6 +5928,7 @@ const data = [
     dustValIlvl84Q20: 15330,
     goldCost: 3880,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Southbound",
@@ -5278,6 +5937,7 @@ const data = [
     dustValIlvl84Q20: 15330,
     goldCost: 3880,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ambu's Charge",
@@ -5286,6 +5946,7 @@ const data = [
     dustValIlvl84Q20: 15155,
     goldCost: 3860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Ambu's Charge",
@@ -5294,6 +5955,7 @@ const data = [
     dustValIlvl84Q20: 15155,
     goldCost: 3860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Vaal Caress",
@@ -5302,6 +5964,7 @@ const data = [
     dustValIlvl84Q20: 15085,
     goldCost: 3860,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Heartbreaker",
@@ -5310,6 +5973,7 @@ const data = [
     dustValIlvl84Q20: 14910,
     goldCost: 3840,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Immortal Flesh",
@@ -5318,6 +5982,7 @@ const data = [
     dustValIlvl84Q20: 14910,
     goldCost: 3840,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Victario's Charity",
@@ -5326,6 +5991,7 @@ const data = [
     dustValIlvl84Q20: 14910,
     goldCost: 3840,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Embalmer",
@@ -5334,6 +6000,7 @@ const data = [
     dustValIlvl84Q20: 14910,
     goldCost: 3840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Zeel's Amplifier",
@@ -5342,6 +6009,7 @@ const data = [
     dustValIlvl84Q20: 14455,
     goldCost: 3780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Eternal Apple",
@@ -5350,6 +6018,7 @@ const data = [
     dustValIlvl84Q20: 14455,
     goldCost: 3780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pragmatism",
@@ -5358,6 +6027,7 @@ const data = [
     dustValIlvl84Q20: 14455,
     goldCost: 3780,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demon Stitcher",
@@ -5366,6 +6036,7 @@ const data = [
     dustValIlvl84Q20: 14280,
     goldCost: 3760,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eye of Chayula",
@@ -5374,6 +6045,7 @@ const data = [
     dustValIlvl84Q20: 14245,
     goldCost: 3760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Eternal Struggle",
@@ -5382,6 +6054,7 @@ const data = [
     dustValIlvl84Q20: 14245,
     goldCost: 3760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Midnight Bargain",
@@ -5390,6 +6063,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ceinture of Benevolence",
@@ -5398,6 +6072,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dream Fragments",
@@ -5406,6 +6081,7 @@ const data = [
     dustValIlvl84Q20: 13825,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Reverberation Rod",
@@ -5414,6 +6090,7 @@ const data = [
     dustValIlvl84Q20: 13825,
     goldCost: 3720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Winterweave",
@@ -5422,6 +6099,7 @@ const data = [
     dustValIlvl84Q20: 13825,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodboil",
@@ -5430,6 +6108,7 @@ const data = [
     dustValIlvl84Q20: 13825,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Tongue",
@@ -5438,6 +6117,7 @@ const data = [
     dustValIlvl84Q20: 48825,
     goldCost: 6540,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kalisa's Grace",
@@ -5446,6 +6126,7 @@ const data = [
     dustValIlvl84Q20: 13650,
     goldCost: 3680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lightbane Raiment",
@@ -5454,6 +6135,7 @@ const data = [
     dustValIlvl84Q20: 13650,
     goldCost: 3680,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Scorn",
@@ -5462,6 +6144,7 @@ const data = [
     dustValIlvl84Q20: 13440,
     goldCost: 3660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Moonbender's Wing",
@@ -5470,6 +6153,7 @@ const data = [
     dustValIlvl84Q20: 13440,
     goldCost: 3660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Flawed Refuge",
@@ -5478,6 +6162,7 @@ const data = [
     dustValIlvl84Q20: 13440,
     goldCost: 3660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ungil's Harmony",
@@ -5486,6 +6171,7 @@ const data = [
     dustValIlvl84Q20: 13405,
     goldCost: 3660,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brinerot Flag",
@@ -5494,6 +6180,7 @@ const data = [
     dustValIlvl84Q20: 13405,
     goldCost: 3660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ornament of the East",
@@ -5502,6 +6189,7 @@ const data = [
     dustValIlvl84Q20: 13230,
     goldCost: 3640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Advancing Fortress",
@@ -5510,6 +6198,7 @@ const data = [
     dustValIlvl84Q20: 13230,
     goldCost: 3640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Valako's Sign",
@@ -5518,6 +6207,7 @@ const data = [
     dustValIlvl84Q20: 13055,
     goldCost: 3620,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Bones of Ullr",
@@ -5526,6 +6216,7 @@ const data = [
     dustValIlvl84Q20: 13020,
     goldCost: 3620,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Blood Reaper",
@@ -5534,6 +6225,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sibyl's Lament",
@@ -5542,6 +6234,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Anvil",
@@ -5550,6 +6243,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maligaro's Lens",
@@ -5558,6 +6252,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mark of Submission",
@@ -5566,6 +6261,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Signal Fire",
@@ -5574,6 +6270,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Corona Solaris",
@@ -5582,6 +6279,7 @@ const data = [
     dustValIlvl84Q20: 12845,
     goldCost: 3600,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Harvest",
@@ -5590,6 +6288,7 @@ const data = [
     dustValIlvl84Q20: 12670,
     goldCost: 3560,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Charge",
@@ -5598,6 +6297,7 @@ const data = [
     dustValIlvl84Q20: 12460,
     goldCost: 3540,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Widowmaker",
@@ -5606,6 +6306,7 @@ const data = [
     dustValIlvl84Q20: 12460,
     goldCost: 3540,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Siegebreaker",
@@ -5614,6 +6315,7 @@ const data = [
     dustValIlvl84Q20: 12460,
     goldCost: 3540,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tawhanuku's Timing",
@@ -5622,6 +6324,7 @@ const data = [
     dustValIlvl84Q20: 12460,
     goldCost: 3540,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Heatshiver",
@@ -5630,6 +6333,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Berek's Respite",
@@ -5638,6 +6342,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Crest",
@@ -5646,6 +6351,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Flow Untethered",
@@ -5654,6 +6360,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Tempestuous Steel",
@@ -5662,6 +6369,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Arn's Anguish",
@@ -5670,6 +6378,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Olesya's Delight",
@@ -5678,6 +6387,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Graven's Secret",
@@ -5686,6 +6396,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ixchel's Temptation",
@@ -5694,6 +6405,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Heatshiver",
@@ -5702,6 +6414,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Daresso's Passion",
@@ -5710,6 +6423,7 @@ const data = [
     dustValIlvl84Q20: 12110,
     goldCost: 3500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "El'Abin's Visage",
@@ -5718,6 +6432,7 @@ const data = [
     dustValIlvl84Q20: 12110,
     goldCost: 3500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodbond",
@@ -5726,6 +6441,7 @@ const data = [
     dustValIlvl84Q20: 11935,
     goldCost: 3480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wurm's Molt",
@@ -5734,6 +6450,7 @@ const data = [
     dustValIlvl84Q20: 11760,
     goldCost: 3460,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Winterheart",
@@ -5742,6 +6459,7 @@ const data = [
     dustValIlvl84Q20: 11760,
     goldCost: 3460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Goldwyrm",
@@ -5750,6 +6468,7 @@ const data = [
     dustValIlvl84Q20: 11620,
     goldCost: 3440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Primordial Chain",
@@ -5758,6 +6477,7 @@ const data = [
     dustValIlvl84Q20: 11620,
     goldCost: 3440,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Plume of Pursuit",
@@ -5766,6 +6486,7 @@ const data = [
     dustValIlvl84Q20: 11620,
     goldCost: 3440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cloak of Flame",
@@ -5774,6 +6495,7 @@ const data = [
     dustValIlvl84Q20: 11585,
     goldCost: 3420,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Clayshaper",
@@ -5782,6 +6504,7 @@ const data = [
     dustValIlvl84Q20: 11410,
     goldCost: 3400,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sentari's Answer",
@@ -5790,6 +6513,7 @@ const data = [
     dustValIlvl84Q20: 11270,
     goldCost: 3380,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chober Chaber",
@@ -5798,6 +6522,7 @@ const data = [
     dustValIlvl84Q20: 11095,
     goldCost: 3360,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Eclipse Solaris",
@@ -5806,6 +6531,7 @@ const data = [
     dustValIlvl84Q20: 406945,
     goldCost: 17000,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chaber Cairn",
@@ -5814,6 +6540,7 @@ const data = [
     dustValIlvl84Q20: 11095,
     goldCost: 3360,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Aylardex",
@@ -5822,6 +6549,7 @@ const data = [
     dustValIlvl84Q20: 10955,
     goldCost: 3340,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Iron Commander",
@@ -5830,6 +6558,7 @@ const data = [
     dustValIlvl84Q20: 10955,
     goldCost: 3340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Bitterdream",
@@ -5838,6 +6567,7 @@ const data = [
     dustValIlvl84Q20: 10955,
     goldCost: 3340,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahkeli's Valley",
@@ -5846,6 +6576,7 @@ const data = [
     dustValIlvl84Q20: 10920,
     goldCost: 3340,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Precursor's Emblem",
@@ -5854,6 +6585,7 @@ const data = [
     dustValIlvl84Q20: 10920,
     goldCost: 3340,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Anguish",
@@ -5862,6 +6594,7 @@ const data = [
     dustValIlvl84Q20: 10920,
     goldCost: 3340,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Icetomb",
@@ -5870,6 +6603,7 @@ const data = [
     dustValIlvl84Q20: 10745,
     goldCost: 3320,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crystal Vault",
@@ -5878,6 +6612,7 @@ const data = [
     dustValIlvl84Q20: 10745,
     goldCost: 3320,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Orbala's Stand",
@@ -5886,6 +6621,7 @@ const data = [
     dustValIlvl84Q20: 10745,
     goldCost: 3320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rearguard",
@@ -5894,6 +6630,7 @@ const data = [
     dustValIlvl84Q20: 10605,
     goldCost: 3300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shadows and Dust",
@@ -5902,6 +6639,7 @@ const data = [
     dustValIlvl84Q20: 10605,
     goldCost: 3300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Beacon",
@@ -5910,6 +6648,7 @@ const data = [
     dustValIlvl84Q20: 10605,
     goldCost: 3300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Aukuna's Will",
@@ -5918,6 +6657,7 @@ const data = [
     dustValIlvl84Q20: 10605,
     goldCost: 3300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Winterheart",
@@ -5926,6 +6666,7 @@ const data = [
     dustValIlvl84Q20: 10605,
     goldCost: 3300,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Valyrium",
@@ -5934,6 +6675,7 @@ const data = [
     dustValIlvl84Q20: 10465,
     goldCost: 3280,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lioneye's Paws",
@@ -5942,6 +6684,7 @@ const data = [
     dustValIlvl84Q20: 10325,
     goldCost: 3260,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thief's Torment",
@@ -5950,6 +6693,7 @@ const data = [
     dustValIlvl84Q20: 10325,
     goldCost: 3260,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lori's Lantern",
@@ -5958,6 +6702,7 @@ const data = [
     dustValIlvl84Q20: 10325,
     goldCost: 3260,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Twyzel",
@@ -5966,6 +6711,7 @@ const data = [
     dustValIlvl84Q20: 10325,
     goldCost: 3260,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Zahndethus' Cassock",
@@ -5974,6 +6720,7 @@ const data = [
     dustValIlvl84Q20: 10150,
     goldCost: 3220,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mindspiral",
@@ -5982,6 +6729,7 @@ const data = [
     dustValIlvl84Q20: 10150,
     goldCost: 3220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cybil's Paw",
@@ -5990,6 +6738,7 @@ const data = [
     dustValIlvl84Q20: 10150,
     goldCost: 3220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Torchoak Step",
@@ -5998,6 +6747,7 @@ const data = [
     dustValIlvl84Q20: 10150,
     goldCost: 3220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chalice of Horrors",
@@ -6006,6 +6756,7 @@ const data = [
     dustValIlvl84Q20: 10010,
     goldCost: 3200,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ngamahu's Sign",
@@ -6014,6 +6765,7 @@ const data = [
     dustValIlvl84Q20: 10010,
     goldCost: 3200,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skullhead",
@@ -6022,6 +6774,7 @@ const data = [
     dustValIlvl84Q20: 9835,
     goldCost: 3180,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skirmish",
@@ -6030,6 +6783,7 @@ const data = [
     dustValIlvl84Q20: 9835,
     goldCost: 3180,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gifts from Above",
@@ -6038,6 +6792,7 @@ const data = [
     dustValIlvl84Q20: 9730,
     goldCost: 3160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blightwell",
@@ -6046,6 +6801,7 @@ const data = [
     dustValIlvl84Q20: 15540,
     goldCost: 3920,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Leer Cast",
@@ -6054,6 +6810,7 @@ const data = [
     dustValIlvl84Q20: 9730,
     goldCost: 3160,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Putembo's Meadow",
@@ -6062,6 +6819,7 @@ const data = [
     dustValIlvl84Q20: 9695,
     goldCost: 3160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Regret",
@@ -6070,6 +6828,7 @@ const data = [
     dustValIlvl84Q20: 9695,
     goldCost: 3160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Three Dragons",
@@ -6078,6 +6837,7 @@ const data = [
     dustValIlvl84Q20: 9555,
     goldCost: 3140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Earendel's Embrace",
@@ -6086,6 +6846,7 @@ const data = [
     dustValIlvl84Q20: 9555,
     goldCost: 3140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Willclash",
@@ -6094,6 +6855,7 @@ const data = [
     dustValIlvl84Q20: 9555,
     goldCost: 3140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lycosidae",
@@ -6102,6 +6864,7 @@ const data = [
     dustValIlvl84Q20: 9415,
     goldCost: 3120,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mortem Morsu",
@@ -6110,6 +6873,7 @@ const data = [
     dustValIlvl84Q20: 9275,
     goldCost: 3100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Al Dhih",
@@ -6118,6 +6882,7 @@ const data = [
     dustValIlvl84Q20: 9170,
     goldCost: 3080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Baron",
@@ -6126,6 +6891,7 @@ const data = [
     dustValIlvl84Q20: 9170,
     goldCost: 3080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fairgraves' Tricorne",
@@ -6134,6 +6900,7 @@ const data = [
     dustValIlvl84Q20: 9135,
     goldCost: 3080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyperboreus",
@@ -6142,6 +6909,7 @@ const data = [
     dustValIlvl84Q20: 9135,
     goldCost: 3080,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Survivor's Guilt",
@@ -6150,6 +6918,7 @@ const data = [
     dustValIlvl84Q20: 9135,
     goldCost: 3080,
     slots: 2,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Reaper's Pursuit",
@@ -6158,6 +6927,7 @@ const data = [
     dustValIlvl84Q20: 9030,
     goldCost: 3060,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Deidbellow",
@@ -6166,6 +6936,7 @@ const data = [
     dustValIlvl84Q20: 9030,
     goldCost: 3060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Windshriek",
@@ -6174,6 +6945,7 @@ const data = [
     dustValIlvl84Q20: 9030,
     goldCost: 3060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Drillneck",
@@ -6182,6 +6954,7 @@ const data = [
     dustValIlvl84Q20: 8890,
     goldCost: 3040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Timeclasp",
@@ -6190,6 +6963,7 @@ const data = [
     dustValIlvl84Q20: 8890,
     goldCost: 3040,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Faithguard",
@@ -6198,6 +6972,7 @@ const data = [
     dustValIlvl84Q20: 8890,
     goldCost: 3040,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shavronne's Pace",
@@ -6206,6 +6981,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Briskwrap",
@@ -6214,6 +6990,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Flesh-Eater",
@@ -6222,6 +6999,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Triad Grip",
@@ -6230,6 +7008,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shavronne's Gambit",
@@ -6238,6 +7017,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Death's Opus",
@@ -6246,6 +7026,7 @@ const data = [
     dustValIlvl84Q20: 8750,
     goldCost: 3020,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Le Heup of All",
@@ -6254,6 +7035,7 @@ const data = [
     dustValIlvl84Q20: 8645,
     goldCost: 3000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pyre",
@@ -6262,6 +7044,7 @@ const data = [
     dustValIlvl84Q20: 8610,
     goldCost: 3000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uzaza's Mountain",
@@ -6270,6 +7053,7 @@ const data = [
     dustValIlvl84Q20: 8610,
     goldCost: 3000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Fear",
@@ -6278,6 +7062,7 @@ const data = [
     dustValIlvl84Q20: 8610,
     goldCost: 3000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Tasalio's Sign",
@@ -6286,6 +7071,7 @@ const data = [
     dustValIlvl84Q20: 8610,
     goldCost: 3000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Call of the Void",
@@ -6294,6 +7080,7 @@ const data = [
     dustValIlvl84Q20: 14760,
     goldCost: 6000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ikiaho's Promise",
@@ -6302,6 +7089,7 @@ const data = [
     dustValIlvl84Q20: 8505,
     goldCost: 2980,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Matua Tupuna",
@@ -6310,6 +7098,7 @@ const data = [
     dustValIlvl84Q20: 8400,
     goldCost: 2960,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Trickster's Smile",
@@ -6318,6 +7107,7 @@ const data = [
     dustValIlvl84Q20: 8400,
     goldCost: 2960,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blood of Corruption",
@@ -6326,6 +7116,7 @@ const data = [
     dustValIlvl84Q20: 8365,
     goldCost: 2960,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Karui Ward",
@@ -6334,6 +7125,7 @@ const data = [
     dustValIlvl84Q20: 8365,
     goldCost: 2960,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mightflay",
@@ -6342,6 +7134,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Titucius' Span",
@@ -6350,6 +7143,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Twyzel",
@@ -6358,6 +7152,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chitus' Needle",
@@ -6366,6 +7161,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Warden's Brand",
@@ -6374,6 +7170,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Retaliation Charm",
@@ -6382,6 +7179,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Elevore",
@@ -6390,6 +7188,7 @@ const data = [
     dustValIlvl84Q20: 8260,
     goldCost: 2940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Veil of the Night",
@@ -6398,6 +7197,7 @@ const data = [
     dustValIlvl84Q20: 8155,
     goldCost: 2920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Edge of Madness",
@@ -6406,6 +7206,7 @@ const data = [
     dustValIlvl84Q20: 8155,
     goldCost: 2920,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Veil of the Night",
@@ -6414,6 +7215,7 @@ const data = [
     dustValIlvl84Q20: 8155,
     goldCost: 2920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Relentless Fury",
@@ -6422,6 +7224,7 @@ const data = [
     dustValIlvl84Q20: 8015,
     goldCost: 2900,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thirst for Horrors",
@@ -6430,6 +7233,7 @@ const data = [
     dustValIlvl84Q20: 8015,
     goldCost: 2900,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fated End",
@@ -6438,6 +7242,7 @@ const data = [
     dustValIlvl84Q20: 7875,
     goldCost: 2880,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Doedre's Damning",
@@ -6446,6 +7251,7 @@ const data = [
     dustValIlvl84Q20: 7875,
     goldCost: 2880,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wake of Destruction",
@@ -6454,6 +7260,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Leer Cast",
@@ -6462,6 +7269,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lakishu's Blade",
@@ -6470,6 +7278,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Stormheart",
@@ -6478,6 +7287,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Viper's Scales",
@@ -6486,6 +7296,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doomfletch's Prism",
@@ -6494,6 +7305,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Stormwall",
@@ -6502,6 +7314,7 @@ const data = [
     dustValIlvl84Q20: 7770,
     goldCost: 2860,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Meginord's Girdle",
@@ -6510,6 +7323,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Berek's Pass",
@@ -6518,6 +7332,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Berek's Grip",
@@ -6526,6 +7341,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kikazaru",
@@ -6534,6 +7350,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Belt of the Deceiver",
@@ -6542,6 +7359,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tasalio's Sign",
@@ -6550,6 +7368,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Maligaro's Cruelty",
@@ -6558,6 +7377,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Curtain Call",
@@ -6566,6 +7386,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Felbog Fang",
@@ -6574,6 +7395,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Honoured Alliance",
@@ -6582,6 +7404,7 @@ const data = [
     dustValIlvl84Q20: 7665,
     goldCost: 2840,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Geofri's Baptism",
@@ -6590,6 +7413,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sundance",
@@ -6598,6 +7422,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Slitherpinch",
@@ -6606,6 +7431,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Queen's Decree",
@@ -6614,6 +7440,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Glitterdisc",
@@ -6622,6 +7449,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Queen's Escape",
@@ -6630,6 +7458,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sunspite",
@@ -6638,6 +7467,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Geofri's Devotion",
@@ -6646,6 +7476,7 @@ const data = [
     dustValIlvl84Q20: 7560,
     goldCost: 2820,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thousand Ribbons",
@@ -6654,6 +7485,7 @@ const data = [
     dustValIlvl84Q20: 7420,
     goldCost: 2800,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tabula Rasa",
@@ -6662,6 +7494,7 @@ const data = [
     dustValIlvl84Q20: 7420,
     goldCost: 2800,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ewar's Mirage",
@@ -6670,6 +7503,7 @@ const data = [
     dustValIlvl84Q20: 7315,
     goldCost: 2780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mark of the Red Covenant",
@@ -6678,6 +7512,7 @@ const data = [
     dustValIlvl84Q20: 7315,
     goldCost: 2780,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Coward's Legacy",
@@ -6686,6 +7521,7 @@ const data = [
     dustValIlvl84Q20: 7210,
     goldCost: 2760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Guilt",
@@ -6694,6 +7530,7 @@ const data = [
     dustValIlvl84Q20: 7210,
     goldCost: 2760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chains of Emancipation",
@@ -6702,6 +7539,7 @@ const data = [
     dustValIlvl84Q20: 7210,
     goldCost: 2760,
     slots: 2,
+    tradeItemLevelCap: 82,
   },
   {
     name: "Carnage Heart",
@@ -6710,6 +7548,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Foxshade",
@@ -6718,6 +7557,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Prismweave",
@@ -6726,6 +7566,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Duskwing",
@@ -6734,6 +7575,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Timetwist",
@@ -6742,6 +7584,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fox's Fortune",
@@ -6750,6 +7593,7 @@ const data = [
     dustValIlvl84Q20: 7105,
     goldCost: 2760,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Simula",
@@ -6758,6 +7602,7 @@ const data = [
     dustValIlvl84Q20: 7035,
     goldCost: 2740,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ashrend",
@@ -6766,6 +7611,7 @@ const data = [
     dustValIlvl84Q20: 7035,
     goldCost: 2740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Solaris Lorica",
@@ -6774,6 +7620,7 @@ const data = [
     dustValIlvl84Q20: 7035,
     goldCost: 2740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Trolltimber Spire",
@@ -6782,6 +7629,7 @@ const data = [
     dustValIlvl84Q20: 7035,
     goldCost: 2740,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Widowhail",
@@ -6790,6 +7638,7 @@ const data = [
     dustValIlvl84Q20: 7000,
     goldCost: 2740,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Storm Prison",
@@ -6798,6 +7647,7 @@ const data = [
     dustValIlvl84Q20: 6895,
     goldCost: 2720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Amplification Rod",
@@ -6806,6 +7656,7 @@ const data = [
     dustValIlvl84Q20: 6895,
     goldCost: 2720,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Facebreaker",
@@ -6814,6 +7665,7 @@ const data = [
     dustValIlvl84Q20: 6825,
     goldCost: 2700,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mokou's Embrace",
@@ -6822,6 +7674,7 @@ const data = [
     dustValIlvl84Q20: 6825,
     goldCost: 2700,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ahkeli's Mountain",
@@ -6830,6 +7683,7 @@ const data = [
     dustValIlvl84Q20: 6825,
     goldCost: 2700,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Peregrine",
@@ -6838,6 +7692,7 @@ const data = [
     dustValIlvl84Q20: 6720,
     goldCost: 2680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stormcharger",
@@ -6846,6 +7701,7 @@ const data = [
     dustValIlvl84Q20: 6720,
     goldCost: 2680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Giantsbane",
@@ -6854,6 +7710,7 @@ const data = [
     dustValIlvl84Q20: 6720,
     goldCost: 2680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Whakatutuki o Matua",
@@ -6862,6 +7719,7 @@ const data = [
     dustValIlvl84Q20: 6720,
     goldCost: 2680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Flesh and Spirit",
@@ -6870,6 +7728,7 @@ const data = [
     dustValIlvl84Q20: 6615,
     goldCost: 2660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Bloodplay",
@@ -6878,6 +7737,7 @@ const data = [
     dustValIlvl84Q20: 6615,
     goldCost: 2660,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bones of Ullr",
@@ -6886,6 +7746,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Quecholli",
@@ -6894,6 +7755,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Deerstalker",
@@ -6902,6 +7764,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fidelitas' Spike",
@@ -6910,6 +7773,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bated Breath",
@@ -6918,6 +7782,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Praxis",
@@ -6926,6 +7791,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Panquetzaliztli",
@@ -6934,6 +7800,7 @@ const data = [
     dustValIlvl84Q20: 6510,
     goldCost: 2640,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Perandus Blazon",
@@ -6942,6 +7809,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ungil's Gauche",
@@ -6950,6 +7818,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Brightbeak",
@@ -6958,6 +7827,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Daresso's Salute",
@@ -6966,6 +7836,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Victario's Acuity",
@@ -6974,6 +7845,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Asphyxia's Wrath",
@@ -6982,6 +7854,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shaper's Seed",
@@ -6990,6 +7863,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Deep One's Hide",
@@ -6998,6 +7872,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lavianga's Wisdom",
@@ -7006,6 +7881,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Spine of the First Claimant",
@@ -7014,6 +7890,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Extractor Mentis",
@@ -7022,6 +7899,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Dominance",
@@ -7030,6 +7908,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tempestuous Steel",
@@ -7038,6 +7917,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saemus' Gift",
@@ -7046,6 +7926,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Frostferno",
@@ -7054,6 +7935,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tactician",
@@ -7062,6 +7944,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Nomad",
@@ -7070,6 +7953,7 @@ const data = [
     dustValIlvl84Q20: 6125,
     goldCost: 2580,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Victario's Flight",
@@ -7078,6 +7962,7 @@ const data = [
     dustValIlvl84Q20: 6055,
     goldCost: 2560,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ashcaller",
@@ -7086,6 +7971,7 @@ const data = [
     dustValIlvl84Q20: 6055,
     goldCost: 2560,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Putembo's Valley",
@@ -7094,6 +7980,7 @@ const data = [
     dustValIlvl84Q20: 6055,
     goldCost: 2560,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ghostwrithe",
@@ -7102,6 +7989,7 @@ const data = [
     dustValIlvl84Q20: 5880,
     goldCost: 2520,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dusktoe",
@@ -7110,6 +7998,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wideswing",
@@ -7118,6 +8007,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Faminebind",
@@ -7126,6 +8016,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Roth's Reach",
@@ -7134,6 +8025,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Duskblight",
@@ -7142,6 +8034,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Thrillsteel",
@@ -7150,6 +8043,7 @@ const data = [
     dustValIlvl84Q20: 5775,
     goldCost: 2500,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doryani's Invitation",
@@ -7158,6 +8052,7 @@ const data = [
     dustValIlvl84Q20: 5705,
     goldCost: 2500,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Night's Hold",
@@ -7166,6 +8061,7 @@ const data = [
     dustValIlvl84Q20: 5705,
     goldCost: 2500,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "String of Servitude",
@@ -7174,6 +8070,7 @@ const data = [
     dustValIlvl84Q20: 5705,
     goldCost: 2500,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bear's Girdle",
@@ -7182,6 +8079,7 @@ const data = [
     dustValIlvl84Q20: 5705,
     goldCost: 2500,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hrimnor's Hymn",
@@ -7190,6 +8088,7 @@ const data = [
     dustValIlvl84Q20: 5600,
     goldCost: 2480,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Aurumvorax",
@@ -7198,6 +8097,7 @@ const data = [
     dustValIlvl84Q20: 5600,
     goldCost: 2480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hrimnor's Dirge",
@@ -7206,6 +8106,7 @@ const data = [
     dustValIlvl84Q20: 5600,
     goldCost: 2480,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Malachai's Awakening",
@@ -7214,6 +8115,7 @@ const data = [
     dustValIlvl84Q20: 5600,
     goldCost: 2480,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaltenhalt",
@@ -7222,6 +8124,7 @@ const data = [
     dustValIlvl84Q20: 5460,
     goldCost: 2440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nomic's Storm",
@@ -7230,6 +8133,7 @@ const data = [
     dustValIlvl84Q20: 5460,
     goldCost: 2440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dreadarc",
@@ -7238,6 +8142,7 @@ const data = [
     dustValIlvl84Q20: 5460,
     goldCost: 2440,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaltensoul",
@@ -7246,6 +8151,7 @@ const data = [
     dustValIlvl84Q20: 5460,
     goldCost: 2440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dreadsurge",
@@ -7254,6 +8160,7 @@ const data = [
     dustValIlvl84Q20: 5460,
     goldCost: 2440,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Uzaza's Meadow",
@@ -7262,6 +8169,7 @@ const data = [
     dustValIlvl84Q20: 5390,
     goldCost: 2420,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wreath of Phrecia",
@@ -7270,6 +8178,7 @@ const data = [
     dustValIlvl84Q20: 5390,
     goldCost: 2420,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Presence",
@@ -7278,6 +8187,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Ignomon",
@@ -7286,6 +8196,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bloodplay",
@@ -7294,6 +8205,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Effigon",
@@ -7302,6 +8214,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Untouched Soul",
@@ -7310,6 +8223,7 @@ const data = [
     dustValIlvl84Q20: 5285,
     goldCost: 2400,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tipua Kaikohuru",
@@ -7318,6 +8232,7 @@ const data = [
     dustValIlvl84Q20: 5215,
     goldCost: 2400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Goddess Bound",
@@ -7326,6 +8241,7 @@ const data = [
     dustValIlvl84Q20: 5215,
     goldCost: 2400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shackles of the Wretched",
@@ -7334,6 +8250,7 @@ const data = [
     dustValIlvl84Q20: 5215,
     goldCost: 2400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyrri's Bite",
@@ -7342,6 +8259,7 @@ const data = [
     dustValIlvl84Q20: 5145,
     goldCost: 2380,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hyrri's Demise",
@@ -7350,6 +8268,7 @@ const data = [
     dustValIlvl84Q20: 5145,
     goldCost: 2380,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Chain of Endurance",
@@ -7358,6 +8277,7 @@ const data = [
     dustValIlvl84Q20: 5145,
     goldCost: 2380,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Limbsplit",
@@ -7366,6 +8286,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pillar of the Caged God",
@@ -7374,6 +8295,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dying Breath",
@@ -7382,6 +8304,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Realmshaper",
@@ -7390,6 +8313,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Cauteriser",
@@ -7398,6 +8322,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Realm Ender",
@@ -7406,6 +8331,7 @@ const data = [
     dustValIlvl84Q20: 5005,
     goldCost: 2340,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Damning",
@@ -7414,6 +8340,7 @@ const data = [
     dustValIlvl84Q20: 4935,
     goldCost: 2340,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Quill Rain",
@@ -7422,6 +8349,7 @@ const data = [
     dustValIlvl84Q20: 4935,
     goldCost: 2340,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Quill Rain",
@@ -7430,6 +8358,7 @@ const data = [
     dustValIlvl84Q20: 4935,
     goldCost: 2340,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Shiversting",
@@ -7438,6 +8367,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Honourhome",
@@ -7446,6 +8376,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Tenure",
@@ -7454,6 +8385,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Triumph",
@@ -7462,6 +8394,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Stride",
@@ -7470,6 +8403,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Touch",
@@ -7478,6 +8412,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Bounty",
@@ -7486,6 +8421,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Eye",
@@ -7494,6 +8430,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wildslash",
@@ -7502,6 +8439,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Immortality",
@@ -7510,6 +8448,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Doedre's Malevolence",
@@ -7518,6 +8457,7 @@ const data = [
     dustValIlvl84Q20: 4830,
     goldCost: 2320,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Sign",
@@ -7526,6 +8466,7 @@ const data = [
     dustValIlvl84Q20: 4795,
     goldCost: 2300,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Blood Thorn",
@@ -7534,6 +8475,7 @@ const data = [
     dustValIlvl84Q20: 4795,
     goldCost: 2300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Fencoil",
@@ -7542,6 +8484,7 @@ const data = [
     dustValIlvl84Q20: 4795,
     goldCost: 2300,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Feastbind",
@@ -7550,6 +8493,7 @@ const data = [
     dustValIlvl84Q20: 4690,
     goldCost: 2280,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sadima's Touch",
@@ -7558,6 +8502,7 @@ const data = [
     dustValIlvl84Q20: 4655,
     goldCost: 2280,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Goldrim",
@@ -7566,6 +8511,7 @@ const data = [
     dustValIlvl84Q20: 4655,
     goldCost: 2280,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sacrificial Heart",
@@ -7574,6 +8520,7 @@ const data = [
     dustValIlvl84Q20: 4655,
     goldCost: 2280,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Last Resort",
@@ -7582,6 +8529,7 @@ const data = [
     dustValIlvl84Q20: 4655,
     goldCost: 2280,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Princess",
@@ -7590,6 +8538,7 @@ const data = [
     dustValIlvl84Q20: 4550,
     goldCost: 2260,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Gorebreaker",
@@ -7598,6 +8547,7 @@ const data = [
     dustValIlvl84Q20: 4550,
     goldCost: 2260,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Axiom Perpetuum",
@@ -7606,6 +8556,7 @@ const data = [
     dustValIlvl84Q20: 4550,
     goldCost: 2260,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Coward's Chains",
@@ -7614,6 +8565,7 @@ const data = [
     dustValIlvl84Q20: 4515,
     goldCost: 2240,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Prismweave",
@@ -7622,6 +8574,7 @@ const data = [
     dustValIlvl84Q20: 4515,
     goldCost: 2240,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wondertrap",
@@ -7630,6 +8583,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hrimsorrow",
@@ -7638,6 +8592,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Storm Cloud",
@@ -7646,6 +8601,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hrimburn",
@@ -7654,6 +8610,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Greedtrap",
@@ -7662,6 +8619,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wildwrap",
@@ -7670,6 +8628,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bramblejack",
@@ -7678,6 +8637,7 @@ const data = [
     dustValIlvl84Q20: 4375,
     goldCost: 2220,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crest of Perandus",
@@ -7686,6 +8646,7 @@ const data = [
     dustValIlvl84Q20: 4305,
     goldCost: 2200,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Asenath's Chant",
@@ -7694,6 +8655,7 @@ const data = [
     dustValIlvl84Q20: 4305,
     goldCost: 2200,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Stone of Lazhwar",
@@ -7702,6 +8664,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Karui Ward",
@@ -7710,6 +8673,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Springleaf",
@@ -7718,6 +8682,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tear of Purity",
@@ -7726,6 +8691,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Karui Charge",
@@ -7734,6 +8700,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Oak",
@@ -7742,6 +8709,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Screaming Eagle",
@@ -7750,6 +8718,7 @@ const data = [
     dustValIlvl84Q20: 4060,
     goldCost: 2140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Abberath's Horn",
@@ -7758,6 +8727,7 @@ const data = [
     dustValIlvl84Q20: 4060,
     goldCost: 2140,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Gryphon",
@@ -7766,6 +8736,7 @@ const data = [
     dustValIlvl84Q20: 4060,
     goldCost: 2140,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ondar's Clasp",
@@ -7774,6 +8745,7 @@ const data = [
     dustValIlvl84Q20: 3955,
     goldCost: 2120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wheel of the Stormsail",
@@ -7782,6 +8754,7 @@ const data = [
     dustValIlvl84Q20: 3955,
     goldCost: 2120,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Goredrill",
@@ -7790,6 +8763,7 @@ const data = [
     dustValIlvl84Q20: 3955,
     goldCost: 2120,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sanguine Gambol",
@@ -7798,6 +8772,7 @@ const data = [
     dustValIlvl84Q20: 3955,
     goldCost: 2120,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Megalomaniac",
@@ -7806,6 +8781,7 @@ const data = [
     dustValIlvl84Q20: 3955,
     goldCost: 2120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fencoil",
@@ -7814,6 +8790,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Craghead",
@@ -7822,6 +8799,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Blood Thorn",
@@ -7830,6 +8808,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Way",
@@ -7838,6 +8817,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cragfall",
@@ -7846,6 +8826,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mirebough",
@@ -7854,6 +8835,7 @@ const data = [
     dustValIlvl84Q20: 3815,
     goldCost: 2080,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Sidhebreath",
@@ -7862,6 +8844,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Crown of Thorns",
@@ -7870,6 +8853,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Araku Tiki",
@@ -7878,6 +8862,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wanderlust",
@@ -7886,6 +8871,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Last Resort",
@@ -7894,6 +8880,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ngamahu Tiki",
@@ -7902,6 +8889,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Martyr's Crown",
@@ -7910,6 +8898,7 @@ const data = [
     dustValIlvl84Q20: 3710,
     goldCost: 2060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blackheart",
@@ -7918,6 +8907,7 @@ const data = [
     dustValIlvl84Q20: 3605,
     goldCost: 2020,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Blackgleam",
@@ -7926,6 +8916,7 @@ const data = [
     dustValIlvl84Q20: 3605,
     goldCost: 2020,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Voidheart",
@@ -7934,6 +8925,7 @@ const data = [
     dustValIlvl84Q20: 3605,
     goldCost: 2020,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Oni-Goroshi",
@@ -7942,6 +8934,7 @@ const data = [
     dustValIlvl84Q20: 3605,
     goldCost: 2020,
     slots: 6,
+    tradeItemLevelCap: 80,
   },
   {
     name: "Redbeak",
@@ -7950,6 +8943,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Silverbranch",
@@ -7958,6 +8952,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ezomyte Peak",
@@ -7966,6 +8961,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lochtonial Caress",
@@ -7974,6 +8970,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lifesprig",
@@ -7982,6 +8979,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Talisman of the Victor",
@@ -7990,6 +8988,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Demigod's Authority",
@@ -7998,6 +8997,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wall of Brambles",
@@ -8006,6 +9006,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ezomyte Hold",
@@ -8014,6 +9015,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Silverbough",
@@ -8022,6 +9024,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dreadbeak",
@@ -8030,6 +9033,7 @@ const data = [
     dustValIlvl84Q20: 3500,
     goldCost: 2000,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Grace of the Goddess",
@@ -8038,6 +9042,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Starcaller",
@@ -8046,6 +9051,7 @@ const data = [
     dustValIlvl84Q20: 488355,
     goldCost: 18460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Legacy of the Rose",
@@ -8054,6 +9060,7 @@ const data = [
     dustValIlvl84Q20: 488355,
     goldCost: 18460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Living Blade",
@@ -8062,6 +9069,7 @@ const data = [
     dustValIlvl84Q20: 41230,
     goldCost: 6060,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Tawhoa's Felling",
@@ -8070,6 +9078,7 @@ const data = [
     dustValIlvl84Q20: 25760,
     goldCost: 4920,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cadigan's Authority",
@@ -8078,6 +9087,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mystic Refractor",
@@ -8086,6 +9096,7 @@ const data = [
     dustValIlvl84Q20: 74270,
     goldCost: 7900,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ynda's Stand",
@@ -8094,6 +9105,7 @@ const data = [
     dustValIlvl84Q20: 31605,
     goldCost: 5380,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tides of Time",
@@ -8102,6 +9114,7 @@ const data = [
     dustValIlvl84Q20: 239400,
     goldCost: 17520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Venarius' Astrolabe",
@@ -8110,6 +9123,7 @@ const data = [
     dustValIlvl84Q20: 588170,
     goldCost: 47920,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Coiling Whisper",
@@ -8118,6 +9132,7 @@ const data = [
     dustValIlvl84Q20: 208950,
     goldCost: 12600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Enmity's Embrace",
@@ -8126,6 +9141,7 @@ const data = [
     dustValIlvl84Q20: 216965,
     goldCost: 12820,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Binds of Bloody Vengeance",
@@ -8134,6 +9150,7 @@ const data = [
     dustValIlvl84Q20: 352800,
     goldCost: 15940,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Circle of Ambition",
@@ -8142,6 +9159,7 @@ const data = [
     dustValIlvl84Q20: 49490,
     goldCost: 6580,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Whispers of Infinity",
@@ -8150,6 +9168,7 @@ const data = [
     dustValIlvl84Q20: 181685,
     goldCost: 11820,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Hateful Accuser",
@@ -8158,6 +9177,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Betrayal's Sting",
@@ -8166,6 +9186,7 @@ const data = [
     dustValIlvl84Q20: 204505,
     goldCost: 12480,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Arkhon's Tools",
@@ -8174,6 +9195,7 @@ const data = [
     dustValIlvl84Q20: 184135,
     goldCost: 11900,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Squirming Terror",
@@ -8182,6 +9204,7 @@ const data = [
     dustValIlvl84Q20: 51415,
     goldCost: 6700,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Queller of Minds",
@@ -8190,6 +9213,7 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "The Selfish Shepherd",
@@ -8198,6 +9222,7 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 1,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Soul Tether",
@@ -8206,6 +9231,7 @@ const data = [
     dustValIlvl84Q20: 28070,
     goldCost: 5100,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Prospero's Protection",
@@ -8214,6 +9240,7 @@ const data = [
     dustValIlvl84Q20: 21875,
     goldCost: 4560,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Nevalius Inheritance",
@@ -8222,6 +9249,7 @@ const data = [
     dustValIlvl84Q20: 12285,
     goldCost: 3520,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Grattus Signet",
@@ -8230,6 +9258,7 @@ const data = [
     dustValIlvl84Q20: 8890,
     goldCost: 3040,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tempest",
@@ -8238,6 +9267,7 @@ const data = [
     dustValIlvl84Q20: 4445,
     goldCost: 2220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Serle's Masterwork",
@@ -8246,6 +9276,7 @@ const data = [
     dustValIlvl84Q20: 20335,
     goldCost: 4420,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Svalinn",
@@ -8254,6 +9285,7 @@ const data = [
     dustValIlvl84Q20: 92050,
     goldCost: 8700,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Celestial Brace",
@@ -8262,6 +9294,7 @@ const data = [
     dustValIlvl84Q20: 97685,
     goldCost: 8940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Apostate",
@@ -8270,6 +9303,7 @@ const data = [
     dustValIlvl84Q20: 57365,
     goldCost: 7040,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Spinehail",
@@ -8278,6 +9312,7 @@ const data = [
     dustValIlvl84Q20: 172690,
     goldCost: 11560,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Seven Teachings",
@@ -8286,6 +9321,7 @@ const data = [
     dustValIlvl84Q20: 175000,
     goldCost: 11620,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Kaom's Command",
@@ -8294,6 +9330,7 @@ const data = [
     dustValIlvl84Q20: 28070,
     goldCost: 5100,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hand of Heresy",
@@ -8302,6 +9339,7 @@ const data = [
     dustValIlvl84Q20: 409010,
     goldCost: 17040,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Servant of Decay",
@@ -8310,6 +9348,7 @@ const data = [
     dustValIlvl84Q20: 204505,
     goldCost: 12480,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Devourer of Minds",
@@ -8318,6 +9357,7 @@ const data = [
     dustValIlvl84Q20: 178125,
     goldCost: 15330,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ravenous Passion",
@@ -8326,6 +9366,7 @@ const data = [
     dustValIlvl84Q20: 74865,
     goldCost: 7940,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Azadi Crest",
@@ -8334,6 +9375,7 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Tempest Rising",
@@ -8342,6 +9384,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Admiral's Arrogance",
@@ -8350,6 +9393,7 @@ const data = [
     dustValIlvl84Q20: 21525,
     goldCost: 4520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Dark Monarch",
@@ -8358,6 +9402,7 @@ const data = [
     dustValIlvl84Q20: 162785,
     goldCost: 11260,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Hand of Phrecia",
@@ -8366,6 +9411,7 @@ const data = [
     dustValIlvl84Q20: 17500,
     goldCost: 4120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Howlcrack",
@@ -8374,6 +9420,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Scornflux",
@@ -8382,6 +9429,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Veruso's Ambition",
@@ -8390,6 +9438,7 @@ const data = [
     dustValIlvl84Q20: 11620,
     goldCost: 3440,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Broadstroke",
@@ -8398,6 +9447,7 @@ const data = [
     dustValIlvl84Q20: 4165,
     goldCost: 2160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Golden Charlatan",
@@ -8406,6 +9456,7 @@ const data = [
     dustValIlvl84Q20: 417760,
     goldCost: 17200,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Wing of the Wyvern",
@@ -8414,6 +9465,7 @@ const data = [
     dustValIlvl84Q20: 430290,
     goldCost: 17440,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Festering Resentment",
@@ -8422,6 +9474,7 @@ const data = [
     dustValIlvl84Q20: 456505,
     goldCost: 17900,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Jiquani's Potential",
@@ -8430,6 +9483,7 @@ const data = [
     dustValIlvl84Q20: 2390500,
     goldCost: 37720,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Grey Wind",
@@ -8438,6 +9492,7 @@ const data = [
     dustValIlvl84Q20: 54075,
     goldCost: 6860,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Unlight Extant",
@@ -8446,6 +9501,7 @@ const data = [
     dustValIlvl84Q20: 10325,
     goldCost: 3260,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Monastery Bell",
@@ -8454,6 +9510,7 @@ const data = [
     dustValIlvl84Q20: 10955,
     goldCost: 3340,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bitter Instinct",
@@ -8462,6 +9519,7 @@ const data = [
     dustValIlvl84Q20: 42490,
     goldCost: 6160,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rigwald's Hunt",
@@ -8470,6 +9528,7 @@ const data = [
     dustValIlvl84Q20: 143430,
     goldCost: 10640,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Hallowed Monarch",
@@ -8478,6 +9537,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hand of the Lords",
@@ -8486,6 +9546,7 @@ const data = [
     dustValIlvl84Q20: 89390,
     goldCost: 8600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Caged Mammoth",
@@ -8494,6 +9555,7 @@ const data = [
     dustValIlvl84Q20: 21525,
     goldCost: 4520,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Refuge in Isolation",
@@ -8502,6 +9564,7 @@ const data = [
     dustValIlvl84Q20: 68180,
     goldCost: 7600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Lost Unity",
@@ -8510,6 +9573,7 @@ const data = [
     dustValIlvl84Q20: 110845,
     goldCost: 9460,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Woespike",
@@ -8518,6 +9582,7 @@ const data = [
     dustValIlvl84Q20: 68180,
     goldCost: 7600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Unseen Hue",
@@ -8526,6 +9591,7 @@ const data = [
     dustValIlvl84Q20: 68180,
     goldCost: 7600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Sundered Will",
@@ -8534,6 +9600,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bonemeld",
@@ -8542,6 +9609,7 @@ const data = [
     dustValIlvl84Q20: 60550,
     goldCost: 7220,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Will of Uul-Netol",
@@ -8550,6 +9618,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Will of Esh",
@@ -8558,6 +9627,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Will of Tul",
@@ -8566,6 +9636,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Will of Xoph",
@@ -8574,6 +9645,7 @@ const data = [
     dustValIlvl84Q20: 13860,
     goldCost: 3720,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Cowards' Wail",
@@ -8582,6 +9654,7 @@ const data = [
     dustValIlvl84Q20: 45080,
     goldCost: 6320,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Haunting Memories",
@@ -8590,6 +9663,7 @@ const data = [
     dustValIlvl84Q20: 36820,
     goldCost: 5760,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Desecrated Chalice",
@@ -8598,6 +9672,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Sacred Chalice",
@@ -8606,6 +9681,7 @@ const data = [
     dustValIlvl84Q20: 32655,
     goldCost: 5460,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Flame of Hope",
@@ -8614,6 +9690,7 @@ const data = [
     dustValIlvl84Q20: 34650,
     goldCost: 5620,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Skysunder",
@@ -8622,6 +9699,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Bane of Hope",
@@ -8630,6 +9708,7 @@ const data = [
     dustValIlvl84Q20: 34650,
     goldCost: 5620,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Broken Elegy",
@@ -8638,6 +9717,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Fleshrender",
@@ -8646,6 +9726,7 @@ const data = [
     dustValIlvl84Q20: 53795,
     goldCost: 6840,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Sands of Time",
@@ -8654,6 +9735,7 @@ const data = [
     dustValIlvl84Q20: 113225,
     goldCost: 9560,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Khatal's Geyser",
@@ -8662,6 +9744,7 @@ const data = [
     dustValIlvl84Q20: 19740,
     goldCost: 4360,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Bandit Lord's Band",
@@ -8670,6 +9753,7 @@ const data = [
     dustValIlvl84Q20: 103600,
     goldCost: 9180,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Screams of the Desiccated",
@@ -8678,6 +9762,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Solerai's Radiance",
@@ -8686,6 +9771,7 @@ const data = [
     dustValIlvl84Q20: 6895,
     goldCost: 2720,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Khatal's Weeping",
@@ -8694,6 +9780,7 @@ const data = [
     dustValIlvl84Q20: 19740,
     goldCost: 4360,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Gifts from Above",
@@ -8702,6 +9789,7 @@ const data = [
     dustValIlvl84Q20: 9730,
     goldCost: 3160,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Saresh's Darkness",
@@ -8710,6 +9798,7 @@ const data = [
     dustValIlvl84Q20: 6895,
     goldCost: 2720,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Seablister",
@@ -8718,6 +9807,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Spinesnatch",
@@ -8726,6 +9816,7 @@ const data = [
     dustValIlvl84Q20: 161420,
     goldCost: 11220,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Subsume the Source",
@@ -8734,6 +9825,7 @@ const data = [
     dustValIlvl84Q20: 176400,
     goldCost: 11680,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Crustacean's Call",
@@ -8742,6 +9834,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Dread Captain's Cutlass",
@@ -8750,6 +9843,7 @@ const data = [
     dustValIlvl84Q20: 50715,
     goldCost: 6660,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Pearl of Tsoatha",
@@ -8758,6 +9852,7 @@ const data = [
     dustValIlvl84Q20: 120120,
     goldCost: 9820,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Replica Maata's Teaching",
@@ -8766,6 +9861,7 @@ const data = [
     dustValIlvl84Q20: 106715,
     goldCost: 9300,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Rotmother's Mutiny",
@@ -8774,6 +9870,7 @@ const data = [
     dustValIlvl84Q20: 19110,
     goldCost: 4300,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Draugur's Lantern",
@@ -8782,6 +9879,7 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Unblinking Eye",
@@ -8790,6 +9888,7 @@ const data = [
     dustValIlvl84Q20: 46410,
     goldCost: 6400,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Wellhook",
@@ -8798,6 +9897,7 @@ const data = [
     dustValIlvl84Q20: 2979340,
     goldCost: 41640,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Unholy Accomplice",
@@ -8806,6 +9906,7 @@ const data = [
     dustValIlvl84Q20: 779765,
     goldCost: 22780,
     slots: 2,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Waxen Soul",
@@ -8814,6 +9915,7 @@ const data = [
     dustValIlvl84Q20: 430290,
     goldCost: 17440,
     slots: 6,
+    tradeItemLevelCap: 83,
   },
   {
     name: "Zana's Ingenuity",
@@ -8822,6 +9924,7 @@ const data = [
     dustValIlvl84Q20: 209300,
     goldCost: 12600,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Corpse Rose",
@@ -8830,6 +9933,7 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 3,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Hide of the Vendigo",
@@ -8838,6 +9942,7 @@ const data = [
     dustValIlvl84Q20: 26565,
     goldCost: 4980,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Mantle of Dreams",
@@ -8846,6 +9951,7 @@ const data = [
     dustValIlvl84Q20: 139265,
     goldCost: 10500,
     slots: 6,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Ordered Fate",
@@ -8854,6 +9960,7 @@ const data = [
     dustValIlvl84Q20: 17535,
     goldCost: 4140,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Sword of Ages",
@@ -8862,6 +9969,7 @@ const data = [
     dustValIlvl84Q20: 2376500,
     goldCost: 37620,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Unwilling Embrace",
@@ -8870,6 +9978,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    tradeItemLevelCap: 84,
   },
   {
     name: "The Covetous Dark",
@@ -8878,6 +9987,7 @@ const data = [
     dustValIlvl84Q20: 28175,
     goldCost: 5120,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Bane of the Apostate",
@@ -8886,6 +9996,7 @@ const data = [
     dustValIlvl84Q20: 31710,
     goldCost: 5400,
     slots: 8,
+    tradeItemLevelCap: 84,
   },
   {
     name: "Veil of Flesh",
@@ -8894,6 +10005,7 @@ const data = [
     dustValIlvl84Q20: 23765,
     goldCost: 4740,
     slots: 4,
+    tradeItemLevelCap: 84,
   },
 ];
 export default data;
