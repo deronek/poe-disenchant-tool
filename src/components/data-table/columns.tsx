@@ -21,6 +21,7 @@ import {
   CatalystInfo,
   DustInfo,
   GoldInfo,
+  ItemLevelInfo,
   ItemMarkingInfo,
   LowStockInfo,
   TotalCostInfo,
@@ -38,6 +39,7 @@ import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
 import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { rangeFilterFn } from "@/lib/filters";
+import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/item-level";
 import { useRowSelected } from "@/lib/use-row-selected";
 import { cn } from "@/lib/utils";
 
@@ -401,7 +403,9 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
 }) {
   const name = row.getValue(COLUMN_IDS.NAME) as string;
   const { lowStockThreshold } = useLeagueSession();
-  const link = useTradeLink(name);
+  const itemLevelCap = row.original.tradeItemLevelCap;
+  const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
+  const link = useTradeLink(name, itemLevelCap);
   const listingCount = row.original.listingCount;
   const isLowStock = listingCount < lowStockThreshold;
 
@@ -410,11 +414,16 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (normal item level cap ${itemLevelCap})` : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
       <ExternalLink className="size-5" />
+      {hasItemLevelCap && (
+        <Badge variant="blue" className="px-1.5 py-0 text-[10px] font-medium">
+          ilvl {itemLevelCap}
+        </Badge>
+      )}
       {isLowStock && (
         <Badge
           variant="amber"
@@ -438,22 +447,29 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
     </Button>
   );
 
-  const content = isLowStock ? (
-    <Tooltip>
-      <TooltipTrigger asChild className="cursor-pointer">
-        {button}
-      </TooltipTrigger>
-      <TooltipContent className="max-w-[280px] text-sm" variant="popover">
-        <LowStockInfo
-          name={name}
-          listingCount={listingCount}
-          lowStockThreshold={lowStockThreshold}
-        />
-      </TooltipContent>
-    </Tooltip>
-  ) : (
-    button
-  );
+  const content =
+    isLowStock || hasItemLevelCap ? (
+      <Tooltip>
+        <TooltipTrigger asChild className="cursor-pointer">
+          {button}
+        </TooltipTrigger>
+        <TooltipContent className="max-w-[320px] text-sm" variant="popover">
+          <div className="flex flex-col gap-3">
+            {hasItemLevelCap && <ItemLevelInfo itemLevelCap={itemLevelCap} />}
+            {hasItemLevelCap && isLowStock && <div className="border-t" />}
+            {isLowStock && (
+              <LowStockInfo
+                name={name}
+                listingCount={listingCount}
+                lowStockThreshold={lowStockThreshold}
+              />
+            )}
+          </div>
+        </TooltipContent>
+      </Tooltip>
+    ) : (
+      button
+    );
 
   return <div className="flex w-full flex-1 items-center">{content}</div>;
 };

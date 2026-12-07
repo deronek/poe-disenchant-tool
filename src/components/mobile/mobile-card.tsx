@@ -10,6 +10,7 @@ import {
   CatalystInfo,
   DustInfo,
   GoldInfo,
+  ItemLevelInfo,
   ItemMarkingInfo,
   LowStockInfo,
   TotalCostInfo,
@@ -26,6 +27,7 @@ import {
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
 import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
+import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/item-level";
 import { useRowSelected } from "@/lib/use-row-selected";
 
 // Compact number formatter for mobile cards
@@ -428,26 +430,57 @@ function EfficiencySection({ item }: { item: ViewItem }) {
   );
 }
 
-function TradeButtonSection({ name }: { name: string }) {
-  const tradeLink = useTradeLink(name);
+function TradeButtonSection({
+  name,
+  itemLevelCap,
+}: {
+  name: string;
+  itemLevelCap: number;
+}) {
+  const tradeLink = useTradeLink(name, itemLevelCap);
+  const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
+
   return (
-    <div className="pt-3">
+    <div className="flex items-stretch gap-2 pt-3">
       <Button
         asChild
         variant="default"
-        className="bg-primary/10 hover:bg-primary/20 text-foreground border-input w-full justify-center gap-2 border border-solid"
+        className="bg-primary/10 hover:bg-primary/20 text-foreground border-input flex-1 justify-center gap-2 border border-solid"
       >
         <a
           href={tradeLink}
           target="_blank"
           rel="noreferrer"
           aria-label={`Open trade search for ${name} in new tab`}
-          className="inline-flex items-center gap-2"
+          className="inline-flex items-center justify-center gap-2"
         >
           <ExternalLink className="size-4" />
           Trade Search
         </a>
       </Button>
+
+      {hasItemLevelCap && (
+        <Popover>
+          <PopoverTrigger asChild>
+            <Badge variant="blue" asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-auto px-2"
+                aria-label={`Item level details for ${name}`}
+              >
+                ilvl {itemLevelCap}
+              </Button>
+            </Badge>
+          </PopoverTrigger>
+          <PopoverContent
+            className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+            align="end"
+          >
+            <ItemLevelInfo itemLevelCap={itemLevelCap} />
+          </PopoverContent>
+        </Popover>
+      )}
     </div>
   );
 }
@@ -504,7 +537,10 @@ function MobileCardComponent<TData extends ViewItem>({
 
       <EfficiencySection item={row.original} />
 
-      <TradeButtonSection name={name} />
+      <TradeButtonSection
+        name={name}
+        itemLevelCap={row.original.tradeItemLevelCap}
+      />
     </div>
   );
 }

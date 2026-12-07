@@ -28,7 +28,7 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 
 ### Dust Value
 
-Dust values come from community-sourced mappings based on ilvl 84 data.
+Dust values come from community-sourced mappings based on ilvl 84 data. Items with a lower normal maximum item level use that level instead, with the corresponding dust multiplier.
 
 - Weapons and armour use q20 values.
   - Items that cannot have quality use q0 values instead.
@@ -58,7 +58,7 @@ In Total Cost mode each row shows a breakdown of the Total Cost, including the C
 
 Trade search links honor these settings:
 
-- Minimum Item Level, from 65 to 84. Defaults to 84 because dust values assume level 84 items, anything lower yields less dust than the listed value
+- Minimum Item Level, from 65 to 84. Defaults to 84. Items with a lower normal maximum use that cap instead, so their searches stay available
 - Include Corrupted Items, enabled by default
 - Online Status, matching the options available on the trade site
 - Listing Time, from Up to an hour ago to Up to a week ago

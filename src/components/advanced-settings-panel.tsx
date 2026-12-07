@@ -144,17 +144,6 @@ export function AdvancedSettingsPanel({
     [onSettingsChange],
   );
 
-  const dustValueLoss = React.useMemo(() => {
-    return (
-      (MIN_ITEM_LEVEL_RANGE.max -
-        Math.min(
-          Math.max(settings.minItemLevel, MIN_ITEM_LEVEL_RANGE.min),
-          MIN_ITEM_LEVEL_RANGE.max,
-        )) *
-      5
-    );
-  }, [settings.minItemLevel]);
-
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
@@ -216,15 +205,8 @@ export function AdvancedSettingsPanel({
                 </span>
               </div>
               <div className="text-muted-foreground text-xs">
-                Search will only include items with{" "}
-                {dustValueLoss === 0 ? (
-                  <span className="font-bold">no </span>
-                ) : (
-                  <span className="font-bold tabular-nums">
-                    up to {dustValueLoss}%{" "}
-                  </span>
-                )}
-                dust value loss.
+                Used as the minimum when the item can reach it. Items with a
+                lower normal maximum show an ilvl exception on their row.
               </div>
             </div>
 
