@@ -169,9 +169,6 @@ export function AdvancedSettingsPanel({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <h4 className="font-semibold">Trade Settings</h4>
-              <Badge variant="outline" className="text-xs">
-                Live Data
-              </Badge>
             </div>
             <p className="text-muted-foreground text-sm">
               Configure trade search filters for Path of Exile trade website.

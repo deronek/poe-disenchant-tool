@@ -1,3 +1,4 @@
+import type { EfficiencyMode } from "@/lib/efficiency";
 import type {
   AppColumnDef,
   AppHeaderContext,
@@ -35,7 +36,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES } from "@/lib/efficiency";
+import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { rangeFilterFn } from "@/lib/filters";
 import { useRowSelected } from "@/lib/use-row-selected";
 import { cn } from "@/lib/utils";
@@ -242,36 +243,17 @@ const DustPerChaosCell: AppColumnDef["cell"] =
     );
   };
 
-const EfficiencyHeader: ColumnDefTemplate<AppHeaderContext> =
-  function EfficiencyHeaderComponent() {
-    const { settings } = useEfficiencySettings();
-    const { label, columnLabel } = EFFICIENCY_MODES[settings.mode];
-
-    return (
-      <span
-        className="block truncate whitespace-nowrap"
-        aria-label={`Efficiency metric: ${label}`}
-      >
-        <span>Efficiency</span>
-
-        <span className="font-normal" aria-hidden="true">
-          {" · "}
-          {columnLabel}
-        </span>
-      </span>
-    );
-  };
-
 const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
   row,
 }) {
   const { settings } = useEfficiencySettings();
   const item = row.original;
+  const details = item.totalCostDetails;
   const value = row.getValue(COLUMN_IDS.EFFICIENCY) as number;
 
   return (
     <span className="flex w-full items-center justify-end gap-1">
-      {item.totalCostDetails !== null && (
+      {details !== null && (
         <Tooltip>
           <TooltipTrigger
             aria-label={`Show total cost breakdown for ${item.name}`}
@@ -282,11 +264,9 @@ const EfficiencyCell: AppColumnDef["cell"] = function EfficiencyCellComponent({
 
           <TooltipContent variant="popover" className="max-w-[340px] text-sm">
             <TotalCostInfo
-              details={item.totalCostDetails}
-              acquisitionChaosCost={item.acquisitionChaosCost}
-              goldCost={item.goldCost}
+              item={item}
+              details={details}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}
-              shouldCatalyst={item.shouldCatalyst}
             />
           </TooltipContent>
         </Tooltip>
@@ -430,7 +410,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (low stock warning)" : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
@@ -487,7 +467,7 @@ function MarkCheckbox({ row, name }: { row: AppRow; name: string }) {
         className="border-primary/30 hover:border-primary/40 size-7"
         checked={selected}
         onCheckedChange={(v) => row.toggleSelected(v === true)}
-        aria-label={`Mark ${name} as completed`}
+        aria-label={`Mark ${name} as purchased`}
       />
     </div>
   );
@@ -499,6 +479,7 @@ const MarkCell: AppColumnDef["cell"] = ({ row }) => (
 
 export const createColumns = (
   divinePriceThreshold: number | null,
+  efficiencyMode: EfficiencyMode,
 ): AppColumnDef[] => {
   return [
     {
@@ -574,18 +555,17 @@ export const createColumns = (
           "text-right tabular-nums relative " +
           "bg-gradient-to-l from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent " +
           "after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-border",
-        headerName: "Dust per Chaos",
+        headerName: "Dust / Chaos",
       },
       cell: DustPerChaosCell,
     },
     {
       accessorKey: COLUMN_IDS.EFFICIENCY,
-      header: EfficiencyHeader,
+      header: getEfficiencyColumnHeaderName(efficiencyMode),
       size: 155,
       meta: {
         className:
           "text-right tabular-nums bg-gradient-to-r from-primary/6 to-transparent dark:from-primary/7 dark:to-transparent",
-        headerName: "Efficiency",
       },
       cell: EfficiencyCell,
     },
@@ -599,7 +579,7 @@ export const createColumns = (
     },
     {
       id: COLUMN_IDS.TRADE_LINK,
-      header: "Trade Link",
+      header: "Trade Search",
       size: 80,
       enableSorting: false,
       cell: TradeLinkCell,

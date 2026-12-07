@@ -111,7 +111,7 @@ export function LeagueSelector({ currentLeague }: LeagueSelectorProps) {
                 data-testid="new-leagues-info-badge"
               >
                 <CalendarPlus className="mr-1" />
-                Updated!
+                New Leagues
               </Badge>
             )}
           </div>

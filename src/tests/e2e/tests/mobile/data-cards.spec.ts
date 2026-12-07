@@ -8,7 +8,7 @@ const METRIC_LABELS = [
   "Price",
   "Dust Value",
   "Gold Fee",
-  "Dust per Chaos",
+  "Dust / Chaos",
 ] as const satisfies readonly CardMetricLabel[];
 
 test.describe("Card Content Rendering", () => {
@@ -37,7 +37,7 @@ test.describe("Card Content Rendering", () => {
       const card = poePage.mobileCard(name);
       await expect(card.locator("img").first()).toBeVisible();
       await expect(
-        card.getByRole("checkbox", { name: `Mark ${name} as completed` }),
+        card.getByRole("checkbox", { name: `Mark ${name} as purchased` }),
       ).toBeVisible();
     }
   });
@@ -115,6 +115,30 @@ test.describe("Card Info Popovers", () => {
     });
   }
 
+  test("should fit the catalyst recommendation badge without wrapping", async ({
+    poePage,
+  }) => {
+    const [name] = await poePage.getCardNames(1);
+    const popover = await poePage.openCardInfoPopover(
+      name,
+      "Learn more about dust value calculation",
+    );
+    const badge = popover.getByText("Catalyst Recommendation", {
+      exact: true,
+    });
+
+    await expect(badge).toBeVisible();
+    await expect(badge).toHaveCSS("white-space", "nowrap");
+    const popoverBox = await popover.boundingBox();
+    const badgeBox = await badge.boundingBox();
+    expect(popoverBox).not.toBeNull();
+    expect(badgeBox).not.toBeNull();
+    expect(badgeBox!.x).toBeGreaterThanOrEqual(popoverBox!.x);
+    expect(badgeBox!.x + badgeBox!.width).toBeLessThanOrEqual(
+      popoverBox!.x + popoverBox!.width,
+    );
+  });
+
   test("should open the total cost breakdown popover on tap", async ({
     poePage,
   }) => {
@@ -142,8 +166,11 @@ test.describe("Card Info Popovers", () => {
   });
 
   for (const [badgeKind, badgeLabel] of [
-    ["low stock", (name: string) => `Low stock details for ${name}`],
-    ["catalyst", () => "Catalyst recommendation details"],
+    ["few listings", (name: string) => `Few Listings details for ${name}`],
+    [
+      "catalyst",
+      (name: string) => `Catalyst recommendation details for ${name}`,
+    ],
   ] as const) {
     test(`should open the ${badgeKind} popover for items showing the badge`, async ({
       poePage,

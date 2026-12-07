@@ -8,14 +8,14 @@ export type CardMetricLabel =
   | "Price"
   | "Dust Value"
   | "Gold Fee"
-  | "Dust per Chaos"
+  | "Dust / Chaos"
   | "Efficiency";
 
 const METRIC_VALUE_TESTIDS: Record<CardMetricLabel, string> = {
   Price: "card-metric-price",
   "Dust Value": "card-metric-dust-value",
   "Gold Fee": "card-metric-gold-fee",
-  "Dust per Chaos": "card-metric-dust-per-chaos",
+  "Dust / Chaos": "card-metric-dust-per-chaos",
   Efficiency: "card-metric-efficiency",
 };
 

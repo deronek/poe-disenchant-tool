@@ -67,7 +67,7 @@ export const EFFICIENCY_MODES: Record<
   "total-cost": {
     label: "Dust / Total Cost",
     columnLabel: "Total Cost",
-    description: "Adds your Gold valuation to the item cost.",
+    description: "Compares Dust Value with Total Cost.",
     compute: (item, settings) => {
       const goldChaosCost = calculateGoldChaosCost(
         item.goldCost,
@@ -85,6 +85,10 @@ export const EFFICIENCY_MODES: Record<
     },
   },
 };
+
+export function getEfficiencyColumnHeaderName(mode: EfficiencyMode): string {
+  return `Efficiency · ${EFFICIENCY_MODES[mode].columnLabel}`;
+}
 
 export function getEfficiencyResult(
   item: EfficiencyComputeInput,

@@ -92,13 +92,12 @@ const catalystContent = (
     </div>
     <div className="flex flex-col gap-2">
       <p className="leading-relaxed">
-        Current catalyst market prices are unavailable. Dust per chaos
-        calculations for jewellery are assuming a catalyst costs 1{" "}
+        Catalyst price data is unavailable. Dust / Chaos and chaos-based
+        Efficiency calculations for jewellery assume a catalyst costs 1{" "}
         <ChaosOrbIcon size={14} />.
       </p>
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Values may be slightly off for items where catalyst investment is
-        considered.
+        Values may be slightly off for items with a Catalyst Recommendation.
       </p>
     </div>
   </div>

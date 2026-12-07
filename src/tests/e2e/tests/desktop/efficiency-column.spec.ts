@@ -14,10 +14,6 @@ test.describe("Efficiency Column Headers", () => {
     await poePage.verifyEfficiencyColumnHeader(
       EFFICIENCY_MODES[defaultMode].columnLabel,
     );
-    const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
-    expect(ariaLabel).toBe(
-      `Efficiency metric: ${EFFICIENCY_MODES[defaultMode].label}`,
-    );
   });
 
   for (const mode of EfficiencyModeSchema.options) {
@@ -28,10 +24,6 @@ test.describe("Efficiency Column Headers", () => {
 
       await poePage.verifyEfficiencyColumnHeader(
         EFFICIENCY_MODES[mode].columnLabel,
-      );
-      const ariaLabel = await poePage.getEfficiencyHeaderAriaLabel();
-      expect(ariaLabel).toBe(
-        `Efficiency metric: ${EFFICIENCY_MODES[mode].label}`,
       );
     });
   }
@@ -138,7 +130,7 @@ test.describe("Total Cost Breakdown", () => {
     await expect(tooltip).toContainText("Total Cost Breakdown");
     await expect(tooltip).toContainText("Price");
     await expect(tooltip).toContainText("Gold Fee");
-    await expect(tooltip).toContainText("Gold Equivalent");
+    await expect(tooltip).toContainText("Gold Fee in Chaos");
     await expect(tooltip).toContainText("Total Cost");
     await expect(tooltip).toContainText("per 10,000 Gold");
   });
@@ -149,7 +141,7 @@ test.describe("Total Cost Breakdown", () => {
 
     for (const item of items) {
       const tooltip = await poePage.openTotalCostBreakdown(item.name);
-      const { price, goldFee, goldEquivalent, totalCost } =
+      const { price, catalystCost, goldFee, goldEquivalent, totalCost } =
         await poePage.parseTotalCostBreakdown(tooltip);
 
       // Gold equivalent = gold fee * valuation / 10000 (displayed with 1 decimal)
@@ -159,10 +151,10 @@ test.describe("Total Cost Breakdown", () => {
         Math.abs(goldEquivalent - expectedGoldEquivalent),
       ).toBeLessThanOrEqual(0.15);
 
-      // Total cost = price + gold equivalent (both displayed with 1 decimal)
+      // Total cost = price + catalyst cost + gold equivalent
       expect(
-        Math.abs(totalCost - (price + goldEquivalent)),
-      ).toBeLessThanOrEqual(0.15);
+        Math.abs(totalCost - (price + catalystCost + goldEquivalent)),
+      ).toBeLessThanOrEqual(0.2);
 
       // Efficiency = round(dust / total cost), within rounding bounds of the
       // displayed (1-decimal) total cost
@@ -238,7 +230,7 @@ test.describe("Total Cost Breakdown", () => {
     for (const item of items) {
       const tooltip = await poePage.openTotalCostBreakdown(item.name);
       const hasCatalystCost =
-        (await tooltip.getByText("Price + Catalysts").count()) > 0;
+        (await tooltip.getByText("Catalyst Cost", { exact: true }).count()) > 0;
 
       if (hasCatalystCost) {
         catalystItemFound = true;

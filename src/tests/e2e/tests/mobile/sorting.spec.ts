@@ -9,7 +9,7 @@ test.describe("Mobile Sorting Dropdown", () => {
     const names = await poePage.getCardNames();
     const values: number[] = [];
     for (const name of names) {
-      const raw = await poePage.getCardMetricValue(name, "Dust per Chaos");
+      const raw = await poePage.getCardMetricValue(name, "Dust / Chaos");
       values.push(poePage.parseCompactValue(raw));
     }
 

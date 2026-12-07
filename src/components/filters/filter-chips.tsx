@@ -25,10 +25,10 @@ export function FilterChips<TData extends ViewItem>({
             key={field}
             table={table}
             columnId={config.columnId}
-            title={config.label}
+            title={config.title}
             icon={<config.icon />}
             testId={`${field}-filter-chip`}
-            ariaLabel={`Clear ${config.label} filter`}
+            ariaLabel={`Clear ${config.title.toLowerCase()} filter`}
           />
         );
       })}

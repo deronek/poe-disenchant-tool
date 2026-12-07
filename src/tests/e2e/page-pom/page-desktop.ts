@@ -348,15 +348,14 @@ export class PoEDisenchantDesktopPage extends PoEDisenchantPageBase {
     const headers = await this.getColumnHeaderNames();
     const efficiencyHeader = headers.find((h) => h.startsWith("Efficiency"));
     expect(efficiencyHeader).toBe(`Efficiency · ${expectedColumnLabel}`);
-  }
 
-  async getEfficiencyHeaderAriaLabel(): Promise<string | null> {
     const colIndex = await this.getColumnIndex("Efficiency");
-    const header = this.dataTableHeaders.nth(colIndex);
-    return header
-      .locator("span[aria-label]")
-      .first()
-      .getAttribute("aria-label");
+    await expect(
+      this.dataTableHeaders.nth(colIndex).getByRole("button", {
+        name: `Sort by Efficiency · ${expectedColumnLabel}`,
+        exact: true,
+      }),
+    ).toBeVisible();
   }
 
   // ---------------------------

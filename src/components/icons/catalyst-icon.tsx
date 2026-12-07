@@ -11,11 +11,7 @@ type Props = {
 const CATALYST_URL =
   "https://web.poecdn.com/image/Art/2DItems/Currency/Catalysts/ImbuedCatalyst.png";
 
-const CatalystIconComponent = ({
-  className,
-  size = 18,
-  alt = "Imbued Catalyst",
-}: Props) => {
+const CatalystIconComponent = ({ className, size = 18, alt = "" }: Props) => {
   return (
     <Icon
       src={CATALYST_URL}

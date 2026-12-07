@@ -12,7 +12,7 @@ export function GoldInfo() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm leading-relaxed">
-          Gold fee for asynchronous trading, based on item value.
+          Gold fee for async trades, based on item value.
         </p>
       </div>
 

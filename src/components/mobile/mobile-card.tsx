@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/popover";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
-import { EFFICIENCY_MODES } from "@/lib/efficiency";
+import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { useRowSelected } from "@/lib/use-row-selected";
 
 // Compact number formatter for mobile cards
@@ -95,7 +95,7 @@ const DustInfoPopover = React.memo(function DustInfoPopover() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[min(var(--radix-popover-content-available-width,9999px),calc(var(--spacing)*84))] min-w-77 text-sm"
+        className="w-[min(var(--radix-popover-content-available-width,9999px),calc(var(--spacing)*96))] min-w-77 text-sm"
         side="bottom"
       >
         <DustInfo />
@@ -129,19 +129,13 @@ const GoldInfoPopover = React.memo(function GoldInfoPopover() {
 });
 
 function TotalCostInfoPopover({
-  itemName,
+  item,
   details,
-  acquisitionChaosCost,
-  goldCost,
   goldValueChaosPer10k,
-  shouldCatalyst,
 }: {
-  itemName: string;
+  item: ViewItem;
   details: TotalCostDetails;
-  acquisitionChaosCost: number;
-  goldCost: number;
   goldValueChaosPer10k: number;
-  shouldCatalyst: boolean;
 }) {
   return (
     <Popover>
@@ -150,7 +144,7 @@ function TotalCostInfoPopover({
           variant="ghost"
           size="sm"
           className="hover:text-foreground size-6 p-0 text-blue-600 dark:text-blue-400"
-          aria-label={`Show total cost breakdown for ${itemName}`}
+          aria-label={`Show total cost breakdown for ${item.name}`}
         >
           <Info className="size-5" />
         </Button>
@@ -162,11 +156,9 @@ function TotalCostInfoPopover({
         align="start"
       >
         <TotalCostInfo
+          item={item}
           details={details}
-          acquisitionChaosCost={acquisitionChaosCost}
-          goldCost={goldCost}
           goldValueChaosPer10k={goldValueChaosPer10k}
-          shouldCatalyst={shouldCatalyst}
         />
       </PopoverContent>
     </Popover>
@@ -190,10 +182,10 @@ function LowStockBadge({
           <Button
             className="mb-1 inline-flex place-self-end hover:bg-amber-100 hover:dark:bg-amber-900"
             size="sm"
-            aria-label={`Low stock details for ${name}`}
+            aria-label={`Few Listings details for ${name}`}
           >
             <PackageMinus className="mr-1" />
-            Low Stock
+            Few Listings
           </Button>
         </Badge>
       </PopoverTrigger>
@@ -210,7 +202,7 @@ function LowStockBadge({
 }
 
 // Catalyst badge with popover
-function CatalystBadge() {
+function CatalystBadge({ name }: { name: string }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -218,7 +210,7 @@ function CatalystBadge() {
           <Button
             className="mb-1 inline-flex place-self-end hover:bg-purple-100 hover:dark:bg-purple-900"
             size="sm"
-            aria-label="Catalyst recommendation details"
+            aria-label={`Catalyst recommendation details for ${name}`}
           >
             <Orbit className="mr-1" />
             Catalyst
@@ -280,7 +272,7 @@ function HeaderSection({
         <SelectionCheckbox
           checked={isSelected}
           onChange={onSelect}
-          label={`Mark ${name} as completed`}
+          label={`Mark ${name} as purchased`}
         />
         <MarkInfoPopover />
       </div>
@@ -357,18 +349,20 @@ function PriceAndDustSection({
   );
 }
 
-// Primary metric section (dust per chaos) with optional catalyst badge
+// Primary metric section (Dust / Chaos) with optional catalyst badge
 function DustPerChaosSection({
+  name,
   dustPerChaos,
   shouldCatalyst,
 }: {
+  name: string;
   dustPerChaos: number;
   shouldCatalyst: boolean;
 }) {
   return (
     <div className="mt-1 flex justify-between">
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="text-muted-foreground text-sm">Dust per Chaos</p>
+        <p className="text-muted-foreground text-sm">Dust / Chaos</p>
 
         <div
           className="text-primary flex items-center gap-1 text-lg font-bold"
@@ -383,7 +377,7 @@ function DustPerChaosSection({
         </div>
       </div>
 
-      {shouldCatalyst && <CatalystBadge />}
+      {shouldCatalyst && <CatalystBadge name={name} />}
     </div>
   );
 }
@@ -392,25 +386,21 @@ function DustPerChaosSection({
 function EfficiencySection({ item }: { item: ViewItem }) {
   const { settings } = useEfficiencySettings();
   const { lowStockThreshold } = useLeagueSession();
+  const details = item.totalCostDetails;
 
   return (
     <div className="flex justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex h-6 items-center gap-1">
           <p className="text-muted-foreground min-w-0 truncate text-xs">
-            Efficiency
-            <span aria-hidden="true"> · </span>
-            {EFFICIENCY_MODES[settings.mode].columnLabel}
+            {getEfficiencyColumnHeaderName(settings.mode)}
           </p>
 
-          {item.totalCostDetails !== null && (
+          {details !== null && (
             <TotalCostInfoPopover
-              itemName={item.name}
-              details={item.totalCostDetails}
-              acquisitionChaosCost={item.acquisitionChaosCost}
-              goldCost={item.goldCost}
+              item={item}
+              details={details}
               goldValueChaosPer10k={settings.goldValueChaosPer10k}
-              shouldCatalyst={item.shouldCatalyst}
             />
           )}
         </div>
@@ -507,6 +497,7 @@ function MobileCardComponent<TData extends ViewItem>({
       />
 
       <DustPerChaosSection
+        name={name}
         dustPerChaos={dustPerChaos}
         shouldCatalyst={row.original.shouldCatalyst}
       />

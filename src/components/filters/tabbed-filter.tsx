@@ -40,10 +40,9 @@ export function TabbedFilter<TData extends ViewItem>({
 
   // One reactive subscription per range filter field.
   const ranges = useRangeFilterFieldValues(table);
-  const numberOfActiveFilters = RANGE_FILTER_FIELD_LIST.reduce(
-    (sum, field) => sum + countActiveBounds(ranges[field]),
-    0,
-  );
+  const numberOfActiveFilters = RANGE_FILTER_FIELD_LIST.filter(
+    (field) => countActiveBounds(ranges[field]) > 0,
+  ).length;
   const isFilterActive = numberOfActiveFilters > 0;
 
   const handleReset = () => {
@@ -89,7 +88,7 @@ export function TabbedFilter<TData extends ViewItem>({
         <div className="space-y-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-semibold">Apply Filter</h4>
+              <h4 className="font-semibold">Range Filters</h4>
             </div>
             <p className="text-muted-foreground text-sm text-pretty">
               Filter items by price, dust value, or gold fee. Saved locally.
@@ -126,7 +125,10 @@ export function TabbedFilter<TData extends ViewItem>({
                       </span>
 
                       {isActive && (
-                        <FilterTabIndicator count={activeCount} label={field} />
+                        <FilterTabIndicator
+                          count={activeCount}
+                          label={config.title.toLowerCase()}
+                        />
                       )}
                     </span>
                   </TabsTrigger>
