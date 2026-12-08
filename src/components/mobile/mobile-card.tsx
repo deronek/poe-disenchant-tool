@@ -2,7 +2,13 @@ import type { TotalCostDetails } from "@/lib/efficiency";
 import type { AppRow } from "@/lib/table-features";
 import type { ViewItem } from "@/lib/view-item";
 import * as React from "react";
-import { ExternalLink, Info, Orbit, PackageMinus } from "lucide-react";
+import {
+  ExternalLink,
+  Info,
+  Orbit,
+  PackageMinus,
+  TrendingDown,
+} from "lucide-react";
 
 import { EfficiencyUnit, useEfficiencySettings } from "@/components/efficiency";
 import { ChaosOrbIcon, DustIcon, GoldIcon, Icon } from "@/components/icons";
@@ -441,34 +447,17 @@ function TradeButtonSection({
   const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
 
   return (
-    <div className="flex items-stretch gap-2 pt-3">
-      <Button
-        asChild
-        variant="default"
-        className="bg-primary/10 hover:bg-primary/20 text-foreground border-input flex-1 justify-center gap-2 border border-solid"
-      >
-        <a
-          href={tradeLink}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open trade search for ${name} in new tab`}
-          className="inline-flex items-center justify-center gap-2"
-        >
-          <ExternalLink className="size-4" />
-          Trade Search
-        </a>
-      </Button>
-
+    <div className="flex flex-col gap-2 pt-3">
       {hasItemLevelCap && (
         <Popover>
           <PopoverTrigger asChild>
             <Badge variant="blue" asChild>
               <Button
-                variant="outline"
                 size="sm"
-                className="h-auto px-2"
+                className="self-end hover:bg-blue-100 hover:dark:bg-blue-900"
                 aria-label={`Item level details for ${name}`}
               >
+                <TrendingDown className="mr-1" />
                 ilvl {itemLevelCap}
               </Button>
             </Badge>
@@ -481,6 +470,23 @@ function TradeButtonSection({
           </PopoverContent>
         </Popover>
       )}
+
+      <Button
+        asChild
+        variant="default"
+        className="bg-primary/10 hover:bg-primary/20 text-foreground border-input w-full justify-center gap-2 border border-solid"
+      >
+        <a
+          href={tradeLink}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open trade search for ${name} in new tab`}
+          className="inline-flex items-center justify-center gap-2"
+        >
+          <ExternalLink className="size-4" />
+          Trade Search
+        </a>
+      </Button>
     </div>
   );
 }

@@ -6,16 +6,18 @@ test("caps the trade search and explains the item's dust assumption", async ({
   await poePage.setNameFilter("Death's Door");
   await poePage.waitForFilterDebounce();
 
-  const row = poePage.getItemRow("Death's Door");
-  const badge = row.getByText("ilvl 83", { exact: true });
-  await expect(badge).toBeVisible();
+  const tradeLink = poePage.getTradeLinkLocator("Death's Door");
+  await expect(tradeLink).toBeVisible();
+  await expect(
+    poePage.getItemRow("Death's Door").getByText("ilvl 83", { exact: true }),
+  ).toBeVisible();
 
   const payload = await poePage.parseTradeLinkPayload(
     await poePage.getTradeLink("Death's Door"),
   );
   expect(payload.query.filters.misc_filters.filters.ilvl.min).toBe(83);
 
-  await badge.hover();
+  await tradeLink.hover();
   const info = poePage.page
     .getByRole("tooltip")
     .last()
@@ -40,11 +42,29 @@ test("keeps a lower user minimum unchanged for capped items", async ({
   );
   expect(payload.query.filters.misc_filters.filters.ilvl.min).toBe(70);
 
-  const badge = poePage
-    .getItemRow("Death's Door")
-    .getByText("ilvl 83", { exact: true });
-  await badge.hover();
+  await poePage.getTradeLinkLocator("Death's Door").hover();
   await expect(
     poePage.page.getByRole("tooltip").last().getByTestId("item-level-info"),
   ).toContainText("Your setting of 70 is unchanged.");
+});
+
+test("keeps trade controls the same size for capped and uncapped items", async ({
+  poePage,
+}) => {
+  await poePage.setNameFilter("Death's Door");
+  await poePage.waitForFilterDebounce();
+  const capped = await poePage
+    .getTradeLinkLocator("Death's Door")
+    .boundingBox();
+
+  await poePage.setNameFilter("Headhunter");
+  await poePage.waitForFilterDebounce();
+  const uncapped = await poePage
+    .getTradeLinkLocator("Headhunter")
+    .boundingBox();
+
+  expect(capped).not.toBeNull();
+  expect(uncapped).not.toBeNull();
+  expect(capped!.width).toBe(uncapped!.width);
+  expect(capped!.height).toBe(uncapped!.height);
 });

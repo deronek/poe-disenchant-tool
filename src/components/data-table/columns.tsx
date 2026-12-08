@@ -420,7 +420,11 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
     >
       <ExternalLink className="size-5" />
       {hasItemLevelCap && (
-        <Badge variant="blue" className="px-1.5 py-0 text-[10px] font-medium">
+        <Badge
+          variant="blue"
+          className="absolute -right-2 -bottom-2 px-1.5 py-0 text-[10px] leading-4"
+          aria-hidden="true"
+        >
           ilvl {itemLevelCap}
         </Badge>
       )}
