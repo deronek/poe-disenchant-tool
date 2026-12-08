@@ -16,7 +16,15 @@ describe("item level caps", () => {
     expect(getCapForName("Oni-Goroshi")).toBe(80);
   });
 
-  it("uses ilvl 84 for items without an exception", () => {
+  it("stores only exceptions and uses ilvl 84 when the cap is omitted", () => {
+    const dustData = getDustData();
+    expect(
+      dustData.find((item) => item.name === "Headhunter"),
+    ).not.toHaveProperty("tradeItemLevelCap");
+    expect(dustData.find((item) => item.name === "Waxen Soul")).toHaveProperty(
+      "tradeItemLevelCap",
+      83,
+    );
     expect(getCapForName("Headhunter")).toBe(84);
     expect(getItemLevelCap({})).toBe(84);
   });

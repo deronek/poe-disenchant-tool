@@ -414,7 +414,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (normal item level cap ${itemLevelCap})` : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (ilvl ${itemLevelCap}, normal item level cap)` : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
@@ -422,7 +422,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       {hasItemLevelCap && (
         <Badge
           variant="blue"
-          className="absolute -right-2 -bottom-2 px-1.5 py-0 text-[10px] leading-4"
+          className="absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2 px-1.5 py-0 text-[11px] leading-4"
           aria-hidden="true"
         >
           ilvl {itemLevelCap}

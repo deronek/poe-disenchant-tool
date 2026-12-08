@@ -73,8 +73,8 @@ export function DustInfo() {
 
         <p className="text-muted-foreground text-xs leading-relaxed">
           Use <strong>Trade</strong> settings to apply item level filters.
-          Capped items show their exact dust and trade assumptions next to Trade
-          Search.
+          Capped items show an ilvl badge with details about their dust and
+          trade assumptions.
         </p>
       </div>
     </div>

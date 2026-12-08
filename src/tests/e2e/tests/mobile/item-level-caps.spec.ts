@@ -1,6 +1,6 @@
 import { expect, testMobile as test } from "../../fixtures";
 
-test("shows the item-level exception beside a working trade search", async ({
+test("shows the item-level exception and a working trade search", async ({
   poePage,
 }) => {
   await poePage.setNameFilter("Death's Door");
@@ -11,18 +11,28 @@ test("shows the item-level exception beside a working trade search", async ({
   );
   expect(payload.query.filters.misc_filters.filters.ilvl.min).toBe(83);
 
-  const badge = poePage
-    .mobileCard("Death's Door")
-    .getByRole("button", { name: "Item level details for Death's Door" });
+  const badge = poePage.mobileCard("Death's Door").getByRole("button", {
+    name: "ilvl 83, item level details for Death's Door",
+  });
   await expect(badge).toHaveText("ilvl 83");
+  const baseType = poePage
+    .mobileCard("Death's Door")
+    .getByText("Crusader Boots", { exact: true });
+  expect(
+    await baseType.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth,
+    ),
+  ).toBe(true);
 
   const popover = await poePage.openCardInfoPopover(
     "Death's Door",
-    "Item level details for Death's Door",
+    "ilvl 83, item level details for Death's Door",
   );
   await expect(popover).toContainText("0.95x dust");
   await expect(popover).toContainText("ilvl 83+");
-  await expect(popover).toContainText("Reduced from your setting of 84.");
+  await expect(popover).toContainText(
+    "Trade searches use ilvl 83+ instead of your minimum of ilvl 84+.",
+  );
 
   const cardBox = await poePage.mobileCard("Death's Door").boundingBox();
   const badgeBox = await badge.boundingBox();
@@ -34,7 +44,7 @@ test("shows the item-level exception beside a working trade search", async ({
   );
 });
 
-test("keeps trade search buttons the same width for capped and uncapped items", async ({
+test("keeps cards and trade buttons the same size for capped and uncapped items", async ({
   poePage,
 }) => {
   await poePage.setNameFilter("Death's Door");
@@ -42,15 +52,18 @@ test("keeps trade search buttons the same width for capped and uncapped items", 
   const capped = await poePage
     .getTradeLinkLocator("Death's Door")
     .boundingBox();
+  const cappedCard = await poePage.mobileCard("Death's Door").boundingBox();
 
   await poePage.setNameFilter("Headhunter");
   await poePage.waitForFilterDebounce();
   const uncapped = await poePage
     .getTradeLinkLocator("Headhunter")
     .boundingBox();
+  const uncappedCard = await poePage.mobileCard("Headhunter").boundingBox();
 
   expect(capped).not.toBeNull();
   expect(uncapped).not.toBeNull();
   expect(capped!.width).toBe(uncapped!.width);
   expect(capped!.height).toBe(uncapped!.height);
+  expect(cappedCard!.height).toBe(uncappedCard!.height);
 });

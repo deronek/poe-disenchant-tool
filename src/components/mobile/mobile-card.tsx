@@ -188,7 +188,7 @@ function LowStockBadge({
       <PopoverTrigger asChild>
         <Badge variant="amber" asChild>
           <Button
-            className="mb-1 inline-flex place-self-end hover:bg-amber-100 hover:dark:bg-amber-900"
+            className="hover:bg-amber-100 hover:dark:bg-amber-900"
             size="sm"
             aria-label={`Few Listings details for ${name}`}
           >
@@ -216,7 +216,7 @@ function CatalystBadge({ name }: { name: string }) {
       <PopoverTrigger asChild>
         <Badge variant="purple" asChild>
           <Button
-            className="mb-1 inline-flex place-self-end hover:bg-purple-100 hover:dark:bg-purple-900"
+            className="hover:bg-purple-100 hover:dark:bg-purple-900"
             size="sm"
             aria-label={`Catalyst recommendation details for ${name}`}
           >
@@ -231,6 +231,38 @@ function CatalystBadge({ name }: { name: string }) {
         collisionPadding={16}
       >
         <CatalystInfo />
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function ItemLevelBadge({
+  name,
+  itemLevelCap,
+}: {
+  name: string;
+  itemLevelCap: number;
+}) {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Badge variant="blue" asChild>
+          <Button
+            size="sm"
+            className="hover:bg-blue-100 hover:dark:bg-blue-900"
+            aria-label={`ilvl ${itemLevelCap}, item level details for ${name}`}
+          >
+            <TrendingDown className="mr-1" />
+            ilvl {itemLevelCap}
+          </Button>
+        </Badge>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+        align="end"
+        collisionPadding={16}
+      >
+        <ItemLevelInfo itemLevelCap={itemLevelCap} />
       </PopoverContent>
     </Popover>
   );
@@ -357,35 +389,23 @@ function PriceAndDustSection({
   );
 }
 
-// Primary metric section (Dust / Chaos) with optional catalyst badge
-function DustPerChaosSection({
-  name,
-  dustPerChaos,
-  shouldCatalyst,
-}: {
-  name: string;
-  dustPerChaos: number;
-  shouldCatalyst: boolean;
-}) {
+// Primary metric section (Dust / Chaos)
+function DustPerChaosSection({ dustPerChaos }: { dustPerChaos: number }) {
   return (
-    <div className="mt-1 flex justify-between">
-      <div className="min-w-0 flex-1 space-y-2">
-        <p className="text-muted-foreground text-sm">Dust / Chaos</p>
+    <div className="min-w-0 space-y-2">
+      <p className="text-muted-foreground text-sm">Dust / Chaos</p>
 
-        <div
-          className="text-primary flex items-center gap-1 text-lg font-bold"
-          data-testid="card-metric-dust-per-chaos"
-        >
-          <span className="truncate">
-            {compactFormatterGlobal.format(dustPerChaos)}
-          </span>
-          <DustIcon className="h-5 w-5" />
-          <span className="text-muted-foreground">/</span>
-          <ChaosOrbIcon className="h-5 w-5" />
-        </div>
+      <div
+        className="text-primary flex items-center gap-1 text-lg font-bold"
+        data-testid="card-metric-dust-per-chaos"
+      >
+        <span className="truncate">
+          {compactFormatterGlobal.format(dustPerChaos)}
+        </span>
+        <DustIcon className="h-5 w-5" />
+        <span className="text-muted-foreground">/</span>
+        <ChaosOrbIcon className="h-5 w-5" />
       </div>
-
-      {shouldCatalyst && <CatalystBadge name={name} />}
     </div>
   );
 }
@@ -393,39 +413,55 @@ function DustPerChaosSection({
 // Secondary efficiency metric
 function EfficiencySection({ item }: { item: ViewItem }) {
   const { settings } = useEfficiencySettings();
-  const { lowStockThreshold } = useLeagueSession();
   const details = item.totalCostDetails;
 
   return (
-    <div className="flex justify-between gap-3">
-      <div className="min-w-0 flex-1 space-y-2">
-        <div className="flex h-6 items-center gap-1">
-          <p className="text-muted-foreground min-w-0 truncate text-xs">
-            {getEfficiencyColumnHeaderName(settings.mode)}
-          </p>
+    <div className="min-w-0 space-y-2">
+      <div className="flex h-6 items-center gap-1">
+        <p className="text-muted-foreground min-w-0 truncate text-xs">
+          {getEfficiencyColumnHeaderName(settings.mode)}
+        </p>
 
-          {details !== null && (
-            <TotalCostInfoPopover
-              item={item}
-              details={details}
-              goldValueChaosPer10k={settings.goldValueChaosPer10k}
-            />
-          )}
-        </div>
-
-        <div
-          className="flex items-center gap-1 text-xs"
-          data-testid="card-metric-efficiency"
-        >
-          <span className="font-semibold tabular-nums">
-            {compactFormatterGlobal.format(item.efficiency)}
-          </span>
-
-          <EfficiencyUnit mode={settings.mode} slots={item.slots} size="sm" />
-        </div>
+        {details !== null && (
+          <TotalCostInfoPopover
+            item={item}
+            details={details}
+            goldValueChaosPer10k={settings.goldValueChaosPer10k}
+          />
+        )}
       </div>
 
-      {item.listingCount < lowStockThreshold && (
+      <div
+        className="flex items-center gap-1 text-xs"
+        data-testid="card-metric-efficiency"
+      >
+        <span className="font-semibold tabular-nums">
+          {compactFormatterGlobal.format(item.efficiency)}
+        </span>
+
+        <EfficiencyUnit mode={settings.mode} slots={item.slots} size="sm" />
+      </div>
+    </div>
+  );
+}
+
+function ItemStatusBadges({ item }: { item: ViewItem }) {
+  const { lowStockThreshold } = useLeagueSession();
+  const hasItemLevelCap = item.tradeItemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
+  const isLowStock = item.listingCount < lowStockThreshold;
+
+  if (!item.shouldCatalyst && !hasItemLevelCap && !isLowStock) return null;
+
+  return (
+    <div className="flex flex-col items-end gap-2">
+      {item.shouldCatalyst && <CatalystBadge name={item.name} />}
+      {hasItemLevelCap && (
+        <ItemLevelBadge
+          name={item.name}
+          itemLevelCap={item.tradeItemLevelCap}
+        />
+      )}
+      {isLowStock && (
         <LowStockBadge
           name={item.name}
           listingCount={item.listingCount}
@@ -444,33 +480,9 @@ function TradeButtonSection({
   itemLevelCap: number;
 }) {
   const tradeLink = useTradeLink(name, itemLevelCap);
-  const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
 
   return (
-    <div className="flex flex-col gap-2 pt-3">
-      {hasItemLevelCap && (
-        <Popover>
-          <PopoverTrigger asChild>
-            <Badge variant="blue" asChild>
-              <Button
-                size="sm"
-                className="self-end hover:bg-blue-100 hover:dark:bg-blue-900"
-                aria-label={`Item level details for ${name}`}
-              >
-                <TrendingDown className="mr-1" />
-                ilvl {itemLevelCap}
-              </Button>
-            </Badge>
-          </PopoverTrigger>
-          <PopoverContent
-            className="w-80 max-w-[calc(100vw-2rem)] text-sm"
-            align="end"
-          >
-            <ItemLevelInfo itemLevelCap={itemLevelCap} />
-          </PopoverContent>
-        </Popover>
-      )}
-
+    <div className="pt-3">
       <Button
         asChild
         variant="default"
@@ -535,13 +547,13 @@ function MobileCardComponent<TData extends ViewItem>({
         qualityType={row.original.qualityType}
       />
 
-      <DustPerChaosSection
-        name={name}
-        dustPerChaos={dustPerChaos}
-        shouldCatalyst={row.original.shouldCatalyst}
-      />
-
-      <EfficiencySection item={row.original} />
+      <div className="mt-1 flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <DustPerChaosSection dustPerChaos={dustPerChaos} />
+          <EfficiencySection item={row.original} />
+        </div>
+        <ItemStatusBadges item={row.original} />
+      </div>
 
       <TradeButtonSection
         name={name}
