@@ -15,6 +15,7 @@ test("shows the item-level exception and a working trade search", async ({
     name: "ilvl 83, item level details for Death's Door",
   });
   await expect(badge).toHaveText("ilvl 83");
+  await expect(badge).toHaveClass(/bg-blue-50/);
   const baseType = poePage
     .mobileCard("Death's Door")
     .getByText("Crusader Boots", { exact: true });
@@ -28,10 +29,13 @@ test("shows the item-level exception and a working trade search", async ({
     "Death's Door",
     "ilvl 83, item level details for Death's Door",
   );
-  await expect(popover).toContainText("0.95x dust");
-  await expect(popover).toContainText("ilvl 83+");
   await expect(popover).toContainText(
-    "Trade searches use ilvl 83+ instead of your minimum of ilvl 84+.",
+    "This item has a lower maximum item level than other items.",
+  );
+  await expect(popover).toContainText("0.95x dust");
+  await expect(popover).toContainText("Override Active");
+  await expect(popover).toContainText(
+    "Your minimum of ilvl 84 is above the cap, so searches use ilvl 83+ instead.",
   );
 
   const cardBox = await poePage.mobileCard("Death's Door").boundingBox();

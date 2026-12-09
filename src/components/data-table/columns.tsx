@@ -8,6 +8,7 @@ import type { ColumnDefTemplate } from "@tanstack/react-table";
 import * as React from "react";
 import { ExternalLink, Info, PackageMinus } from "lucide-react";
 
+import { useAdvancedSettings } from "@/components/advanced-settings-context";
 import { EfficiencyUnit, useEfficiencySettings } from "@/components/efficiency";
 import {
   CatalystIcon,
@@ -402,9 +403,11 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
   row,
 }) {
   const name = row.getValue(COLUMN_IDS.NAME) as string;
+  const { settings } = useAdvancedSettings();
   const { lowStockThreshold } = useLeagueSession();
   const itemLevelCap = row.original.tradeItemLevelCap;
   const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
+  const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const link = useTradeLink(name, itemLevelCap);
   const listingCount = row.original.listingCount;
   const isLowStock = listingCount < lowStockThreshold;
@@ -421,7 +424,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       <ExternalLink className="size-5" />
       {hasItemLevelCap && (
         <Badge
-          variant="blue"
+          variant={isOverrideActive ? "blue" : "secondary"}
           className="absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2 px-1.5 py-0 text-[11px] leading-4"
           aria-hidden="true"
         >

@@ -10,6 +10,7 @@ import {
   TrendingDown,
 } from "lucide-react";
 
+import { useAdvancedSettings } from "@/components/advanced-settings-context";
 import { EfficiencyUnit, useEfficiencySettings } from "@/components/efficiency";
 import { ChaosOrbIcon, DustIcon, GoldIcon, Icon } from "@/components/icons";
 import {
@@ -243,13 +244,20 @@ function ItemLevelBadge({
   name: string;
   itemLevelCap: number;
 }) {
+  const { settings } = useAdvancedSettings();
+  const isOverrideActive = settings.minItemLevel > itemLevelCap;
+
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Badge variant="blue" asChild>
+        <Badge variant={isOverrideActive ? "blue" : "secondary"} asChild>
           <Button
             size="sm"
-            className="hover:bg-blue-100 hover:dark:bg-blue-900"
+            className={
+              isOverrideActive
+                ? "hover:bg-blue-100 hover:dark:bg-blue-900"
+                : "hover:bg-zinc-200 dark:hover:bg-zinc-700"
+            }
             aria-label={`ilvl ${itemLevelCap}, item level details for ${name}`}
           >
             <TrendingDown className="mr-1" />
