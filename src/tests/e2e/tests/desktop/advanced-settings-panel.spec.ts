@@ -83,6 +83,9 @@ test.describe("Minimum Item Level Slider", () => {
     await poePage.openAdvancedSettings();
     await poePage.setMinItemLevel(70);
     await poePage.verifyMinItemLevel(70);
+    await expect(poePage.advancedSettingsPopover).toContainText(
+      "up to 70% less dust than shown",
+    );
     await poePage.verifyTradeLinkSettings({ minItemLevel: 70 });
   });
 

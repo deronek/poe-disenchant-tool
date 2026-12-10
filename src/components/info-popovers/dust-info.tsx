@@ -57,7 +57,7 @@ export function DustInfo() {
 
         <div className="grid grid-cols-[auto_auto] gap-x-3 gap-y-2">
           <div>
-            <Badge variant="secondary">Default</Badge>
+            <Badge variant="secondary">Best Case</Badge>
           </div>
           <div>
             <Badge variant="green">ilvl 84 (1x)</Badge>
@@ -73,8 +73,8 @@ export function DustInfo() {
 
         <p className="text-muted-foreground text-xs leading-relaxed">
           Use <strong>Trade</strong> settings to apply item level filters.
-          Capped items show an ilvl badge with details about their dust and
-          trade assumptions.
+          Lower-level listings yield less dust than shown. Capped items show an
+          ilvl badge with details about their dust and trade assumptions.
         </p>
       </div>
     </div>

@@ -6,7 +6,7 @@ import type {
 } from "@/lib/table-features";
 import type { ColumnDefTemplate } from "@tanstack/react-table";
 import * as React from "react";
-import { ExternalLink, Info, PackageMinus } from "lucide-react";
+import { ExternalLink, Info, PackageMinus, TrendingDown } from "lucide-react";
 
 import { useAdvancedSettings } from "@/components/advanced-settings-context";
 import { EfficiencyUnit, useEfficiencySettings } from "@/components/efficiency";
@@ -417,7 +417,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (ilvl ${itemLevelCap}, normal item level cap)` : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (normal cap ilvl ${itemLevelCap}, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"})` : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >
@@ -428,6 +428,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
           className="absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2 px-1.5 py-0 text-[11px] leading-4"
           aria-hidden="true"
         >
+          {isOverrideActive && <TrendingDown />}
           ilvl {itemLevelCap}
         </Badge>
       )}

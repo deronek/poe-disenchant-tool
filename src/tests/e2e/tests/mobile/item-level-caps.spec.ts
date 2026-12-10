@@ -12,10 +12,11 @@ test("shows the item-level exception and a working trade search", async ({
   expect(payload.query.filters.misc_filters.filters.ilvl.min).toBe(83);
 
   const badge = poePage.mobileCard("Death's Door").getByRole("button", {
-    name: "ilvl 83, item level details for Death's Door",
+    name: "ilvl 83, minimum lowered to ilvl 83, item level details for Death's Door",
   });
   await expect(badge).toHaveText("ilvl 83");
   await expect(badge).toHaveClass(/bg-blue-50/);
+  await expect(badge.locator("svg")).toHaveCount(1);
   const baseType = poePage
     .mobileCard("Death's Door")
     .getByText("Crusader Boots", { exact: true });
@@ -27,15 +28,16 @@ test("shows the item-level exception and a working trade search", async ({
 
   const popover = await poePage.openCardInfoPopover(
     "Death's Door",
-    "ilvl 83, item level details for Death's Door",
+    "ilvl 83, minimum lowered to ilvl 83, item level details for Death's Door",
   );
   await expect(popover).toContainText(
-    "This item has a lower maximum item level than other items.",
+    "Normal versions of this item have a lower maximum item level than other items.",
   );
   await expect(popover).toContainText("0.95x dust");
-  await expect(popover).toContainText("Override Active");
+  await expect(popover).toContainText("Minimum Lowered");
+  await expect(popover).toContainText("Lower-level listings yield less dust.");
   await expect(popover).toContainText(
-    "Your minimum of ilvl 84 is above the cap, so searches use ilvl 83+ instead.",
+    "Your minimum of ilvl 84 is above the normal cap, so searches use ilvl 83+ instead.",
   );
 
   const cardBox = await poePage.mobileCard("Death's Door").boundingBox();
@@ -45,6 +47,36 @@ test("shows the item-level exception and a working trade search", async ({
   expect(badgeBox!.x).toBeGreaterThanOrEqual(cardBox!.x);
   expect(badgeBox!.x + badgeBox!.width).toBeLessThanOrEqual(
     cardBox!.x + cardBox!.width,
+  );
+});
+
+test("keeps a lower user minimum unchanged for capped items", async ({
+  poePage,
+}) => {
+  await poePage.openAdvancedSettings();
+  await poePage.setMinItemLevel(70);
+  await poePage.closeAdvancedSettings();
+  await poePage.setNameFilter("Death's Door");
+  await poePage.waitForFilterDebounce();
+
+  const payload = await poePage.parseTradeLinkPayload(
+    await poePage.getTradeLink("Death's Door"),
+  );
+  expect(payload.query.filters.misc_filters.filters.ilvl.min).toBe(70);
+
+  const badgeName =
+    "ilvl 83, minimum unchanged, item level details for Death's Door";
+  const badge = poePage.mobileCard("Death's Door").getByRole("button", {
+    name: badgeName,
+  });
+  await expect(badge).toHaveText("ilvl 83");
+  await expect(badge).toHaveClass(/bg-secondary/);
+  await expect(badge.locator("svg")).toHaveCount(0);
+
+  const popover = await poePage.openCardInfoPopover("Death's Door", badgeName);
+  await expect(popover).toContainText("Minimum Unchanged");
+  await expect(popover).toContainText(
+    "Your minimum of ilvl 70 is below the normal cap, so searches use ilvl 70+.",
   );
 });
 

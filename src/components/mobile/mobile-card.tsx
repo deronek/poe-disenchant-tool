@@ -258,9 +258,9 @@ function ItemLevelBadge({
                 ? "hover:bg-blue-100 hover:dark:bg-blue-900"
                 : "hover:bg-zinc-200 dark:hover:bg-zinc-700"
             }
-            aria-label={`ilvl ${itemLevelCap}, item level details for ${name}`}
+            aria-label={`ilvl ${itemLevelCap}, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"}, item level details for ${name}`}
           >
-            <TrendingDown className="mr-1" />
+            {isOverrideActive && <TrendingDown className="mr-1" />}
             ilvl {itemLevelCap}
           </Button>
         </Badge>
