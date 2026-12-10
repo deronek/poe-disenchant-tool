@@ -31,13 +31,13 @@ test("shows the item-level exception and a working trade search", async ({
     "ilvl 83, minimum lowered to ilvl 83, item level details for Death's Door",
   );
   await expect(popover).toContainText(
-    "Normal versions of this item have a lower maximum item level than other items.",
+    "This item has a lower maximum item level than other items.",
   );
   await expect(popover).toContainText("0.95x dust");
   await expect(popover).toContainText("Minimum Lowered");
   await expect(popover).toContainText("Lower-level listings yield less dust.");
   await expect(popover).toContainText(
-    "Your minimum of ilvl 84 is above the normal cap, so searches use ilvl 83+ instead.",
+    "Your minimum of ilvl 84 is above the cap, so searches use ilvl 83+ instead.",
   );
 
   const cardBox = await poePage.mobileCard("Death's Door").boundingBox();
@@ -76,7 +76,7 @@ test("keeps a lower user minimum unchanged for capped items", async ({
   const popover = await poePage.openCardInfoPopover("Death's Door", badgeName);
   await expect(popover).toContainText("Minimum Unchanged");
   await expect(popover).toContainText(
-    "Your minimum of ilvl 70 is below the normal cap, so searches use ilvl 70+.",
+    "Your minimum of ilvl 70 is at or below the cap, so searches use ilvl 70+.",
   );
 });
 

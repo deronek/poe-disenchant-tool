@@ -12,10 +12,8 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
   const tradeSearchDescription = isOverrideActive
-    ? `Your minimum of ilvl ${settings.minItemLevel} is above the normal cap, so searches use ilvl ${itemLevelCap}+ instead.`
-    : settings.minItemLevel === itemLevelCap
-      ? `Your minimum matches the normal cap, so searches use ilvl ${itemLevelCap}+.`
-      : `Your minimum of ilvl ${settings.minItemLevel} is below the normal cap, so searches use ilvl ${settings.minItemLevel}+.`;
+    ? `Your minimum of ilvl ${settings.minItemLevel} is above the cap, so searches use ilvl ${itemLevelCap}+ instead.`
+    : `Your minimum of ilvl ${settings.minItemLevel} is at or below the cap, so searches use ilvl ${settings.minItemLevel}+.`;
 
   return (
     <div
@@ -33,8 +31,7 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
       </div>
 
       <p className="text-sm leading-relaxed">
-        Normal versions of this item have a lower maximum item level than other
-        items.
+        This item has a lower maximum item level than other items.
       </p>
 
       <div className="flex flex-col gap-2">
@@ -43,8 +40,9 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
           <Badge variant="amber">{dustMultiplier.toFixed(2)}x dust</Badge>
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Displayed Dust and Efficiency assume a normal ilvl {itemLevelCap}{" "}
-          item. Lower-level listings yield less dust.
+          Displayed Dust and Efficiency assume an{" "}
+          <strong>ilvl {itemLevelCap}</strong> item. Lower-level listings yield
+          less dust.
         </p>
       </div>
 

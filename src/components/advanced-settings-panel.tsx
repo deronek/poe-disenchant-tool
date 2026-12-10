@@ -218,7 +218,7 @@ export function AdvancedSettingsPanel({
               <div className="text-muted-foreground space-y-1 text-xs">
                 <p>
                   Used as the minimum when the item can reach it. Items with a
-                  lower normal maximum show an ilvl exception on their row.
+                  lower maximum show an ilvl exception on their row.
                 </p>
                 {dustValueLoss > 0 && (
                   <p>

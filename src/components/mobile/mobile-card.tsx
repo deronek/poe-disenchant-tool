@@ -555,7 +555,7 @@ function MobileCardComponent<TData extends ViewItem>({
         qualityType={row.original.qualityType}
       />
 
-      <div className="mt-1 flex items-center gap-3">
+      <div className="mt-1 flex items-end gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <DustPerChaosSection dustPerChaos={dustPerChaos} />
           <EfficiencySection item={row.original} />
