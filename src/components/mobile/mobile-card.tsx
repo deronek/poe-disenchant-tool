@@ -251,7 +251,11 @@ function ItemLevelBadge({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Badge variant={isOverrideActive ? "blue" : "secondary"} asChild>
+        <Badge
+          variant={isOverrideActive ? "blue" : "secondary"}
+          className={isOverrideActive ? undefined : "border-border"}
+          asChild
+        >
           <Button
             size="sm"
             className={

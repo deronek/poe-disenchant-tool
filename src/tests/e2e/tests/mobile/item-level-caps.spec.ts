@@ -71,6 +71,7 @@ test("keeps a lower user minimum unchanged for capped items", async ({
   });
   await expect(badge).toHaveText("ilvl 83");
   await expect(badge).toHaveClass(/bg-secondary/);
+  await expect(badge).toHaveClass(/border-border/);
   await expect(badge.locator("svg")).toHaveCount(1);
 
   const popover = await poePage.openCardInfoPopover("Death's Door", badgeName);
