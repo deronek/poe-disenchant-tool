@@ -3,6 +3,7 @@ import type { AppRow } from "@/lib/table-features";
 import type { ViewItem } from "@/lib/view-item";
 import * as React from "react";
 import {
+  Check,
   ExternalLink,
   Info,
   Orbit,
@@ -260,7 +261,11 @@ function ItemLevelBadge({
             }
             aria-label={`ilvl ${itemLevelCap}, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"}, item level details for ${name}`}
           >
-            {isOverrideActive && <TrendingDown className="mr-1" />}
+            {isOverrideActive ? (
+              <TrendingDown className="mr-1" />
+            ) : (
+              <Check className="mr-1" />
+            )}
             ilvl {itemLevelCap}
           </Button>
         </Badge>
@@ -462,13 +467,13 @@ function ItemStatusBadges({ item }: { item: ViewItem }) {
 
   return (
     <div className="flex flex-col items-end gap-2">
-      {item.shouldCatalyst && <CatalystBadge name={item.name} />}
       {hasItemLevelCap && (
         <ItemLevelBadge
           name={item.name}
           itemLevelCap={item.tradeItemLevelCap}
         />
       )}
+      {item.shouldCatalyst && <CatalystBadge name={item.name} />}
       {isLowStock && (
         <LowStockBadge
           name={item.name}

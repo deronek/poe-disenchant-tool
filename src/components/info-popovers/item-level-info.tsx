@@ -12,8 +12,8 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
   const tradeSearchDescription = isOverrideActive
-    ? `Your minimum of ilvl ${settings.minItemLevel} is above the cap, so searches use ilvl ${itemLevelCap}+ instead.`
-    : `Your minimum of ilvl ${settings.minItemLevel} is at or below the cap, so searches use ilvl ${settings.minItemLevel}+.`;
+    ? `Trade Settings' Minimum Item Level is ilvl ${settings.minItemLevel}, above the cap. Searches use ilvl ${itemLevelCap}+ instead.`
+    : `Trade Settings' Minimum Item Level is ilvl ${settings.minItemLevel}, at or below the cap. Searches use ilvl ${settings.minItemLevel}+.`;
 
   return (
     <div
@@ -31,7 +31,7 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
       </div>
 
       <p className="text-sm leading-relaxed">
-        This item has a lower maximum item level than other items.
+        This item cannot reach ilvl 84, so its maximum Dust Value is lower.
       </p>
 
       <div className="flex flex-col gap-2">

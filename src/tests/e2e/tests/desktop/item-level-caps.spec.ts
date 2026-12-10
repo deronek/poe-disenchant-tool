@@ -42,14 +42,14 @@ test("caps the trade search and explains the item's dust assumption", async ({
     .getByTestId("item-level-info");
   await expect(info).toBeVisible();
   await expect(info).toContainText(
-    "This item has a lower maximum item level than other items.",
+    "This item cannot reach ilvl 84, so its maximum Dust Value is lower.",
   );
   await expect(info).toContainText("0.95x dust");
   await expect(info.locator("p strong")).toHaveText("ilvl 83");
   await expect(info).toContainText("Minimum Lowered");
   await expect(info).toContainText("Lower-level listings yield less dust.");
   await expect(info).toContainText(
-    "Your minimum of ilvl 84 is above the cap, so searches use ilvl 83+ instead.",
+    "Trade Settings' Minimum Item Level is ilvl 84, above the cap. Searches use ilvl 83+ instead.",
   );
 });
 
@@ -82,7 +82,7 @@ test("keeps a lower user minimum unchanged for capped items", async ({
     .getByTestId("item-level-info");
   await expect(info).toContainText("Minimum Unchanged");
   await expect(info).toContainText(
-    "Your minimum of ilvl 70 is at or below the cap, so searches use ilvl 70+.",
+    "Trade Settings' Minimum Item Level is ilvl 70, at or below the cap. Searches use ilvl 70+.",
   );
 });
 
@@ -109,7 +109,7 @@ test("keeps the user minimum unchanged when it matches the cap", async ({
     .getByTestId("item-level-info");
   await expect(info).toContainText("Minimum Unchanged");
   await expect(info).toContainText(
-    "Your minimum of ilvl 83 is at or below the cap, so searches use ilvl 83+.",
+    "Trade Settings' Minimum Item Level is ilvl 83, at or below the cap. Searches use ilvl 83+.",
   );
 });
 
