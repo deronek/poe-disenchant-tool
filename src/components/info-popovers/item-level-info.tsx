@@ -25,7 +25,7 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
           <TrendingDown className="size-4 text-blue-600 dark:text-blue-400" />
           <h4 className="text-sm font-semibold">Item Level Cap</h4>
         </div>
-        <Badge variant={isOverrideActive ? "blue" : "secondary"}>
+        <Badge variant={isOverrideActive ? "blue" : "outline"}>
           ilvl {itemLevelCap}
         </Badge>
       </div>
