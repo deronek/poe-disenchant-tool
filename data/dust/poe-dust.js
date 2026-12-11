@@ -302,7 +302,6 @@ const data = [
     dustValIlvl84Q20: 711480,
     goldCost: 21860,
     slots: 1,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Replica Farrul's Fur",
@@ -871,7 +870,6 @@ const data = [
     dustValIlvl84Q20: 147735,
     goldCost: 10780,
     slots: 6,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Doryani's Prototype",
@@ -2734,7 +2732,6 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Expedition's End",
@@ -2759,7 +2756,6 @@ const data = [
     dustValIlvl84Q20: 38885,
     goldCost: 5920,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Contract: Death to Darnaw",
@@ -3049,7 +3045,6 @@ const data = [
     dustValIlvl84Q20: 34545,
     goldCost: 5600,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Great Old One's Tentacles",
@@ -3627,7 +3622,6 @@ const data = [
     dustValIlvl84Q20: 27335,
     goldCost: 5040,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Actum",
@@ -3925,7 +3919,6 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Cowl of the Cryophile",
@@ -3934,7 +3927,6 @@ const data = [
     dustValIlvl84Q20: 25025,
     goldCost: 4840,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "The Blood Dance",
@@ -4015,7 +4007,6 @@ const data = [
     dustValIlvl84Q20: 24290,
     goldCost: 4780,
     slots: 4,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Haemophilia",
@@ -5107,7 +5098,6 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 3,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Infractem",
@@ -8183,7 +8173,6 @@ const data = [
     dustValIlvl84Q20: 152180,
     goldCost: 10920,
     slots: 1,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Betrayal's Sting",
@@ -8216,7 +8205,6 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 1,
-    tradeItemLevelCap: 83,
   },
   {
     name: "The Selfish Shepherd",
@@ -8225,7 +8213,6 @@ const data = [
     dustValIlvl84Q20: 25375,
     goldCost: 4880,
     slots: 1,
-    tradeItemLevelCap: 83,
   },
   {
     name: "Soul Tether",

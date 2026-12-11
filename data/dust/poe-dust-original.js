@@ -337,8 +337,6 @@ const data = [
   },
   {
     name: "Stranglegasp",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Onyx Amulet",
     dustVal: 203.28,
     w: 1,
@@ -981,8 +979,6 @@ const data = [
   },
   {
     name: "Sporeguard",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Saint's Hauberk",
     dustVal: 42.21,
     w: 2,
@@ -1444,13 +1440,14 @@ const data = [
   },
   {
     name: "Qotra's Regulator",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Sovereign Spiked Shield",
     dustVal: 28.74,
     w: 2,
     h: 2,
     slots: 4,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    // Standard has legacy ilvl 85 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Qotras_Regulator",
   },
   {
@@ -1545,13 +1542,14 @@ const data = [
   },
   {
     name: "Winds of Change",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Ancient Gauntlets",
     dustVal: 23.37,
     w: 2,
     h: 2,
     slots: 4,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    // Standard has legacy ilvl 85 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Winds_of_Change",
   },
   {
@@ -1619,13 +1617,14 @@ const data = [
   },
   {
     name: "Hand of the Fervent",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Zealot Gloves",
     dustVal: 20.76,
     w: 2,
     h: 2,
     slots: 4,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    // Standard has legacy ilvl 84 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Hand_of_the_Fervent",
   },
   {
@@ -1814,13 +1813,14 @@ const data = [
   },
   {
     name: "Blackflame",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Amethyst Ring",
     dustVal: 17.91,
     w: 1,
     h: 1,
     slots: 1,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    // Standard has legacy ilvl 86 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Blackflame",
   },
   {
@@ -1909,13 +1909,14 @@ const data = [
   },
   {
     name: "Death's Door",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Crusader Boots",
     dustVal: 17.3,
     w: 2,
     h: 2,
     slots: 4,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    // Current-league Celestial foils can reach ilvl 84, but the regular item is ilvl 83; foil variants are not used for the cap.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Deaths_Door",
   },
   {
@@ -1983,13 +1984,14 @@ const data = [
   },
   {
     name: "Maw of Mischief",
-    // Cursed Words has no fixed item level, so its card reward follows the character-level cap of 80.
-    tradeItemLevelCap: 80,
     baseType: "Bone Helmet",
     dustVal: 16.8,
     w: 2,
     h: 2,
     slots: 4,
+    // The Cursed Words divination card has no fixed item level, so its reward follows the character-level cap of 80.
+    // Current-league Celestial foils can reach ilvl 84, but they cost far more than the regular ilvl-80 item; not used for the cap.
+    tradeItemLevelCap: 80,
     link: "https://poedb.tw/us/Maw_of_Mischief",
   },
   {
@@ -3100,8 +3102,6 @@ const data = [
   },
   {
     name: "Breathstealer",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Hydrascale Gauntlets",
     dustVal: 11.11,
     w: 2,
@@ -3129,8 +3129,6 @@ const data = [
   },
   {
     name: "Gamblesprint",
-    // Ultimatum round rewards use a reward source capped at level 83.
-    tradeItemLevelCap: 83,
     baseType: "Hydrascale Boots",
     dustVal: 11.11,
     w: 2,
@@ -3212,13 +3210,13 @@ const data = [
   },
   {
     name: "Unyielding Flame",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Archon Kite Shield",
     dustVal: 10.82,
     w: 2,
     h: 3,
     slots: 6,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Unyielding_Flame",
   },
   {
@@ -3520,8 +3518,6 @@ const data = [
   },
   {
     name: "Temptation Step",
-    // Ultimatum round rewards use a reward source capped at level 83.
-    tradeItemLevelCap: 83,
     baseType: "Shagreen Boots",
     dustVal: 9.87,
     w: 2,
@@ -4107,13 +4103,13 @@ const data = [
   },
   {
     name: "The Scales of Justice",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Chiming Spirit Shield",
     dustVal: 8.26,
     w: 2,
     h: 2,
     slots: 4,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/The_Scales_of_Justice",
   },
   {
@@ -4226,8 +4222,6 @@ const data = [
   },
   {
     name: "The Stampede",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Assassin's Boots",
     dustVal: 7.81,
     w: 2,
@@ -4444,13 +4438,14 @@ const data = [
   },
   {
     name: "Rotblood Promise",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Unset Ring",
     dustVal: 7.34,
     w: 1,
     h: 1,
     slots: 1,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    // Standard has legacy ilvl 85 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Rotblood_Promise",
   },
   {
@@ -4563,8 +4558,6 @@ const data = [
   },
   {
     name: "Cowl of the Thermophile",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Ezomyte Burgonet",
     dustVal: 7.15,
     w: 2,
@@ -4574,8 +4567,6 @@ const data = [
   },
   {
     name: "Cowl of the Cryophile",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Silken Hood",
     dustVal: 7.15,
     w: 2,
@@ -4666,8 +4657,6 @@ const data = [
   },
   {
     name: "Cowl of the Ceraunophile",
-    // Blighted and Blight-ravaged map rewards use area level 83, with no unique-monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Solaris Circlet",
     dustVal: 6.94,
     w: 2,
@@ -5379,14 +5368,14 @@ const data = [
   },
   {
     name: "The Fledgling",
-    // Nashta is a unique monster in the level-81 Contract: Heart of Glory.
-    // The unique-monster +2 bonus gives ilvl 83.
-    tradeItemLevelCap: 83,
     baseType: "Lacquered Helmet",
     dustVal: 5.48,
     w: 2,
     h: 2,
     slots: 4,
+    // This item drops only from Nashta, a unique monster in the level 81 Contract: Heart of Glory.
+    // The unique-monster +2 bonus gives ilvl 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/The_Fledgling",
   },
   {
@@ -5616,13 +5605,13 @@ const data = [
   },
   {
     name: "Steelworm",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Broadhead Arrow Quiver",
     dustVal: 5.17,
     w: 2,
     h: 3,
     slots: 6,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Steelworm",
   },
   {
@@ -5861,13 +5850,13 @@ const data = [
   },
   {
     name: "Xirgil's Crank",
-    // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
     baseType: "Coiled Staff",
     dustVal: 4.71,
     w: 2,
     h: 4,
     slots: 8,
+    // Enriched Labyrinth chests use their area level, which maxes at 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Xirgils_Crank",
   },
   {
@@ -5899,8 +5888,6 @@ const data = [
   },
   {
     name: "Relic of the Pact",
-    // Ultimatum round rewards use a reward source capped at level 83.
-    tradeItemLevelCap: 83,
     baseType: "Sage Wand",
     dustVal: 4.71,
     w: 1,
@@ -7098,13 +7085,14 @@ const data = [
   },
   {
     name: "Survivor's Guilt",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Heavy Belt",
     dustVal: 2.61,
     w: 2,
     h: 1,
     slots: 2,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    // Standard has legacy ilvl 84 copies.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Survivors_Guilt",
   },
   {
@@ -7722,14 +7710,14 @@ const data = [
   },
   {
     name: "Chains of Emancipation",
-    // Friedrich Tarollo is a unique monster in the level-80 Contract: The Slaver King.
-    // The unique-monster +2 bonus gives ilvl 82.
-    tradeItemLevelCap: 82,
     baseType: "Chain Belt",
     dustVal: 2.06,
     w: 2,
     h: 1,
     slots: 2,
+    // This item drops only from Friedrich Tarollo, a unique monster in the level 80 Contract: The Slaver King.
+    // The unique-monster +2 bonus gives ilvl 82.
+    tradeItemLevelCap: 82,
     link: "https://poedb.tw/us/Chains_of_Emancipation",
   },
   {
@@ -9120,13 +9108,13 @@ const data = [
   },
   {
     name: "Oni-Goroshi",
-    // Rebirth card rewards follow the character-level cap of 80; Uber Hillock offers no higher path.
-    tradeItemLevelCap: 80,
     baseType: "Charan's Sword",
     dustVal: 1.03,
     w: 2,
     h: 3,
     slots: 6,
+    // The Rebirth divination card rewards follow the character-level cap of 80; Uber Hillock offers no higher path.
+    tradeItemLevelCap: 80,
     link: "https://poedb.tw/us/Oni-Goroshi",
   },
   {
@@ -9412,8 +9400,6 @@ const data = [
   },
   {
     name: "The Hateful Accuser",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 43.48,
     w: 1,
@@ -9450,8 +9436,6 @@ const data = [
   },
   {
     name: "The Queller of Minds",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 7.25,
     w: 1,
@@ -9461,8 +9445,6 @@ const data = [
   },
   {
     name: "The Selfish Shepherd",
-    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
     baseType: "Nameless Ring",
     dustVal: 7.25,
     w: 1,
@@ -10157,13 +10139,13 @@ const data = [
    },
    {
     name: "Waxen Soul",
-    // Ritual altar and Nameless Ritual rewards use area level 83, with no monster bonus.
-    tradeItemLevelCap: 83,
     baseType: "Saint's Hauberk",
     dustVal: 122.94,
     w: 2,
     h: 3,
     slots: 6,
+    // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
+    tradeItemLevelCap: 83,
     link: "https://poedb.tw/us/Waxen_Soul",
    },
    {
