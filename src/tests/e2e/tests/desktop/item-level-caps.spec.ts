@@ -47,7 +47,7 @@ test("caps the trade search and explains the item's dust assumption", async ({
   await expect(info).toContainText("0.95x dust");
   await expect(info.locator("p strong")).toHaveText("ilvl 83");
   await expect(info).toContainText("Minimum Lowered");
-  await expect(info).toContainText("Lower-level listings yield less dust.");
+  await expect(info).toContainText("Lower level items yield less dust.");
   await expect(info).toContainText(
     "Trade Settings' Minimum Item Level is ilvl 84, above the cap. Searches use ilvl 83+ instead.",
   );

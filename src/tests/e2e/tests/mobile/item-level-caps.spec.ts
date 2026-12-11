@@ -35,7 +35,7 @@ test("shows the item-level exception and a working trade search", async ({
   );
   await expect(popover).toContainText("0.95x dust");
   await expect(popover).toContainText("Minimum Lowered");
-  await expect(popover).toContainText("Lower-level listings yield less dust.");
+  await expect(popover).toContainText("Lower level items yield less dust.");
   await expect(popover).toContainText(
     "Trade Settings' Minimum Item Level is ilvl 84, above the cap. Searches use ilvl 83+ instead.",
   );

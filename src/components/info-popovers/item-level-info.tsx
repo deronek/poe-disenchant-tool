@@ -41,7 +41,7 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">
           Displayed Dust and Efficiency assume an{" "}
-          <strong>ilvl {itemLevelCap}</strong> item. Lower-level listings yield
+          <strong>ilvl {itemLevelCap}</strong> item. Lower level items yield
           less dust.
         </p>
       </div>
