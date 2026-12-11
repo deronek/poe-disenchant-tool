@@ -5,15 +5,18 @@ import { TrendingDown } from "lucide-react";
 import { useAdvancedSettings } from "@/components/advanced-settings-context";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { getItemLevelDustMultiplier } from "@/lib/item-level";
+import {
+  DEFAULT_ITEM_LEVEL_CAP,
+  getItemLevelDustMultiplier,
+} from "@/lib/item-level";
 
 export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const { settings } = useAdvancedSettings();
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
   const tradeSearchDescription = isOverrideActive
-    ? `Trade Settings' Minimum Item Level is ilvl ${settings.minItemLevel}, above the cap. Searches use ilvl ${itemLevelCap}+ instead.`
-    : `Trade Settings' Minimum Item Level is ilvl ${settings.minItemLevel}, at or below the cap. Searches use ilvl ${settings.minItemLevel}+.`;
+    ? `Trade settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, above this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${itemLevelCap}+ instead.`
+    : `Trade settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, at or below this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${settings.minItemLevel}+.`;
 
   return (
     <div
@@ -31,7 +34,8 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
       </div>
 
       <p className="text-sm leading-relaxed">
-        This item cannot reach ilvl 84, so its maximum Dust Value is lower.
+        This item cannot reach ilvl {DEFAULT_ITEM_LEVEL_CAP}, so its maximum
+        Dust Value is lower.
       </p>
 
       <div className="flex flex-col gap-2">
@@ -40,8 +44,8 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
           <Badge variant="amber">{dustMultiplier.toFixed(2)}x dust</Badge>
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Displayed Dust and Efficiency assume an{" "}
-          <strong>ilvl {itemLevelCap}</strong> item. Lower level items yield
+          Displayed Dust Value and Efficiency assume an{" "}
+          <strong>ilvl {itemLevelCap}</strong> item. Lower-level items yield
           less dust.
         </p>
       </div>

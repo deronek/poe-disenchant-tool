@@ -168,7 +168,7 @@ export function AdvancedSettingsPanel({
         <div className="space-y-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-semibold">Trade Settings</h4>
+              <h4 className="font-semibold">Trade settings</h4>
             </div>
             <p className="text-muted-foreground text-sm">
               Configure trade search filters for Path of Exile trade website.
@@ -217,8 +217,9 @@ export function AdvancedSettingsPanel({
               </div>
               <div className="text-muted-foreground space-y-1 text-xs">
                 <p>
-                  Used as the minimum when the item can reach it. Items with a
-                  lower maximum show an ilvl exception on their row.
+                  Used as the minimum item level for trade searches when the
+                  item can reach it. Items with a lower cap show an ilvl badge
+                  on their trade search.
                 </p>
                 {dustValueLoss > 0 && (
                   <p>
