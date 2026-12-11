@@ -18,7 +18,7 @@ vi.mock("@/lib/dust", () => ({
   getDustData: () => [
     {
       name: "Waxen Soul",
-      tradeItemLevelCap: 83,
+      itemLevelCap: 83,
       slots: 6,
       goldCost: 100,
       dustValIlvl84: 100,
@@ -26,7 +26,7 @@ vi.mock("@/lib/dust", () => ({
     },
     {
       name: "Chains of Emancipation",
-      tradeItemLevelCap: 82,
+      itemLevelCap: 82,
       slots: 2,
       goldCost: 100,
       dustValIlvl84: 100,
@@ -34,7 +34,7 @@ vi.mock("@/lib/dust", () => ({
     },
     {
       name: "Oni-Goroshi",
-      tradeItemLevelCap: 80,
+      itemLevelCap: 80,
       slots: 6,
       goldCost: 100,
       dustValIlvl84: 100,
@@ -98,19 +98,19 @@ describe("dust values at item level caps", () => {
       calculatedDustValue: 133,
       dustPerChaos: 13,
       qualityType: "q20",
-      tradeItemLevelCap: 83,
+      itemLevelCap: 83,
     });
     expect(items.get("Chains of Emancipation")).toMatchObject({
       calculatedDustValue: 90,
       dustPerChaos: 9,
       qualityType: "q0",
-      tradeItemLevelCap: 82,
+      itemLevelCap: 82,
     });
     expect(items.get("Oni-Goroshi")).toMatchObject({
       calculatedDustValue: 112,
       dustPerChaos: 11,
       qualityType: "q20",
-      tradeItemLevelCap: 80,
+      itemLevelCap: 80,
     });
   });
 });

@@ -7,7 +7,7 @@ export const ItemSchema = z.strictObject({
   dustValIlvl84Q20: z.number().positive(),
   goldCost: z.number().positive(),
   slots: z.int().positive(),
-  tradeItemLevelCap: z.int().min(65).max(84).optional(),
+  itemLevelCap: z.int().min(65).max(84).optional(),
 });
 
 export const ItemDataSchema = z.array(ItemSchema);

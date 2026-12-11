@@ -263,7 +263,7 @@ function ItemLevelBadge({
                 ? "hover:bg-blue-100 hover:dark:bg-blue-900"
                 : "hover:bg-zinc-200 dark:hover:bg-zinc-700"
             }
-            aria-label={`ilvl ${itemLevelCap}, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"}, item level details for ${name}`}
+            aria-label={`ilvl ${itemLevelCap} cap, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"}, item level details for ${name}`}
           >
             {isOverrideActive ? (
               <TrendingDown className="mr-1" />
@@ -464,7 +464,7 @@ function EfficiencySection({ item }: { item: ViewItem }) {
 
 function ItemStatusBadges({ item }: { item: ViewItem }) {
   const { lowStockThreshold } = useLeagueSession();
-  const hasItemLevelCap = item.tradeItemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
+  const hasItemLevelCap = item.itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
   const isLowStock = item.listingCount < lowStockThreshold;
 
   if (!item.shouldCatalyst && !hasItemLevelCap && !isLowStock) return null;
@@ -472,10 +472,7 @@ function ItemStatusBadges({ item }: { item: ViewItem }) {
   return (
     <div className="flex flex-col items-end gap-2">
       {hasItemLevelCap && (
-        <ItemLevelBadge
-          name={item.name}
-          itemLevelCap={item.tradeItemLevelCap}
-        />
+        <ItemLevelBadge name={item.name} itemLevelCap={item.itemLevelCap} />
       )}
       {item.shouldCatalyst && <CatalystBadge name={item.name} />}
       {isLowStock && (
@@ -574,7 +571,7 @@ function MobileCardComponent<TData extends ViewItem>({
 
       <TradeButtonSection
         name={name}
-        itemLevelCap={row.original.tradeItemLevelCap}
+        itemLevelCap={row.original.itemLevelCap}
       />
     </div>
   );

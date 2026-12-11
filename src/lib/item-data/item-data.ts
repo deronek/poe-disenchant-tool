@@ -36,7 +36,7 @@ export type Item = {
   icon: string;
   shouldCatalyst: boolean;
   qualityType: "q0" | "q20";
-  tradeItemLevelCap: number;
+  itemLevelCap: number;
 };
 
 export type ItemDataStatus = {
@@ -211,7 +211,7 @@ const buildItemDataResult = (
       icon: priceItem.icon,
       shouldCatalyst,
       qualityType,
-      tradeItemLevelCap: itemLevelCap,
+      itemLevelCap,
     });
   }
 

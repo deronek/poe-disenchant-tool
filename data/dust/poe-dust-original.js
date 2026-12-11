@@ -1447,7 +1447,7 @@ const data = [
     slots: 4,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
     // Standard has legacy ilvl 85 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Qotras_Regulator",
   },
   {
@@ -1549,7 +1549,7 @@ const data = [
     slots: 4,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
     // Standard has legacy ilvl 85 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Winds_of_Change",
   },
   {
@@ -1624,7 +1624,7 @@ const data = [
     slots: 4,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
     // Standard has legacy ilvl 84 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Hand_of_the_Fervent",
   },
   {
@@ -1820,7 +1820,7 @@ const data = [
     slots: 1,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
     // Standard has legacy ilvl 86 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Blackflame",
   },
   {
@@ -1916,7 +1916,7 @@ const data = [
     slots: 4,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
     // Current-league Celestial foils can reach ilvl 84, but the regular item is ilvl 83; foil variants are not used for the cap.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Deaths_Door",
   },
   {
@@ -1991,7 +1991,7 @@ const data = [
     slots: 4,
     // The Cursed Words divination card has no fixed item level, so its reward follows the character-level cap of 80.
     // Current-league Celestial foils can reach ilvl 84, but they cost far more than the regular ilvl-80 item; not used for the cap.
-    tradeItemLevelCap: 80,
+    itemLevelCap: 80,
     link: "https://poedb.tw/us/Maw_of_Mischief",
   },
   {
@@ -3216,7 +3216,7 @@ const data = [
     h: 3,
     slots: 6,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Unyielding_Flame",
   },
   {
@@ -4109,7 +4109,7 @@ const data = [
     h: 2,
     slots: 4,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/The_Scales_of_Justice",
   },
   {
@@ -4445,7 +4445,7 @@ const data = [
     slots: 1,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
     // Standard has legacy ilvl 85 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Rotblood_Promise",
   },
   {
@@ -5375,7 +5375,7 @@ const data = [
     slots: 4,
     // This item drops only from Nashta, a unique monster in the level 81 Contract: Heart of Glory.
     // The unique-monster +2 bonus gives ilvl 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/The_Fledgling",
   },
   {
@@ -5611,7 +5611,7 @@ const data = [
     h: 3,
     slots: 6,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Steelworm",
   },
   {
@@ -5856,7 +5856,7 @@ const data = [
     h: 4,
     slots: 8,
     // Enriched Labyrinth chests use their area level, which maxes at 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Xirgils_Crank",
   },
   {
@@ -7092,7 +7092,7 @@ const data = [
     slots: 2,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
     // Standard has legacy ilvl 84 copies.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Survivors_Guilt",
   },
   {
@@ -7717,7 +7717,7 @@ const data = [
     slots: 2,
     // This item drops only from Friedrich Tarollo, a unique monster in the level 80 Contract: The Slaver King.
     // The unique-monster +2 bonus gives ilvl 82.
-    tradeItemLevelCap: 82,
+    itemLevelCap: 82,
     link: "https://poedb.tw/us/Chains_of_Emancipation",
   },
   {
@@ -9114,7 +9114,7 @@ const data = [
     h: 3,
     slots: 6,
     // The Rebirth divination card rewards follow the character-level cap of 80; Uber Hillock offers no higher path.
-    tradeItemLevelCap: 80,
+    itemLevelCap: 80,
     link: "https://poedb.tw/us/Oni-Goroshi",
   },
   {
@@ -10145,7 +10145,7 @@ const data = [
     h: 3,
     slots: 6,
     // Ritual altars use the area level; current Ritual and Nightmare map sources cap at 83.
-    tradeItemLevelCap: 83,
+    itemLevelCap: 83,
     link: "https://poedb.tw/us/Waxen_Soul",
    },
    {

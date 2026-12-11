@@ -405,7 +405,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
   const name = row.getValue(COLUMN_IDS.NAME) as string;
   const { settings } = useAdvancedSettings();
   const { lowStockThreshold } = useLeagueSession();
-  const itemLevelCap = row.original.tradeItemLevelCap;
+  const itemLevelCap = row.original.itemLevelCap;
   const hasItemLevelCap = itemLevelCap < DEFAULT_ITEM_LEVEL_CAP;
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const link = useTradeLink(name, itemLevelCap);
@@ -417,7 +417,7 @@ const TradeLinkCell: AppColumnDef["cell"] = function TradeLinkCellComponent({
       href={link}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (cap ilvl ${itemLevelCap}, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"})` : ""}`}
+      aria-label={`Open trade search for ${name} in new tab${isLowStock ? " (few listings)" : ""}${hasItemLevelCap ? ` (ilvl ${itemLevelCap} cap, ${isOverrideActive ? `minimum lowered to ilvl ${itemLevelCap}` : "minimum unchanged"})` : ""}`}
       title={`Open trade search for ${name}`}
       className="inline-flex items-center gap-2"
     >

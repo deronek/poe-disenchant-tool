@@ -168,10 +168,10 @@ export function AdvancedSettingsPanel({
         <div className="space-y-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-semibold">Trade settings</h4>
+              <h4 className="font-semibold">Trade Settings</h4>
             </div>
             <p className="text-muted-foreground text-sm">
-              Configure trade search filters for Path of Exile trade website.
+              Configure trade search filters for the Path of Exile trade site.
               Saved locally.
             </p>
           </div>
@@ -223,8 +223,9 @@ export function AdvancedSettingsPanel({
                 </p>
                 {dustValueLoss > 0 && (
                   <p>
-                    Listings can have up to {dustValueLoss}% less dust than
-                    shown at the current minimum. Efficiency drops too.
+                    Listings can have up to {dustValueLoss}% less Dust Value
+                    than shown at the current minimum. Efficiency is calculated
+                    from that lower Dust Value.
                   </p>
                 )}
               </div>

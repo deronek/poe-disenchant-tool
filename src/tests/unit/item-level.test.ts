@@ -20,9 +20,9 @@ describe("item level caps", () => {
     const dustData = getDustData();
     expect(
       dustData.find((item) => item.name === "Headhunter"),
-    ).not.toHaveProperty("tradeItemLevelCap");
+    ).not.toHaveProperty("itemLevelCap");
     expect(dustData.find((item) => item.name === "Waxen Soul")).toHaveProperty(
-      "tradeItemLevelCap",
+      "itemLevelCap",
       83,
     );
     expect(getCapForName("Headhunter")).toBe(84);

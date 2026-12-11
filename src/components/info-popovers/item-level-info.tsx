@@ -15,8 +15,8 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
   const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
   const tradeSearchDescription = isOverrideActive
-    ? `Trade settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, above this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${itemLevelCap}+ instead.`
-    : `Trade settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, at or below this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${settings.minItemLevel}+.`;
+    ? `Trade Settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, above this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${itemLevelCap}+ instead.`
+    : `Trade Settings use a Minimum Item Level of ilvl ${settings.minItemLevel}, at or below this item's cap of ilvl ${itemLevelCap}. Searches use ilvl ${settings.minItemLevel}+.`;
 
   return (
     <div

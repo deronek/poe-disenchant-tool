@@ -23,7 +23,7 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 - Gold Fee estimates for async trades
 - Catalyst recommendations for jewellery based on catalyst market prices
 - Configurable Efficiency metric (see [Efficiency](#efficiency))
-- Trade search links that honor adjustable settings (see [Trade settings](#trade-settings))
+- Trade search links that honor adjustable settings (see [Trade Settings](#trade-settings))
 - Marks, filters, and user settings persist between sessions
 
 ### Dust Value
@@ -54,7 +54,7 @@ The Efficiency column ranks items using one of three selectable modes:
 
 In Total Cost mode each row shows a breakdown of the Total Cost, including the Catalyst Cost for jewellery with a Catalyst Recommendation.
 
-### Trade settings
+### Trade Settings
 
 Trade search links honor these settings:
 

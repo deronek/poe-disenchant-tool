@@ -8,7 +8,7 @@ test("caps the trade search and explains the item's dust assumption", async ({
 
   const tradeLink = poePage.getTradeLinkLocator("Death's Door");
   await expect(tradeLink).toBeVisible();
-  await expect(tradeLink).toHaveAccessibleName(/ilvl 83/);
+  await expect(tradeLink).toHaveAccessibleName(/ilvl 83 cap/);
   await expect(tradeLink).toHaveAccessibleName(/minimum lowered to ilvl 83/);
   const badge = poePage
     .getItemRow("Death's Door")
@@ -49,7 +49,7 @@ test("caps the trade search and explains the item's dust assumption", async ({
   await expect(info).toContainText("Minimum Lowered");
   await expect(info).toContainText("Lower-level items yield less dust.");
   await expect(info).toContainText(
-    "Trade settings use a Minimum Item Level of ilvl 84, above this item's cap of ilvl 83. Searches use ilvl 83+ instead.",
+    "Trade Settings use a Minimum Item Level of ilvl 84, above this item's cap of ilvl 83. Searches use ilvl 83+ instead.",
   );
 });
 
@@ -82,7 +82,7 @@ test("keeps a lower user minimum unchanged for capped items", async ({
     .getByTestId("item-level-info");
   await expect(info).toContainText("Minimum Unchanged");
   await expect(info).toContainText(
-    "Trade settings use a Minimum Item Level of ilvl 70, at or below this item's cap of ilvl 83. Searches use ilvl 70+.",
+    "Trade Settings use a Minimum Item Level of ilvl 70, at or below this item's cap of ilvl 83. Searches use ilvl 70+.",
   );
 });
 
@@ -109,7 +109,7 @@ test("keeps the user minimum unchanged when it matches the cap", async ({
     .getByTestId("item-level-info");
   await expect(info).toContainText("Minimum Unchanged");
   await expect(info).toContainText(
-    "Trade settings use a Minimum Item Level of ilvl 83, at or below this item's cap of ilvl 83. Searches use ilvl 83+.",
+    "Trade Settings use a Minimum Item Level of ilvl 83, at or below this item's cap of ilvl 83. Searches use ilvl 83+.",
   );
 });
 
