@@ -164,10 +164,7 @@ export function AdvancedSettingsPanel({
           <ChevronDown className="ml-1 h-3 w-3 transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent
-        className="max-h-(--radix-popover-content-available-height) w-80 overflow-y-auto"
-        align="start"
-      >
+      <PopoverContent className="w-80" align="start">
         <div className="space-y-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between">

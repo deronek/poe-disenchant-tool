@@ -84,8 +84,9 @@ test.describe("Advanced Settings Panel", () => {
     await poePage.closeAdvancedSettings();
   });
 
-  test("should keep the panel inside the viewport", async ({ poePage }) => {
+  test("should scroll the page instead of the panel", async ({ poePage }) => {
     await poePage.openAdvancedSettings();
+    await poePage.setMinItemLevel(70);
 
     const box = await poePage.advancedSettingsPopover.boundingBox();
     expect(box).not.toBeNull();
@@ -93,8 +94,15 @@ test.describe("Advanced Settings Panel", () => {
     const viewport = poePage.page.viewportSize()!;
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.y).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
-    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+    // Allow subpixel rounding from the mobile viewport scale.
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
+    expect(box!.y + box!.height).toBeGreaterThan(viewport.height);
+
+    const hasInnerScroll = await poePage.advancedSettingsPopover.evaluate(
+      (element) => element.scrollHeight > element.clientHeight,
+    );
+    expect(hasInnerScroll).toBe(false);
+
     await poePage.closeAdvancedSettings();
   });
 });

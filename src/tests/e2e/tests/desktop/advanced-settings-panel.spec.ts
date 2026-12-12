@@ -263,7 +263,7 @@ test.describe("Reset Button", () => {
     await poePage.selectOnlineStatusFilter("securable");
 
     // Click reset
-    await poePage.advancedSettingsResetButton.click();
+    await poePage.resetAdvancedSettings();
 
     // Verify all settings are back to defaults
     await poePage.verifyAllDefaultSettings();
@@ -289,7 +289,7 @@ test.describe("Reset Button", () => {
     await poePage.verifyResetButtonDisabled(false);
 
     // Click reset
-    await poePage.advancedSettingsResetButton.click();
+    await poePage.resetAdvancedSettings();
 
     // Verify only the changed setting is back to default
     await poePage.verifyAllDefaultSettings();
@@ -317,7 +317,7 @@ test.describe("Reset Button", () => {
     await poePage.verifyResetButtonDisabled(false);
 
     // Click reset
-    await poePage.advancedSettingsResetButton.click();
+    await poePage.resetAdvancedSettings();
 
     // Verify all settings are back to defaults
     await poePage.verifyAllDefaultSettings();
