@@ -27,6 +27,9 @@ export const getItemLevelCap = (item: { itemLevelCap?: number }): number =>
 export const getItemLevelDustMultiplier = (itemLevel: number): number =>
   getItemLevelFactor(itemLevel) / ITEM_LEVEL_FACTOR_RANGE;
 
+export const getItemLevelDustLossPercentage = (itemLevel: number): number =>
+  Math.round((1 - getItemLevelDustMultiplier(itemLevel)) * 100);
+
 /**
  * Calculates the final Thaumaturgic Dust value for Kingsmarch disenchanting,
  * assuming no influence or corruption is present.

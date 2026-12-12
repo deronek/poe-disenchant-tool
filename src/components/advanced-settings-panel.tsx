@@ -35,7 +35,7 @@ import {
   advancedSettingsDeepEqual,
   DEFAULT_ADVANCED_SETTINGS,
 } from "@/lib/advanced-settings";
-import { getItemLevelDustMultiplier } from "@/lib/dust/calculation";
+import { getItemLevelDustLossPercentage } from "@/lib/dust/calculation";
 import {
   LISTING_TIME_LABELS,
   ListingTimeFilterSchema,
@@ -145,11 +145,7 @@ export function AdvancedSettingsPanel({
     [onSettingsChange],
   );
 
-  const dustValueLoss = React.useMemo(
-    () =>
-      Math.round((1 - getItemLevelDustMultiplier(settings.minItemLevel)) * 100),
-    [settings.minItemLevel],
-  );
+  const dustValueLoss = getItemLevelDustLossPercentage(settings.minItemLevel);
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>

@@ -7,13 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   DEFAULT_ITEM_LEVEL_CAP,
-  getItemLevelDustMultiplier,
+  getItemLevelDustLossPercentage,
 } from "@/lib/dust/calculation";
 
 export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const { settings } = useAdvancedSettings();
   const isOverrideActive = settings.minItemLevel > itemLevelCap;
-  const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
+  const dustLossPercentage = getItemLevelDustLossPercentage(itemLevelCap);
   const tradeSearchDescription = isOverrideActive
     ? `Minimum Item Level in Trade Settings is ilvl ${settings.minItemLevel}. This item lowers it to ilvl ${itemLevelCap}.`
     : `Minimum Item Level in Trade Settings is ilvl ${settings.minItemLevel}. This item's ilvl ${itemLevelCap} cap leaves it unchanged.`;
@@ -41,7 +41,7 @@ export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <h5 className="text-sm font-medium">Dust Value</h5>
-          <Badge variant="amber">{dustMultiplier.toFixed(2)}x dust</Badge>
+          <Badge variant="amber">{dustLossPercentage}% less dust</Badge>
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">
           Displayed Dust Value and Efficiency assume an{" "}

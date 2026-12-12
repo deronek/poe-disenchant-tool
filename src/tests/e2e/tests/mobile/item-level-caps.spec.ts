@@ -33,7 +33,7 @@ test("shows the item level cap and a working trade search", async ({
   await expect(popover).toContainText(
     "This item cannot reach ilvl 84, so its maximum Dust Value is lower.",
   );
-  await expect(popover).toContainText("0.95x dust");
+  await expect(popover).toContainText("5% less dust");
   await expect(popover).toContainText("Minimum Lowered");
   await expect(popover).toContainText("Lower-level items yield less dust.");
   await expect(popover).toContainText(

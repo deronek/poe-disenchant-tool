@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getDustData } from "@/lib/dust";
 import {
   getItemLevelCap,
+  getItemLevelDustLossPercentage,
   getItemLevelDustMultiplier,
 } from "@/lib/dust/calculation";
 
@@ -38,5 +39,13 @@ describe("item level caps", () => {
     expect(getItemLevelDustMultiplier(82)).toBe(0.9);
     expect(getItemLevelDustMultiplier(80)).toBe(0.8);
     expect(getItemLevelDustMultiplier(65)).toBe(0.05);
+  });
+
+  it("converts the dust multiplier to a loss percentage", () => {
+    expect(getItemLevelDustLossPercentage(84)).toBe(0);
+    expect(getItemLevelDustLossPercentage(83)).toBe(5);
+    expect(getItemLevelDustLossPercentage(82)).toBe(10);
+    expect(getItemLevelDustLossPercentage(80)).toBe(20);
+    expect(getItemLevelDustLossPercentage(65)).toBe(95);
   });
 });

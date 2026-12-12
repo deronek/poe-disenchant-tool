@@ -44,7 +44,7 @@ test("caps the trade search and explains the item's dust assumption", async ({
   await expect(info).toContainText(
     "This item cannot reach ilvl 84, so its maximum Dust Value is lower.",
   );
-  await expect(info).toContainText("0.95x dust");
+  await expect(info).toContainText("5% less dust");
   await expect(info.locator("p strong")).toHaveText("ilvl 83");
   await expect(info).toContainText("Minimum Lowered");
   await expect(info).toContainText("Lower-level items yield less dust.");
