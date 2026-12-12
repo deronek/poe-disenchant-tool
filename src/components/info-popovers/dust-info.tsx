@@ -1,8 +1,19 @@
 import { Sparkles, TrendingDown } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import {
+  DUST_ITEM_LEVEL_RANGE,
+  getItemLevelDustLossPercentage,
+} from "@/lib/dust/calculation";
 
 export function DustInfo() {
+  const bestCaseDustLoss = getItemLevelDustLossPercentage(
+    DUST_ITEM_LEVEL_RANGE.max,
+  );
+  const worstCaseDustLoss = getItemLevelDustLossPercentage(
+    DUST_ITEM_LEVEL_RANGE.min,
+  );
+
   return (
     <div className="flex flex-col gap-3 text-wrap">
       <div className="flex items-center gap-2">
@@ -60,19 +71,25 @@ export function DustInfo() {
             <Badge variant="secondary">Best Case</Badge>
           </div>
           <div>
-            <Badge variant="green">ilvl 84 (1x)</Badge>
+            <Badge variant="green">
+              ilvl {DUST_ITEM_LEVEL_RANGE.max} ({bestCaseDustLoss}% loss)
+            </Badge>
           </div>
 
           <div>
             <Badge variant="secondary">Worst Case</Badge>
           </div>
           <div>
-            <Badge variant="red">ilvl 65 (0.05x)</Badge>
+            <Badge variant="red">
+              ilvl {DUST_ITEM_LEVEL_RANGE.min} ({worstCaseDustLoss}% loss)
+            </Badge>
           </div>
         </div>
 
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Use <strong>Trade</strong> settings to apply item level filters.
+          Use Trade Settings to apply item level filters. Lower-level items
+          yield less dust than shown. Capped items show an ilvl badge with
+          details about their Dust Value and trade search.
         </p>
       </div>
     </div>

@@ -115,6 +115,19 @@ test.describe("Card Info Popovers", () => {
     });
   }
 
+  test("should show item level dust loss as percentages", async ({
+    poePage,
+  }) => {
+    const [name] = await poePage.getCardNames(1);
+    const popover = await poePage.openCardInfoPopover(
+      name,
+      "Learn more about dust value calculation",
+    );
+
+    await expect(popover).toContainText("ilvl 84 (0% loss)");
+    await expect(popover).toContainText("ilvl 65 (95% loss)");
+  });
+
   test("should fit the catalyst recommendation badge without wrapping", async ({
     poePage,
   }) => {

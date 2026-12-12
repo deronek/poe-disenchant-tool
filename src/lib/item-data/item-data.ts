@@ -5,6 +5,10 @@ import { after } from "next/server";
 
 import { emitWideEvent, normalizeError } from "@/lib/axiom/server";
 import { Item as DustItem, getDustData } from "@/lib/dust";
+import {
+  getItemLevelCap,
+  getItemLevelDustMultiplier,
+} from "@/lib/dust/calculation";
 import { calculateDustPerCost } from "@/lib/efficiency";
 import { League } from "@/lib/leagues";
 import {
@@ -35,6 +39,7 @@ export type Item = {
   icon: string;
   shouldCatalyst: boolean;
   qualityType: "q0" | "q20";
+  itemLevelCap: number;
 };
 
 export type ItemDataStatus = {
@@ -187,6 +192,7 @@ const buildItemDataResult = (
       catalyst: shouldCatalyst,
       qualityType,
       chaosCost,
+      itemLevelCap,
     } = calculateDustEfficiency(priceItem, dustItem, catalystPrice);
 
     merged.push({
@@ -208,6 +214,7 @@ const buildItemDataResult = (
       icon: priceItem.icon,
       shouldCatalyst,
       qualityType,
+      itemLevelCap,
     });
   }
 
@@ -378,52 +385,62 @@ function calculateDustEfficiency(
   catalyst: boolean;
   qualityType: "q0" | "q20";
   chaosCost: number;
+  itemLevelCap: number;
 } {
+  const itemLevelCap = getItemLevelCap(dustItem);
+  const dustMultiplier = getItemLevelDustMultiplier(itemLevelCap);
+  const dustAtCap = Math.round(dustItem.dustValIlvl84 * dustMultiplier);
+  const dustAtCapQ20 = Math.round(dustItem.dustValIlvl84Q20 * dustMultiplier);
+
   if (isNonQualityItem(priceItem)) {
     // Items that cannot have quality (quivers and specific items)
     return {
-      dustValue: dustItem.dustValIlvl84,
-      dustPerChaos: dustItem.dustValIlvl84 / priceItem.chaos,
+      dustValue: dustAtCap,
+      dustPerChaos: dustAtCap / priceItem.chaos,
       catalyst: false,
       qualityType: "q0",
       chaosCost: priceItem.chaos,
+      itemLevelCap,
     };
   }
 
   if (priceItem.type !== "UniqueAccessory") {
     // Weapon or Armor, always cheap to quality up
     return {
-      dustValue: dustItem.dustValIlvl84Q20,
-      dustPerChaos: dustItem.dustValIlvl84Q20 / priceItem.chaos,
+      dustValue: dustAtCapQ20,
+      dustPerChaos: dustAtCapQ20 / priceItem.chaos,
       catalyst: false,
       qualityType: "q20",
       chaosCost: priceItem.chaos,
+      itemLevelCap,
     };
   }
 
   const costToAddQuality = catalystPrice * 20; // 20 catalysts
-  const defaultDustPerChaos = dustItem.dustValIlvl84 / priceItem.chaos;
+  const defaultDustPerChaos = dustAtCap / priceItem.chaos;
   const catalystedDustPerChaos =
-    dustItem.dustValIlvl84Q20 / (priceItem.chaos + costToAddQuality);
+    dustAtCapQ20 / (priceItem.chaos + costToAddQuality);
 
   if (catalystedDustPerChaos > defaultDustPerChaos) {
     // Quality up is worth it
     return {
-      dustValue: dustItem.dustValIlvl84Q20,
+      dustValue: dustAtCapQ20,
       dustPerChaos: catalystedDustPerChaos,
       catalyst: true,
       qualityType: "q20",
       chaosCost: priceItem.chaos + costToAddQuality,
+      itemLevelCap,
     };
   }
 
   // Quality up is not worth it
   return {
-    dustValue: dustItem.dustValIlvl84,
+    dustValue: dustAtCap,
     dustPerChaos: defaultDustPerChaos,
     catalyst: false,
     qualityType: "q0",
     chaosCost: priceItem.chaos,
+    itemLevelCap,
   };
 }
 
@@ -450,8 +467,12 @@ function calculateLowStockThreshold(items: Item[]) {
 }
 
 export const getItems = async (league: League) => {
-  return unstable_cache(async () => uncached__getItems(league), [league], {
-    tags: [`items-${league}`],
-    revalidate: 3600, // 1 hour
-  })();
+  return unstable_cache(
+    async () => uncached__getItems(league),
+    [league, "item-level-cap-v1"],
+    {
+      tags: [`items-${league}`],
+      revalidate: 3600, // 1 hour
+    },
+  )();
 };
