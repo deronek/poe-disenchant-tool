@@ -35,6 +35,7 @@ import {
   advancedSettingsDeepEqual,
   DEFAULT_ADVANCED_SETTINGS,
 } from "@/lib/advanced-settings";
+import { getItemLevelDustMultiplier } from "@/lib/dust/calculation";
 import {
   LISTING_TIME_LABELS,
   ListingTimeFilterSchema,
@@ -144,16 +145,11 @@ export function AdvancedSettingsPanel({
     [onSettingsChange],
   );
 
-  const dustValueLoss = React.useMemo(() => {
-    return (
-      (MIN_ITEM_LEVEL_RANGE.max -
-        Math.min(
-          Math.max(settings.minItemLevel, MIN_ITEM_LEVEL_RANGE.min),
-          MIN_ITEM_LEVEL_RANGE.max,
-        )) *
-      5
-    );
-  }, [settings.minItemLevel]);
+  const dustValueLoss = React.useMemo(
+    () =>
+      Math.round((1 - getItemLevelDustMultiplier(settings.minItemLevel)) * 100),
+    [settings.minItemLevel],
+  );
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -217,17 +213,21 @@ export function AdvancedSettingsPanel({
               </div>
               <div className="text-muted-foreground space-y-1 text-xs">
                 <p>
-                  Used as the minimum item level for trade searches when the
-                  item can reach it. Items with a lower cap show an ilvl badge
-                  on their trade search.
+                  Search will only include items with{" "}
+                  {dustValueLoss === 0 ? (
+                    <span className="font-bold">no </span>
+                  ) : (
+                    <span className="font-bold tabular-nums">
+                      up to {dustValueLoss}%{" "}
+                    </span>
+                  )}
+                  dust value loss.
                 </p>
-                {dustValueLoss > 0 && (
-                  <p>
-                    Listings can have up to {dustValueLoss}% less Dust Value
-                    than shown at the current minimum. Efficiency is calculated
-                    from that lower Dust Value.
-                  </p>
-                )}
+                <p>
+                  Items with a lower cap use it for dust calculations and to
+                  lower higher search minimums. They show an ilvl badge on their
+                  trade search.
+                </p>
               </div>
             </div>
 

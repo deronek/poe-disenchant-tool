@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { DUST_ITEM_LEVEL_RANGE } from "./calculation";
+
 export const ItemSchema = z.strictObject({
   name: z.string().trim().min(1),
   baseType: z.string().trim().min(1),
@@ -7,7 +9,11 @@ export const ItemSchema = z.strictObject({
   dustValIlvl84Q20: z.number().positive(),
   goldCost: z.number().positive(),
   slots: z.int().positive(),
-  itemLevelCap: z.int().min(65).max(84).optional(),
+  itemLevelCap: z
+    .int()
+    .min(DUST_ITEM_LEVEL_RANGE.min)
+    .max(DUST_ITEM_LEVEL_RANGE.max)
+    .optional(),
 });
 
 export const ItemDataSchema = z.array(ItemSchema);

@@ -38,9 +38,9 @@ import {
 } from "@/components/ui/tooltip";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
+import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/dust/calculation";
 import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
 import { rangeFilterFn } from "@/lib/filters";
-import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/item-level";
 import { useRowSelected } from "@/lib/use-row-selected";
 import { cn } from "@/lib/utils";
 

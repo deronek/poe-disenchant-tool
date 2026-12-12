@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import {
   DEFAULT_ITEM_LEVEL_CAP,
   getItemLevelDustMultiplier,
-} from "@/lib/item-level";
+} from "@/lib/dust/calculation";
 
 export function ItemLevelInfo({ itemLevelCap }: { itemLevelCap: number }) {
   const { settings } = useAdvancedSettings();

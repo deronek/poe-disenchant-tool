@@ -1,3 +1,32 @@
+export const DUST_ITEM_LEVEL_RANGE = { min: 65, max: 84 } as const;
+export const DEFAULT_ITEM_LEVEL_CAP = DUST_ITEM_LEVEL_RANGE.max;
+
+const ITEM_LEVEL_FACTOR_RANGE =
+  DUST_ITEM_LEVEL_RANGE.max - DUST_ITEM_LEVEL_RANGE.min + 1;
+const BASE_DUST_MULTIPLIER = 125;
+
+const getItemLevelFactor = (itemLevel: number): number => {
+  const clampedItemLevel = Math.min(
+    Math.max(itemLevel, DUST_ITEM_LEVEL_RANGE.min),
+    DUST_ITEM_LEVEL_RANGE.max,
+  );
+  return (
+    ITEM_LEVEL_FACTOR_RANGE - (DUST_ITEM_LEVEL_RANGE.max - clampedItemLevel)
+  );
+};
+
+const getGlobalMultiplier = (
+  itemLevel: number,
+  factorsMultiplier: number,
+): number =>
+  BASE_DUST_MULTIPLIER * getItemLevelFactor(itemLevel) * factorsMultiplier;
+
+export const getItemLevelCap = (item: { itemLevelCap?: number }): number =>
+  item.itemLevelCap ?? DEFAULT_ITEM_LEVEL_CAP;
+
+export const getItemLevelDustMultiplier = (itemLevel: number): number =>
+  getItemLevelFactor(itemLevel) / ITEM_LEVEL_FACTOR_RANGE;
+
 /**
  * Calculates the final Thaumaturgic Dust value for Kingsmarch disenchanting,
  * assuming no influence or corruption is present.
@@ -18,7 +47,6 @@ export const calculateDustValue = (
   if (!Number.isFinite(ilvl) || ilvl <= 0) throw new Error("ilvl is invalid");
   if (!Number.isFinite(quality) || quality < 0)
     throw new Error("quality is invalid");
-  const clampedIlvl = Math.min(Math.max(ilvl, 65), 84);
 
   // === 1. Compute additive bonuses ===
   let increaseByFactors = 0;
@@ -30,7 +58,7 @@ export const calculateDustValue = (
   const factorsMultiplier = (increaseByFactors + 100) / 100;
 
   // === 3. Apply formula with ilvl and multiplier ===
-  const globalMultiplier = 125 * (20 - (84 - clampedIlvl)) * factorsMultiplier;
+  const globalMultiplier = getGlobalMultiplier(ilvl, factorsMultiplier);
 
   // === 4. Compute final dust value ===
   const finalDust = Math.round(baseDust * globalMultiplier);
@@ -65,7 +93,6 @@ export const calculateDustValueFull = (
     throw new Error("influenceCount is invalid");
   if (!Number.isFinite(corruptionImplicitCount) || corruptionImplicitCount < 0)
     throw new Error("corruptionImplicitCount is invalid");
-  const clampedIlvl = Math.min(Math.max(ilvl, 65), 84);
 
   // === 1. Compute additive bonuses ===
   let increaseByFactors = 0;
@@ -83,7 +110,7 @@ export const calculateDustValueFull = (
   const factorsMultiplier = (increaseByFactors + 100) / 100;
 
   // === 3. Apply formula with ilvl and multiplier ===
-  const globalMultiplier = 125 * (20 - (84 - clampedIlvl)) * factorsMultiplier;
+  const globalMultiplier = getGlobalMultiplier(ilvl, factorsMultiplier);
 
   // === 4. Compute final dust value ===
   const finalDust = Math.round(baseDust * globalMultiplier);
@@ -118,14 +145,12 @@ export const calculateBaseDustRange = (
   influenceCount: number = 0,
   corruptionImplicitCount: number = 0,
 ) => {
-  const clampedIlvl = Math.min(Math.max(ilvl, 65), 84);
-
   const increaseByFactors =
     quality * 2 + influenceCount * 50 + corruptionImplicitCount * 50;
 
   const factorsMultiplier = (increaseByFactors + 100) / 100;
 
-  const globalMultiplier = 125 * (20 - (84 - clampedIlvl)) * factorsMultiplier;
+  const globalMultiplier = getGlobalMultiplier(ilvl, factorsMultiplier);
 
   return {
     minBaseDust: (finalDust - 0.5) / globalMultiplier,

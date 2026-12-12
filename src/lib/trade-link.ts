@@ -1,6 +1,5 @@
 import type { ListingTimeFilter } from "./filters/listing-time-filter";
 import type { OnlineStatus } from "./filters/online-status";
-import { DEFAULT_ITEM_LEVEL_CAP } from "./item-level";
 import { getLeagueApiName, League } from "./leagues";
 
 export interface TradeLinkSettings {
@@ -52,7 +51,7 @@ export const createTradeLink = (
   name: string,
   league: League,
   settings: TradeLinkSettings,
-  itemLevelCap: number = DEFAULT_ITEM_LEVEL_CAP,
+  itemLevelCap: number,
 ) => {
   const { onlineStatus, listingTimeFilter, minItemLevel, includeCorrupted } =
     settings;

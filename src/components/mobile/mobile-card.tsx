@@ -34,8 +34,8 @@ import {
 } from "@/components/ui/popover";
 import { useTradeLink } from "@/components/use-trade-link";
 import { COLUMN_IDS } from "@/lib/column-ids";
+import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/dust/calculation";
 import { getEfficiencyColumnHeaderName } from "@/lib/efficiency";
-import { DEFAULT_ITEM_LEVEL_CAP } from "@/lib/item-level";
 import { useRowSelected } from "@/lib/use-row-selected";
 
 // Compact number formatter for mobile cards

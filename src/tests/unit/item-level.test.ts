@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { getDustData } from "@/lib/dust";
-import { getItemLevelCap, getItemLevelDustMultiplier } from "@/lib/item-level";
+import {
+  getItemLevelCap,
+  getItemLevelDustMultiplier,
+} from "@/lib/dust/calculation";
 
 function getCapForName(name: string): number {
   const item = getDustData().find((item) => item.name === name);

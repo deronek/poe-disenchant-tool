@@ -39,7 +39,7 @@ describe("trade link item level caps", () => {
   });
 
   it("uses the user minimum for an uncapped item", () => {
-    const link = createTradeLink("Headhunter", "covens", settings);
+    const link = createTradeLink("Headhunter", "covens", settings, 84);
 
     expect(getPayload(link).query.filters.misc_filters.filters.ilvl.min).toBe(
       84,
