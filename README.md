@@ -23,12 +23,12 @@ Path of Exile tool for calculating unique item disenchanting efficiency across m
 - Gold Fee estimates for async trades
 - Catalyst recommendations for jewellery based on catalyst market prices
 - Configurable Efficiency metric (see [Efficiency](#efficiency))
-- Trade search links that honor adjustable settings (see [Trade settings](#trade-settings))
+- Trade search links that honor adjustable settings (see [Trade Settings](#trade-settings))
 - Marks, filters, and user settings persist between sessions
 
 ### Dust Value
 
-Dust values come from community-sourced mappings based on ilvl 84 data.
+Dust values come from community-sourced mappings based on ilvl 84 data. Items with a lower item level cap use that cap instead, with the corresponding dust multiplier.
 
 - Weapons and armour use q20 values.
   - Items that cannot have quality use q0 values instead.
@@ -54,11 +54,11 @@ The Efficiency column ranks items using one of three selectable modes:
 
 In Total Cost mode each row shows a breakdown of the Total Cost, including the Catalyst Cost for jewellery with a Catalyst Recommendation.
 
-### Trade settings
+### Trade Settings
 
 Trade search links honor these settings:
 
-- Minimum Item Level, from 65 to 84. Defaults to 84 because dust values assume level 84 items, anything lower yields less dust than the listed value
+- Minimum Item Level, from 65 to 84. Defaults to 84. Lower-level items yield less dust than shown. Items with a lower cap use that cap for dust calculations and for trade searches when the selected minimum is higher
 - Include Corrupted Items, enabled by default
 - Online Status, matching the options available on the trade site
 - Listing Time, from Up to an hour ago to Up to a week ago

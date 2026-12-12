@@ -72,7 +72,9 @@ export function DustInfo() {
         </div>
 
         <p className="text-muted-foreground text-xs leading-relaxed">
-          Use <strong>Trade</strong> settings to apply item level filters.
+          Use Trade Settings to apply item level filters. Lower-level items
+          yield less dust than shown. Capped items show an ilvl badge with
+          details about their Dust Value and trade search.
         </p>
       </div>
     </div>

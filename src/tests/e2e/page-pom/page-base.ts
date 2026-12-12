@@ -28,6 +28,21 @@ const COMPACT_SUFFIX_MULTIPLIERS: Record<string, number> = {
   B: 1_000_000_000,
 };
 
+async function scrollPageToControl(locator: Locator): Promise<void> {
+  const scrollDistance = await locator.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    if (bounds.top < 0) return bounds.top - 16;
+    if (bounds.bottom > window.innerHeight) {
+      return bounds.bottom - window.innerHeight + 16;
+    }
+    return 0;
+  });
+  if (scrollDistance !== 0) {
+    await locator.page().mouse.wheel(0, scrollDistance);
+  }
+  await expect(locator).toBeInViewport();
+}
+
 export class SettingsPanel {
   constructor(
     private readonly trigger: Locator,
@@ -45,6 +60,7 @@ export class SettingsPanel {
   }
 
   async close(): Promise<void> {
+    await scrollPageToControl(this.closeButton);
     await this.closeButton.click();
     await expect(this.popover).not.toBeVisible();
   }
@@ -950,7 +966,7 @@ export abstract class PoEDisenchantPageBase {
   }
 
   async resetAdvancedSettings(): Promise<void> {
-    await this.advancedSettingsResetButton.scrollIntoViewIfNeeded();
+    await scrollPageToControl(this.advancedSettingsResetButton);
     await this.advancedSettingsResetButton.click();
   }
 

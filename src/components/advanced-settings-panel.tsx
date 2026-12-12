@@ -35,6 +35,7 @@ import {
   advancedSettingsDeepEqual,
   DEFAULT_ADVANCED_SETTINGS,
 } from "@/lib/advanced-settings";
+import { getItemLevelDustMultiplier } from "@/lib/dust/calculation";
 import {
   LISTING_TIME_LABELS,
   ListingTimeFilterSchema,
@@ -144,16 +145,11 @@ export function AdvancedSettingsPanel({
     [onSettingsChange],
   );
 
-  const dustValueLoss = React.useMemo(() => {
-    return (
-      (MIN_ITEM_LEVEL_RANGE.max -
-        Math.min(
-          Math.max(settings.minItemLevel, MIN_ITEM_LEVEL_RANGE.min),
-          MIN_ITEM_LEVEL_RANGE.max,
-        )) *
-      5
-    );
-  }, [settings.minItemLevel]);
+  const dustValueLoss = React.useMemo(
+    () =>
+      Math.round((1 - getItemLevelDustMultiplier(settings.minItemLevel)) * 100),
+    [settings.minItemLevel],
+  );
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -171,7 +167,7 @@ export function AdvancedSettingsPanel({
               <h4 className="font-semibold">Trade Settings</h4>
             </div>
             <p className="text-muted-foreground text-sm">
-              Configure trade search filters for Path of Exile trade website.
+              Configure trade search filters for the Path of Exile trade site.
               Saved locally.
             </p>
           </div>
@@ -216,15 +212,17 @@ export function AdvancedSettingsPanel({
                 </span>
               </div>
               <div className="text-muted-foreground text-xs">
-                Search will only include items with{" "}
-                {dustValueLoss === 0 ? (
-                  <span className="font-bold">no </span>
-                ) : (
-                  <span className="font-bold tabular-nums">
-                    up to {dustValueLoss}%{" "}
-                  </span>
-                )}
-                dust value loss.
+                <p>
+                  The selected minimum allows{" "}
+                  {dustValueLoss === 0 ? (
+                    <span className="font-bold">no </span>
+                  ) : (
+                    <span className="font-bold tabular-nums">
+                      up to {dustValueLoss}%{" "}
+                    </span>
+                  )}
+                  dust value loss. Item level caps can lower the search minimum.
+                </p>
               </div>
             </div>
 

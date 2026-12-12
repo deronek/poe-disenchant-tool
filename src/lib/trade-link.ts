@@ -51,6 +51,7 @@ export const createTradeLink = (
   name: string,
   league: League,
   settings: TradeLinkSettings,
+  itemLevelCap: number,
 ) => {
   const { onlineStatus, listingTimeFilter, minItemLevel, includeCorrupted } =
     settings;
@@ -80,7 +81,7 @@ export const createTradeLink = (
         misc_filters: {
           filters: {
             ilvl: {
-              min: minItemLevel,
+              min: Math.min(minItemLevel, itemLevelCap),
             },
             ...(includeCorrupted === false && {
               corrupted: {

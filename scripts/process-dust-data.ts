@@ -8,6 +8,7 @@ import prettier from "prettier";
 import { z } from "zod";
 
 import { calculateDustValueFull, Item } from "@/lib/dust";
+import { DUST_ITEM_LEVEL_RANGE } from "@/lib/dust/calculation";
 import { calculateGoldCost } from "@/lib/gold";
 import { ITEMS_TO_IGNORE } from "@/lib/item-data/ignore-list";
 import data from "../data/dust/poe-dust-original.js";
@@ -25,6 +26,11 @@ const InputItemSchema = z.strictObject({
   slots: z.int().positive(),
   link: z.url().optional(),
   influenceCount: z.int().min(0).optional().default(0),
+  itemLevelCap: z
+    .int()
+    .min(DUST_ITEM_LEVEL_RANGE.min)
+    .max(DUST_ITEM_LEVEL_RANGE.max)
+    .optional(),
 });
 const InputItemDataSchema = z.array(InputItemSchema);
 type InputItem = z.infer<typeof InputItemSchema>;
@@ -166,6 +172,7 @@ async function main() {
         dustValIlvl84Q20,
         goldCost,
         slots: item.slots,
+        itemLevelCap: item.itemLevelCap,
       };
       return outputItem;
     });

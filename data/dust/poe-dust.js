@@ -1278,6 +1278,7 @@ const data = [
     dustValIlvl84Q20: 100590,
     goldCost: 9060,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Atziri's Reflection",
@@ -1366,6 +1367,7 @@ const data = [
     dustValIlvl84Q20: 81795,
     goldCost: 8260,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Death Rush",
@@ -1430,6 +1432,7 @@ const data = [
     dustValIlvl84Q20: 72660,
     goldCost: 7840,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Impresence",
@@ -1598,6 +1601,7 @@ const data = [
     dustValIlvl84Q20: 62685,
     goldCost: 7320,
     slots: 1,
+    itemLevelCap: 83,
   },
   {
     name: "Maligaro's Virtuosity",
@@ -1678,6 +1682,7 @@ const data = [
     dustValIlvl84Q20: 60550,
     goldCost: 7220,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Auxium",
@@ -1742,6 +1747,7 @@ const data = [
     dustValIlvl84Q20: 58800,
     goldCost: 7120,
     slots: 4,
+    itemLevelCap: 80,
   },
   {
     name: "The Burden of Truth",
@@ -2766,6 +2772,7 @@ const data = [
     dustValIlvl84Q20: 37870,
     goldCost: 5840,
     slots: 6,
+    itemLevelCap: 83,
   },
   {
     name: "Xoph's Inception",
@@ -3510,6 +3517,7 @@ const data = [
     dustValIlvl84Q20: 28910,
     goldCost: 5180,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Bound Fate",
@@ -3806,6 +3814,7 @@ const data = [
     dustValIlvl84Q20: 25690,
     goldCost: 4900,
     slots: 1,
+    itemLevelCap: 83,
   },
   {
     name: "Triumvirate Authority",
@@ -4630,6 +4639,7 @@ const data = [
     dustValIlvl84Q20: 19180,
     goldCost: 4300,
     slots: 4,
+    itemLevelCap: 83,
   },
   {
     name: "Voll's Protector",
@@ -4838,6 +4848,7 @@ const data = [
     dustValIlvl84Q20: 18095,
     goldCost: 4180,
     slots: 6,
+    itemLevelCap: 83,
   },
   {
     name: "Tanu Ahi",
@@ -5054,6 +5065,7 @@ const data = [
     dustValIlvl84Q20: 16485,
     goldCost: 4019,
     slots: 8,
+    itemLevelCap: 83,
   },
   {
     name: "Bisco's Collar",
@@ -6150,6 +6162,7 @@ const data = [
     dustValIlvl84Q20: 9135,
     goldCost: 3080,
     slots: 2,
+    itemLevelCap: 83,
   },
   {
     name: "Reaper's Pursuit",
@@ -6702,6 +6715,7 @@ const data = [
     dustValIlvl84Q20: 7210,
     goldCost: 2760,
     slots: 2,
+    itemLevelCap: 82,
   },
   {
     name: "Carnage Heart",
@@ -7942,6 +7956,7 @@ const data = [
     dustValIlvl84Q20: 3605,
     goldCost: 2020,
     slots: 6,
+    itemLevelCap: 80,
   },
   {
     name: "Redbeak",
@@ -8814,6 +8829,7 @@ const data = [
     dustValIlvl84Q20: 430290,
     goldCost: 17440,
     slots: 6,
+    itemLevelCap: 83,
   },
   {
     name: "Zana's Ingenuity",
