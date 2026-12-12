@@ -211,9 +211,9 @@ export function AdvancedSettingsPanel({
                   {MIN_ITEM_LEVEL_RANGE.max}
                 </span>
               </div>
-              <div className="text-muted-foreground space-y-1 text-xs">
+              <div className="text-muted-foreground text-xs">
                 <p>
-                  Search will only include items with{" "}
+                  The selected minimum allows{" "}
                   {dustValueLoss === 0 ? (
                     <span className="font-bold">no </span>
                   ) : (
@@ -221,12 +221,8 @@ export function AdvancedSettingsPanel({
                       up to {dustValueLoss}%{" "}
                     </span>
                   )}
-                  dust value loss.
-                </p>
-                <p>
-                  Items with a lower cap use it for dust calculations and to
-                  lower higher search minimums. They show an ilvl badge on their
-                  trade search.
+                  dust value loss, and item level caps can lower the search
+                  minimum.
                 </p>
               </div>
             </div>
