@@ -37,7 +37,7 @@ test("shows the item level cap and a working trade search", async ({
   await expect(popover).toContainText("Minimum Lowered");
   await expect(popover).toContainText("Lower-level items yield less dust.");
   await expect(popover).toContainText(
-    "Trade Settings use a Minimum Item Level of ilvl 84, above this item's cap of ilvl 83. Searches use ilvl 83+ instead.",
+    "Minimum Item Level in Trade Settings is ilvl 84. This item lowers it to ilvl 83.",
   );
 
   const cardBox = await poePage.mobileCard("Death's Door").boundingBox();
@@ -77,7 +77,7 @@ test("keeps a lower user minimum unchanged for capped items", async ({
   const popover = await poePage.openCardInfoPopover("Death's Door", badgeName);
   await expect(popover).toContainText("Minimum Unchanged");
   await expect(popover).toContainText(
-    "Trade Settings use a Minimum Item Level of ilvl 70, at or below this item's cap of ilvl 83. Searches use ilvl 70+.",
+    "Minimum Item Level in Trade Settings is ilvl 70. This item's ilvl 83 cap leaves it unchanged.",
   );
 });
 
