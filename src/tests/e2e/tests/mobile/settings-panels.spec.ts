@@ -85,13 +85,14 @@ test.describe("Advanced Settings Panel", () => {
   });
 
   test("should scroll the page instead of the panel", async ({ poePage }) => {
+    const viewport = { ...poePage.page.viewportSize()!, height: 600 };
+    await poePage.page.setViewportSize(viewport);
     await poePage.openAdvancedSettings();
     await poePage.setMinItemLevel(70);
 
     const box = await poePage.advancedSettingsPopover.boundingBox();
     expect(box).not.toBeNull();
 
-    const viewport = poePage.page.viewportSize()!;
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.y).toBeGreaterThanOrEqual(0);
     // Allow subpixel rounding from the mobile viewport scale.
