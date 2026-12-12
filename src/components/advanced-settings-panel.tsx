@@ -221,8 +221,7 @@ export function AdvancedSettingsPanel({
                       up to {dustValueLoss}%{" "}
                     </span>
                   )}
-                  dust value loss, and item level caps can lower the search
-                  minimum.
+                  dust value loss. Item level caps can lower the search minimum.
                 </p>
               </div>
             </div>
