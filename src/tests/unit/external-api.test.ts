@@ -216,6 +216,7 @@ describe("external API error handling", () => {
     const { getPriceData } = await import("@/lib/prices/prices");
 
     await expect(getPriceData("standard")).resolves.toMatchObject({
+      status: "complete",
       items: expect.any(Array),
       error: null,
       context: {

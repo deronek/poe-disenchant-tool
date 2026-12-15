@@ -312,8 +312,9 @@ const uncached__getItems = async (
     if (priceResult.status === "rejected") {
       errors.push(priceResult.reason);
     } else if (
-      priceResult.value.error &&
-      (priceResult.value.items.length === 0 || !isUnavailablePrerenderAllowed)
+      priceResult.value.status !== "complete" &&
+      (priceResult.value.status === "unavailable" ||
+        !isUnavailablePrerenderAllowed)
     ) {
       errors.push(priceResult.value.error);
     }
@@ -329,16 +330,12 @@ const uncached__getItems = async (
     }
 
     const priceData = priceResult.value;
-    if (priceData.items.length === 0) {
-      if (isUnavailablePrerenderAllowed) {
-        const error = createItemDataFetchError(errors);
-        finish({ error });
-        return null;
-      }
+    if (priceData.status !== "complete" && !isUnavailablePrerenderAllowed) {
       throw priceData.error;
     }
-    if (priceData.error && !isUnavailablePrerenderAllowed) {
-      throw priceData.error;
+    if (priceData.status === "unavailable") {
+      finish({ error: priceData.error });
+      return null;
     }
 
     buildResult = buildItemDataResult(priceData, currencyResult.value.data);

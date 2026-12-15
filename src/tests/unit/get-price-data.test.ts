@@ -73,6 +73,7 @@ describe("price data error handling", () => {
     const { getPriceData } = await loadPrices();
 
     await expect(getPriceData("standard")).resolves.toMatchObject({
+      status: "unavailable",
       items: [],
       error: {
         name: "ExternalApiError",
@@ -113,6 +114,7 @@ describe("price data error handling", () => {
     const { getPriceData } = await loadPrices();
 
     await expect(getPriceData("standard")).resolves.toMatchObject({
+      status: "unavailable",
       items: [],
       error: {
         name: "ExternalApiError",
@@ -140,6 +142,7 @@ describe("price data error handling", () => {
     const { getPriceData } = await loadPrices();
 
     await expect(getPriceData("standard")).resolves.toMatchObject({
+      status: "partial",
       items: expect.arrayContaining([
         expect.objectContaining({ name: "UniqueWeapon Item" }),
         expect.objectContaining({ name: "UniqueAccessory Item" }),

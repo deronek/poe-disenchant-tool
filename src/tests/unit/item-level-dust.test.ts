@@ -44,6 +44,7 @@ vi.mock("@/lib/dust", () => ({
 }));
 vi.mock("@/lib/prices", () => ({
   getPriceData: vi.fn().mockResolvedValue({
+    status: "complete",
     error: null,
     items: [
       {

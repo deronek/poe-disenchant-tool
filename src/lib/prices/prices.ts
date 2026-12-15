@@ -55,6 +55,7 @@ export type InternalItem = {
 };
 
 export type Item = Omit<InternalItem, "detailsId">;
+type NonEmptyItems = [Item, ...Item[]];
 
 const toInternalItem = (
   type: AllowedUnique,
@@ -103,11 +104,25 @@ export type PriceFetchContext = {
   item_count: number;
 };
 
-export type PriceDataResult = {
-  items: Item[];
-  context: PriceFetchContext;
-  error: ExternalApiError | null;
-};
+export type PriceDataResult =
+  | {
+      status: "complete";
+      items: NonEmptyItems;
+      context: PriceFetchContext;
+      error: null;
+    }
+  | {
+      status: "partial";
+      items: NonEmptyItems;
+      context: PriceFetchContext;
+      error: ExternalApiError;
+    }
+  | {
+      status: "unavailable";
+      items: [];
+      context: PriceFetchContext;
+      error: ExternalApiError;
+    };
 
 type PriceTypeData = {
   items: InternalItem[];
@@ -473,7 +488,10 @@ const toPublicItems = (items: InternalItem[]): Item[] => {
   );
 };
 
+const hasItems = (items: Item[]): items is NonEmptyItems => items.length > 0;
+
 const createPriceDataResult = (
+  league: League,
   results: readonly PriceTypeResult[],
 ): PriceDataResult => {
   const combinedItems = results.flatMap((result) => result.data.items);
@@ -483,11 +501,25 @@ const createPriceDataResult = (
   const error =
     failedResult?.error ?? results.find((result) => result.error)?.error;
 
-  if (items.length === 0) {
-    return { items, context, error: error! };
+  if (!hasItems(items)) {
+    return {
+      status: "unavailable",
+      items: [],
+      context,
+      error:
+        error ??
+        createPriceFetchError({
+          league,
+          resource: "all-types",
+          kind: "empty-data",
+          message: `Price fetch completed with zero items for ${getLeagueApiName(league)}`,
+        }),
+    };
   }
 
-  return { items, context, error: error ?? null };
+  return error
+    ? { status: "partial", items, context, error }
+    : { status: "complete", items, context, error: null };
 };
 
 /**
@@ -655,5 +687,5 @@ export const getPriceData = async (
         : getProductionDataForType(type, league, leagueApiName),
     ),
   );
-  return createPriceDataResult(results);
+  return createPriceDataResult(league, results);
 };

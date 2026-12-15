@@ -46,6 +46,10 @@ vi.mock("@/lib/dust", () => ({
 }));
 
 type PriceItem = PriceDataResult["items"][number];
+type AvailablePriceItems = Extract<
+  PriceDataResult,
+  { status: "complete" }
+>["items"];
 type PriceFetchContext = PriceDataResult["context"];
 
 const makePriceItem = (
@@ -102,24 +106,37 @@ const makePriceDataResult = ({
   context = {},
   error,
 }: {
-  items?: PriceItem[];
+  items?: AvailablePriceItems;
   context?: Partial<PriceFetchContext>;
   error?: PriceDataResult["error"];
 } = {}): PriceDataResult => {
-  if (items.length === 0 && !error) {
-    throw new Error("Unavailable price data requires an error");
-  }
+  const resultContext = makePriceFetchContext({
+    line_counts_by_resource: { UniqueWeapon: items.length },
+    item_count: items.length,
+    ...context,
+  });
 
-  return {
-    items,
-    context: makePriceFetchContext({
-      line_counts_by_resource: { UniqueWeapon: items.length },
-      item_count: items.length,
-      ...context,
-    }),
-    error: error ?? null,
-  };
+  return error
+    ? { status: "partial", items, context: resultContext, error }
+    : { status: "complete", items, context: resultContext, error: null };
 };
+
+const makeUnavailablePriceDataResult = ({
+  context = {},
+  error = makePriceError(),
+}: {
+  context?: Partial<PriceFetchContext>;
+  error?: ExternalApiError;
+} = {}): PriceDataResult => ({
+  status: "unavailable",
+  items: [],
+  context: makePriceFetchContext({
+    line_counts_by_resource: { UniqueWeapon: 0 },
+    item_count: 0,
+    ...context,
+  }),
+  error,
+});
 
 const makeCurrencyDataResult = ({
   data = {},
@@ -269,9 +286,10 @@ describe("item data wide event logging", () => {
     async ({ emergency }) => {
       if (emergency) allowEmergencyPrerender();
       const priceData = makePriceDataResult({
-        items: ["Missing Dust Item", "Curio of Consumption"].map((name) =>
-          makePriceItem(name),
-        ),
+        items: [
+          makePriceItem("Missing Dust Item"),
+          makePriceItem("Curio of Consumption"),
+        ],
       });
       const getItems = await loadGetItems({ price: priceData });
       const result = await getItems("standard").catch(
@@ -512,8 +530,7 @@ describe("item data wide event logging", () => {
       vi.stubEnv("NEXT_PHASE", phase);
       vi.stubEnv("ALLOW_UNAVAILABLE_PRERENDER", "1");
       const priceError = makePriceError();
-      const priceData = makePriceDataResult({
-        items: [],
+      const priceData = makeUnavailablePriceDataResult({
         error: priceError,
         context: {
           types_completed: [],
@@ -560,8 +577,7 @@ describe("item data wide event logging", () => {
   it("preserves AggregateError for price and unexpected currency failures", async () => {
     allowEmergencyPrerender();
     const priceError = makePriceError({ kind: "network" });
-    const priceData = makePriceDataResult({
-      items: [],
+    const priceData = makeUnavailablePriceDataResult({
       error: priceError,
       context: {
         types_completed: [],
