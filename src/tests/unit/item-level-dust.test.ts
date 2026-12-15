@@ -44,6 +44,7 @@ vi.mock("@/lib/dust", () => ({
 }));
 vi.mock("@/lib/prices", () => ({
   getPriceData: vi.fn().mockResolvedValue({
+    error: null,
     items: [
       {
         type: "UniqueArmour",
@@ -73,7 +74,7 @@ vi.mock("@/lib/prices", () => ({
         itemType: "Sword",
       },
     ],
-    context: {},
+    context: { resources_failed: [], invalid_line_count: 0 },
   }),
   getCurrencyData: vi.fn().mockResolvedValue({
     data: {
@@ -91,7 +92,7 @@ beforeEach(() => {
 describe("dust values at item level caps", () => {
   it("scales dust and keeps quality selection consistent", async () => {
     const { getItems } = await import("@/lib/item-data/item-data");
-    const result = await getItems("standard");
+    const result = (await getItems("standard"))!;
     const items = new Map(result.items.map((item) => [item.name, item]));
 
     expect(items.get("Waxen Soul")).toMatchObject({

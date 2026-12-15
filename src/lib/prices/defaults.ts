@@ -1,0 +1,1 @@
+export const DEFAULT_CATALYST_PRICE = 1;

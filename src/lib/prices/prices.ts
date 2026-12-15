@@ -5,14 +5,13 @@ import path from "path";
 import { z } from "zod";
 
 import type { AllowedUnique } from "./allowed-types";
-import type { ApiResult } from "./external-api";
+import type { ExternalApiError, ExternalApiErrorContext } from "./external-api";
 import { getLeagueApiName, League } from "../leagues";
-import { isBuildTime, isDevelopment } from "../utils-server";
+import { isDevelopment } from "../utils-server";
 import { allowedUniqueTypes } from "./allowed-types";
 import {
   createExternalApiError,
-  ExternalApiError,
-  getApiResultStatusCode,
+  fetchExternalApiJson,
   toExternalApiErrorContext,
 } from "./external-api";
 import { USER_AGENT } from "./utils";
@@ -38,12 +37,7 @@ const LineSchema = z.object({
 type PriceLine = z.infer<typeof LineSchema> & { itemType: string };
 
 const ItemOverviewResponseSchema = z.object({
-  lines: z.optional(
-    z.array(LineSchema).transform((items): PriceLine[] =>
-      // Filter out items with no itemType
-      items.filter((item): item is PriceLine => item.itemType !== undefined),
-    ),
-  ),
+  lines: z.optional(z.array(z.unknown())),
 });
 
 type ItemOverviewResponse = z.infer<typeof ItemOverviewResponseSchema>;
@@ -77,38 +71,69 @@ const toInternalItem = (
   itemType: line.itemType,
 });
 
+type PriceLineIssue = Pick<z.core.$ZodIssue, "code" | "path" | "message">;
+
+const DIAGNOSTIC_SAMPLE_LIMIT = 10;
+
 export type PriceFetchContext = {
   source: "poe.ninja";
   types_requested: AllowedUnique[];
   types_completed: AllowedUnique[];
   resources_failed: AllowedUnique[];
   line_counts_by_resource: Partial<Record<AllowedUnique, number>>;
+  invalid_line_count: number;
+  invalid_line_counts_by_resource: Partial<Record<AllowedUnique, number>>;
+  invalid_line_samples: Array<{
+    resource: AllowedUnique;
+    line_index: number;
+    issues: PriceLineIssue[];
+  }>;
+  missing_item_type_count: number;
+  missing_item_type_counts_by_resource: Partial<Record<AllowedUnique, number>>;
+  missing_item_type_items: Array<{
+    resource: AllowedUnique;
+    line_index: number;
+    name: string;
+    details_id: string;
+    base_type: string;
+  }>;
   status_codes_by_resource: Partial<Record<AllowedUnique, number>>;
-  errors_by_resource: Partial<
-    Record<AllowedUnique, ReturnType<typeof toExternalApiErrorContext>>
-  >;
+  errors_by_resource: Partial<Record<AllowedUnique, ExternalApiErrorContext>>;
+  attempt_counts_by_resource: Partial<Record<AllowedUnique, number>>;
   item_count: number;
-  used_build_fallback: boolean;
 };
 
 export type PriceDataResult = {
   items: Item[];
   context: PriceFetchContext;
+  error: ExternalApiError | null;
 };
 
-type PriceFetchOutcome =
-  | {
-      type: AllowedUnique;
-      ok: true;
-      lineCount: number;
-      statusCode?: number;
-    }
-  | {
-      type: AllowedUnique;
-      ok: false;
-      error: ExternalApiError;
-      statusCode?: number;
-    };
+type PriceTypeData = {
+  items: InternalItem[];
+  diagnostics: {
+    invalidLineCount: number;
+    invalidLineSamples: Array<{
+      lineIndex: number;
+      issues: PriceLineIssue[];
+    }>;
+    missingItemTypeCount: number;
+    missingItemTypeItems: Array<{
+      lineIndex: number;
+      name: string;
+      detailsId: string;
+      baseType: string;
+    }>;
+  };
+};
+
+type PriceTypeResult = {
+  type: AllowedUnique;
+  data: PriceTypeData;
+  error?: ExternalApiError;
+  statusCode?: number;
+  attemptCount: number;
+};
 
 // Parse dev data globally in development only
 const devDataCache = {} as Record<AllowedUnique, ItemOverviewResponse>;
@@ -173,189 +198,263 @@ const createPriceFetchError = ({
   });
 };
 
+const parsePriceLines = (
+  type: AllowedUnique,
+  lines: unknown[],
+): PriceTypeData => {
+  const items: InternalItem[] = [];
+  const invalidLineSamples: PriceTypeData["diagnostics"]["invalidLineSamples"] =
+    [];
+  const missingItemTypeItems: PriceTypeData["diagnostics"]["missingItemTypeItems"] =
+    [];
+  let invalidLineCount = 0;
+  let missingItemTypeCount = 0;
+
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+    const payload = lines[lineIndex];
+    const parsedLine = LineSchema.safeParse(payload);
+
+    if (!parsedLine.success) {
+      invalidLineCount += 1;
+      if (invalidLineSamples.length < DIAGNOSTIC_SAMPLE_LIMIT) {
+        invalidLineSamples.push({
+          lineIndex,
+          issues: parsedLine.error.issues.map(({ code, path, message }) => ({
+            code,
+            path,
+            message,
+          })),
+        });
+      }
+      continue;
+    }
+
+    const line = parsedLine.data;
+    if (line.itemType === undefined) {
+      missingItemTypeCount += 1;
+      if (missingItemTypeItems.length < DIAGNOSTIC_SAMPLE_LIMIT) {
+        missingItemTypeItems.push({
+          lineIndex,
+          name: line.name,
+          detailsId: line.detailsId,
+          baseType: line.baseType,
+        });
+      }
+      continue;
+    }
+
+    items.push(toInternalItem(type, { ...line, itemType: line.itemType }));
+  }
+
+  return {
+    items,
+    diagnostics: {
+      invalidLineCount,
+      invalidLineSamples,
+      missingItemTypeCount,
+      missingItemTypeItems,
+    },
+  };
+};
+
+const FETCH_ATTEMPTS = 2;
+
+const toParsedPriceTypeResult = ({
+  type,
+  league,
+  data,
+  statusCode,
+  attemptCount,
+}: {
+  type: AllowedUnique;
+  league: League;
+  data: PriceTypeData;
+  statusCode?: number;
+  attemptCount: number;
+}): PriceTypeResult => {
+  const { invalidLineCount } = data.diagnostics;
+  let error: ExternalApiError | undefined;
+
+  if (invalidLineCount > 0) {
+    error = createPriceFetchError({
+      league,
+      resource: type,
+      kind: "schema",
+      status: statusCode,
+      message: `Skipped ${invalidLineCount} invalid ${type} price lines for ${getLeagueApiName(league)}`,
+    });
+  }
+
+  if (data.items.length === 0) {
+    error ??= createPriceFetchError({
+      league,
+      resource: type,
+      kind: "empty-data",
+      status: statusCode,
+      message: `No usable ${type} price lines returned for ${getLeagueApiName(league)}`,
+    });
+  }
+
+  return { type, data, error, statusCode, attemptCount };
+};
+
 const getProductionDataForType = async (
   type: AllowedUnique,
   league: League,
   leagueApiName: string,
-): Promise<ApiResult<InternalItem[]>> => {
+): Promise<PriceTypeResult> => {
   const url = `https://poe.ninja/poe1/api/economy/stash/current/item/overview?type=${encodeURIComponent(type)}&league=${encodeURIComponent(leagueApiName)}`;
-  try {
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": USER_AGENT,
-      },
-    });
-    if (!response.ok) {
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "http",
-          status: response.status,
-          message: `Failed to fetch ${type} prices for ${leagueApiName}: ${response.status} ${response.statusText}`,
-        }),
-      };
-    }
+  const result = await fetchExternalApiJson(url, {
+    schema: ItemOverviewResponseSchema,
+    headers: {
+      "User-Agent": USER_AGENT,
+    },
+    attempts: FETCH_ATTEMPTS,
+    source: "prices",
+    league,
+    resource: type,
+    name: `${type} prices`,
+  });
+  const { attemptCount } = result;
 
-    let json: unknown;
-
-    try {
-      json = await response.json();
-    } catch (error) {
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "schema",
-          status: response.status,
-          message: `Malformed JSON for ${type} prices payload for ${leagueApiName}`,
-          cause: error,
-        }),
-      };
-    }
-    const data = ItemOverviewResponseSchema.safeParse(json);
-
-    if (!data.success) {
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "schema",
-          status: response.status,
-          message: `Invalid ${type} prices payload for ${leagueApiName}`,
-          cause: data.error,
-        }),
-      };
-    }
-
-    if (!data.data.lines) {
-      return {
-        ok: false,
-        error: createPriceFetchError({
-          league,
-          resource: type,
-          kind: "empty-data",
-          status: response.status,
-          message: `No ${type} price lines returned for ${leagueApiName}`,
-        }),
-      };
-    }
-
-    const items: InternalItem[] = data.data.lines.map((line) =>
-      toInternalItem(type, line),
-    );
-
+  if (!result.ok) {
     return {
-      ok: true,
-      data: items,
-      statusCode: response.status,
+      type,
+      data: parsePriceLines(type, []),
+      error: result.error,
+      attemptCount,
     };
-  } catch (error) {
+  }
+
+  if (!result.data.lines) {
     return {
-      ok: false,
+      type,
+      data: parsePriceLines(type, []),
       error: createPriceFetchError({
         league,
         resource: type,
-        kind: "network",
-        message: `Failed to fetch ${type} prices for ${leagueApiName}`,
-        cause: error,
+        kind: "empty-data",
+        status: result.statusCode,
+        message: `No ${type} price lines returned for ${leagueApiName}`,
       }),
+      attemptCount,
     };
   }
+
+  return toParsedPriceTypeResult({
+    type,
+    league,
+    data: parsePriceLines(type, result.data.lines),
+    statusCode: result.statusCode,
+    attemptCount,
+  });
 };
 
 const getDevDataForType = async (
   type: AllowedUnique,
-): Promise<InternalItem[]> => {
+  league: League,
+): Promise<PriceTypeResult> => {
   const data = await getDevData(type);
   if (!data.lines) {
     console.warn(`No dev data returned for ${type}`);
-    return [];
   }
 
-  return data.lines.map((line) => toInternalItem(type, line));
-};
-
-const toPriceFetchOutcome = (
-  result: ApiResult<InternalItem[]>,
-  type: AllowedUnique,
-): PriceFetchOutcome => {
-  const statusCode = getApiResultStatusCode(result);
-
-  if (!result.ok) {
-    // Per-type failures always resolve as { ok: false } so the aggregate
-    // caller is the only place that decides whether to continue (build) or
-    // throw (runtime). We still preserve every failure in the final context.
-    return { type, ok: false, error: result.error, statusCode };
-  }
-
-  return { type, ok: true, lineCount: result.data.length, statusCode };
+  return toParsedPriceTypeResult({
+    type,
+    league,
+    data: parsePriceLines(type, data.lines ?? []),
+    attemptCount: 0,
+  });
 };
 
 const buildPriceFetchContext = ({
-  outcomes,
+  results,
   itemCount,
-  usedBuildFallback = false,
 }: {
-  outcomes: readonly PriceFetchOutcome[];
+  results: readonly PriceTypeResult[];
   itemCount: number;
-  usedBuildFallback?: boolean;
 }): PriceFetchContext => {
   const typesCompleted: AllowedUnique[] = [];
   const resourcesFailed: AllowedUnique[] = [];
   const lineCountsByResource: PriceFetchContext["line_counts_by_resource"] = {};
+  const invalidLineCountsByResource: PriceFetchContext["invalid_line_counts_by_resource"] =
+    {};
+  const invalidLineSamples: PriceFetchContext["invalid_line_samples"] = [];
+  const missingItemTypeCountsByResource: PriceFetchContext["missing_item_type_counts_by_resource"] =
+    {};
+  const missingItemTypeItems: PriceFetchContext["missing_item_type_items"] = [];
   const statusCodesByResource: PriceFetchContext["status_codes_by_resource"] =
     {};
   const errorsByResource: PriceFetchContext["errors_by_resource"] = {};
+  const attemptCountsByResource: PriceFetchContext["attempt_counts_by_resource"] =
+    {};
+  let invalidLineCount = 0;
+  let missingItemTypeCount = 0;
 
-  for (const outcome of outcomes) {
-    if (outcome.ok) {
-      typesCompleted.push(outcome.type);
-      lineCountsByResource[outcome.type] = outcome.lineCount;
+  for (const result of results) {
+    const type = result.type;
+    const diagnostics = result.data.diagnostics;
+    const lineCount = result.data.items.length;
+    const statusCode = result.statusCode ?? result.error?.status;
+
+    lineCountsByResource[type] = lineCount;
+    attemptCountsByResource[type] = result.attemptCount;
+    if (lineCount > 0) {
+      typesCompleted.push(type);
     } else {
-      resourcesFailed.push(outcome.type);
-      lineCountsByResource[outcome.type] = 0;
-      errorsByResource[outcome.type] = toExternalApiErrorContext(outcome.error);
+      resourcesFailed.push(type);
+    }
+    if (result.error) {
+      errorsByResource[type] = toExternalApiErrorContext(result.error);
+    }
+    if (statusCode != null) {
+      statusCodesByResource[type] = statusCode;
     }
 
-    if (outcome.statusCode != null) {
-      statusCodesByResource[outcome.type] = outcome.statusCode;
+    invalidLineCount += diagnostics.invalidLineCount;
+    missingItemTypeCount += diagnostics.missingItemTypeCount;
+    if (diagnostics.invalidLineCount > 0) {
+      invalidLineCountsByResource[type] = diagnostics.invalidLineCount;
+    }
+    if (diagnostics.missingItemTypeCount > 0) {
+      missingItemTypeCountsByResource[type] = diagnostics.missingItemTypeCount;
+    }
+    for (const sample of diagnostics.invalidLineSamples) {
+      invalidLineSamples.push({
+        resource: type,
+        line_index: sample.lineIndex,
+        issues: sample.issues,
+      });
+    }
+    for (const item of diagnostics.missingItemTypeItems) {
+      missingItemTypeItems.push({
+        resource: type,
+        line_index: item.lineIndex,
+        name: item.name,
+        details_id: item.detailsId,
+        base_type: item.baseType,
+      });
     }
   }
 
   return {
     source: "poe.ninja",
-    types_requested: [...allowedUniqueTypes],
+    types_requested: results.map((result) => result.type),
     types_completed: typesCompleted,
     resources_failed: resourcesFailed,
     line_counts_by_resource: lineCountsByResource,
+    invalid_line_count: invalidLineCount,
+    invalid_line_counts_by_resource: invalidLineCountsByResource,
+    invalid_line_samples: invalidLineSamples,
+    missing_item_type_count: missingItemTypeCount,
+    missing_item_type_counts_by_resource: missingItemTypeCountsByResource,
+    missing_item_type_items: missingItemTypeItems,
     status_codes_by_resource: statusCodesByResource,
     errors_by_resource: errorsByResource,
+    attempt_counts_by_resource: attemptCountsByResource,
     item_count: itemCount,
-    used_build_fallback: usedBuildFallback,
   };
 };
-
-const withAggregatePriceContext = (
-  error: ExternalApiError,
-  context: PriceFetchContext,
-) =>
-  new ExternalApiError({
-    source: error.source,
-    league: error.league,
-    resource: error.resource,
-    kind: error.kind,
-    status: error.status,
-    message: error.message,
-    cause: error.cause,
-    context: {
-      ...(error.context ?? {}),
-      prices: context,
-    },
-  });
 
 const toPublicItems = (items: InternalItem[]): Item[] => {
   const cheapestVariants = dedupeCheapestVariants(items);
@@ -374,27 +473,21 @@ const toPublicItems = (items: InternalItem[]): Item[] => {
   );
 };
 
-const getDevelopmentPriceData = async (): Promise<PriceDataResult> => {
-  const allTypes = allowedUniqueTypes as readonly AllowedUnique[];
-  const allItems = await Promise.all(
-    allTypes.map((type) => getDevDataForType(type)),
-  );
+const createPriceDataResult = (
+  results: readonly PriceTypeResult[],
+): PriceDataResult => {
+  const combinedItems = results.flatMap((result) => result.data.items);
+  const items = toPublicItems(combinedItems);
+  const context = buildPriceFetchContext({ results, itemCount: items.length });
+  const failedResult = results.find((result) => result.data.items.length === 0);
+  const error =
+    failedResult?.error ?? results.find((result) => result.error)?.error;
 
-  const combinedItems = allItems.flat();
-  const publicItems = toPublicItems(combinedItems);
-  const context = buildPriceFetchContext({
-    outcomes: allTypes.map((type, index) => ({
-      type,
-      ok: true,
-      lineCount: allItems[index].length,
-    })),
-    itemCount: publicItems.length,
-  });
+  if (items.length === 0) {
+    return { items, context, error: error! };
+  }
 
-  return {
-    items: publicItems,
-    context,
-  };
+  return { items, context, error: error ?? null };
 };
 
 /**
@@ -551,74 +644,16 @@ export const dedupeCheapestVariants = (
   return result;
 };
 
-const uncached__getPriceData = async (
+export const getPriceData = async (
   league: League,
 ): Promise<PriceDataResult> => {
-  if (isDevelopment) {
-    return getDevelopmentPriceData();
-  }
-
   const leagueApiName = getLeagueApiName(league);
-  const allTypes = allowedUniqueTypes as readonly AllowedUnique[];
-  const allItems = await Promise.all(
-    allTypes.map((type) =>
-      getProductionDataForType(type, league, leagueApiName),
+  const results = await Promise.all(
+    allowedUniqueTypes.map((type) =>
+      isDevelopment
+        ? getDevDataForType(type, league)
+        : getProductionDataForType(type, league, leagueApiName),
     ),
   );
-
-  const failures = allItems.filter(
-    (result): result is Extract<ApiResult<InternalItem[]>, { ok: false }> =>
-      !result.ok,
-  );
-
-  const combinedItems = allItems.flatMap((result) =>
-    result.ok ? result.data : [],
-  );
-
-  const publicItems = toPublicItems(combinedItems);
-  const context = buildPriceFetchContext({
-    outcomes: allItems.map((result, index) =>
-      toPriceFetchOutcome(result, allTypes[index]),
-    ),
-    itemCount: publicItems.length,
-    // `used_build_fallback` marks the fully empty build-time fallback case.
-    // Partial build-time degradation is still intentional and is represented by
-    // `resources_failed` plus the per-resource status/error maps in `context`.
-    usedBuildFallback: isBuildTime && combinedItems.length === 0,
-  });
-
-  if (!isBuildTime && failures.length > 0) {
-    // Build-time prerendering intentionally keeps any successful upstream
-    // resources so page generation is never blocked on partial poe.ninja
-    // availability.
-    //
-    // Runtime refreshes are stricter: any missing price resource fails the
-    // refresh so Next keeps serving the last good cached/prerendered page
-    // instead of overwriting it with partial data. We still attach the full
-    // aggregate failure context for logging and inspection.
-    throw withAggregatePriceContext(failures[0].error, context);
-  }
-
-  // The fully empty build-time fallback is also intentional so deployment and
-  // prerender can complete even when the third-party API is completely down.
-  // Runtime refreshes must fail closed here for the same reason as partial
-  // failures above: never replace an existing cached page with no data.
-  if (!isBuildTime && combinedItems.length === 0) {
-    throw withAggregatePriceContext(
-      createPriceFetchError({
-        league,
-        resource: "all-types",
-        kind: "empty-data",
-        message: `Price fetch completed with zero items for ${leagueApiName}`,
-      }),
-      context,
-    );
-  }
-
-  return {
-    items: publicItems,
-    context,
-  };
+  return createPriceDataResult(results);
 };
-
-export const getPriceData = uncached__getPriceData;
