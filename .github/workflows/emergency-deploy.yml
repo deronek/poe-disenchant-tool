@@ -26,28 +26,35 @@ jobs:
     timeout-minutes: 60
 
     steps:
+      - name: Validate commit SHA
+        id: commit
+        env:
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+        run: |
+          COMMIT_SHA="${COMMIT_SHA,,}"
+          if [[ ! "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Enter the full 40-character commit SHA."
+            exit 1
+          fi
+          echo "sha=${COMMIT_SHA}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout requested commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.commit_sha }}
+          ref: ${{ steps.commit.outputs.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Validate commit
         env:
-          COMMIT_SHA: ${{ inputs.commit_sha }}
+          COMMIT_SHA: ${{ steps.commit.outputs.sha }}
         run: |
-          COMMIT_SHA="${COMMIT_SHA,,}"
-          if [[ ! "$COMMIT_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
-            echo "Enter the full 40-character commit SHA."
-            exit 1
-          fi
           if [[ "$(git rev-parse HEAD)" != "$COMMIT_SHA" ]]; then
             echo "Checked-out commit does not match the requested SHA."
             exit 1
           fi
-          if ! git merge-base --is-ancestor "$COMMIT_SHA" origin/main; then
-            echo "The requested commit is not reachable from main."
+          if [[ "$(git rev-parse origin/main)" != "$COMMIT_SHA" ]]; then
+            echo "main no longer points to the requested commit. Do not stage an older build."
             exit 1
           fi
 
@@ -62,7 +69,7 @@ jobs:
       - name: Deploy to Vercel
         env:
           ALLOW_UNAVAILABLE_PRERENDER: ${{ inputs.allow_unavailable_prerender && '1' || '0' }}
-          COMMIT_SHA: ${{ inputs.commit_sha }}
+          COMMIT_SHA: ${{ steps.commit.outputs.sha }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [[ -z "$VERCEL_TOKEN" ]]; then
@@ -70,7 +77,6 @@ jobs:
             exit 1
           fi
 
-          COMMIT_SHA="${COMMIT_SHA,,}"
           deploy_args=(
             deploy
             --prod
@@ -82,6 +88,12 @@ jobs:
           )
 
           deployment_url="$(pnpm dlx vercel@68.2.0 "${deploy_args[@]}")"
+
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if [[ "$(git rev-parse origin/main)" != "$COMMIT_SHA" ]]; then
+            echo "main advanced while the deployment was building. Do not promote this staged build."
+            exit 1
+          fi
 
           echo "Deployment URL: $deployment_url"
           {

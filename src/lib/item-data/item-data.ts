@@ -295,15 +295,17 @@ const uncached__getItems = async (
   const finish = (payload: {
     buildResult?: ItemDataBuildResult;
     error?: unknown;
-  }) =>
+  }) => {
+    const durationMs = Date.now() - startedAt;
     after(() =>
       emitItemDataFetchEventSafely({
         league,
-        durationMs: Date.now() - startedAt,
+        durationMs,
         fetchContext,
         ...payload,
       }),
     );
+  };
   let buildResult: ItemDataBuildResult | undefined;
 
   try {
@@ -467,6 +469,8 @@ function calculateLowStockThreshold(items: Item[]) {
 
 export const getItems = async (league: League) => {
   // Fulfilled currency fallbacks are cached with item data for up to one hour.
+  // Separate mode keys keep emergency partial or unavailable results out of
+  // normal runtime caches and prevent reuse in the other direction.
   return unstable_cache(
     async () => uncached__getItems(league),
     [

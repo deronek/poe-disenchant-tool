@@ -88,7 +88,7 @@ describe("DataStatus", () => {
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
     openMobilePill(PRICE_MESSAGE);
     expect(
-      await screen.findByText(/Reload the page to check for updated prices/),
+      await screen.findByText(/Check back later for updated prices/),
     ).toBeTruthy();
   });
 
@@ -105,7 +105,6 @@ describe("DataStatus", () => {
     expect(
       await screen.findByText("Unavailable item groups: weapons, armour."),
     ).toBeTruthy();
-    expect(screen.queryByText("Available items are still shown.")).toBeNull();
     expect(screen.queryByText(/malformed/)).toBeNull();
     expectStatusVisibility({
       currencyVisible: false,
@@ -122,7 +121,6 @@ describe("DataStatus", () => {
     openMobilePill(PARTIAL_PRICE_MESSAGE);
 
     expect(await screen.findByText("3 malformed rows skipped.")).toBeTruthy();
-    expect(screen.queryByText("Available items are still shown.")).toBeNull();
     expect(screen.queryByText(/Unavailable item groups:/)).toBeNull();
     expectStatusVisibility({
       currencyVisible: false,

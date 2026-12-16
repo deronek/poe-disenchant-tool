@@ -8,6 +8,7 @@ import { getLeagueApiName, League } from "../leagues";
 import { isDevelopment } from "../utils-server";
 import {
   ExternalApiError,
+  FETCH_ATTEMPTS,
   fetchExternalApiJson,
   toExternalApiErrorContext,
 } from "./external-api";
@@ -81,6 +82,7 @@ const fetchCurrencyData = async (league: League) => {
     headers: {
       "User-Agent": USER_AGENT,
     },
+    attempts: FETCH_ATTEMPTS,
     source: "currency",
     league,
     resource: "Currency",

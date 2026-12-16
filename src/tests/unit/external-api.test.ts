@@ -27,10 +27,15 @@ const options = {
   name: "test data",
 } as const;
 
-const jsonResponse = (payload: unknown, status = 200) => ({
+const jsonResponse = (
+  payload: unknown,
+  status = 200,
+  headers?: HeadersInit,
+) => ({
   ok: status >= 200 && status < 300,
   status,
   statusText: status === 200 ? "OK" : "Request failed",
+  headers: new Headers(headers),
   json: vi.fn().mockResolvedValue(payload),
 });
 
@@ -75,6 +80,53 @@ describe("fetchExternalApiJson", () => {
     for (const call of fetch.mock.calls) {
       expect(call[1].signal).toBeInstanceOf(AbortSignal);
     }
+  });
+
+  it.each([
+    { header: "2", expectedDelay: 2_000 },
+    { header: "60", expectedDelay: 5_000 },
+  ])(
+    "honors capped Retry-After delay $header for 429 responses",
+    async ({ header, expectedDelay }) => {
+      const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse({}, 429, { "Retry-After": header }))
+        .mockResolvedValueOnce(jsonResponse({ value: 42 }));
+      vi.stubGlobal("fetch", fetch);
+      vi.useFakeTimers();
+
+      const promise = fetchExternalApiJson("https://example.com", options);
+      await vi.advanceTimersByTimeAsync(expectedDelay - 1);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+
+      await expect(promise).resolves.toMatchObject({
+        ok: true,
+        attemptCount: 2,
+      });
+      expect(fetch).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("honors an HTTP-date Retry-After header", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({}, 429, {
+          "Retry-After": "Thu, 01 Jan 2026 00:00:02 GMT",
+        }),
+      )
+      .mockResolvedValueOnce(jsonResponse({ value: 42 }));
+    vi.stubGlobal("fetch", fetch);
+
+    const promise = fetchExternalApiJson("https://example.com", options);
+    await vi.advanceTimersByTimeAsync(1_999);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(promise).resolves.toMatchObject({ ok: true, attemptCount: 2 });
   });
 
   it("stops after the configured attempts and cancels unread bodies", async () => {
@@ -247,8 +299,11 @@ describe("external API error handling", () => {
     const { getCurrencyData } = await loadCurrency(
       vi.fn().mockRejectedValue(new Error("network down")),
     );
+    vi.useFakeTimers();
 
-    const { data, context } = await getCurrencyData("standard");
+    const promise = getCurrencyData("standard");
+    await vi.runAllTimersAsync();
+    const { data, context } = await promise;
 
     expect(data.catalyst).toBeNull();
     expect(data.divineRate).toBeNull();
@@ -256,17 +311,20 @@ describe("external API error handling", () => {
     expect(context.status_code).toBeUndefined();
   });
 
-  it("times out without retrying and returns fallback data", async () => {
+  it("retries a currency timeout before returning fallback data", async () => {
     const fetch = vi
       .fn()
       .mockRejectedValue(
         new DOMException("The operation timed out", "TimeoutError"),
       );
     const { getCurrencyData } = await loadCurrency(fetch);
+    vi.useFakeTimers();
 
-    const { data, context } = await getCurrencyData("standard");
+    const promise = getCurrencyData("standard");
+    await vi.runAllTimersAsync();
+    const { data, context } = await promise;
 
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch).toHaveBeenCalledTimes(2);
     expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
     expect(data).toEqual({ catalyst: null, divineRate: null });
     expect(context).toMatchObject({
@@ -306,6 +364,7 @@ describe("external API error handling", () => {
     const fetch = vi
       .fn()
       .mockRejectedValueOnce(new Error("network down"))
+      .mockRejectedValueOnce(new Error("network down"))
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
@@ -323,8 +382,11 @@ describe("external API error handling", () => {
       return value;
     });
     const { getCurrencyData } = await loadCurrency(fetch);
+    vi.useFakeTimers();
 
-    await expect(getCurrencyData("standard")).resolves.toMatchObject({
+    const fallback = getCurrencyData("standard");
+    await vi.runAllTimersAsync();
+    await expect(fallback).resolves.toMatchObject({
       data: { catalyst: null, divineRate: null },
       context: { fetch_failed: true },
     });
@@ -337,7 +399,7 @@ describe("external API error handling", () => {
       context: { fetch_failed: false },
     });
     await expect(getCurrencyData("standard")).resolves.toEqual(recovered);
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(3);
     expect(unstableCacheMock).toHaveBeenCalledWith(
       expect.any(Function),
       ["standard", "currency-v2"],

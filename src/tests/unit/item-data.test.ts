@@ -1,6 +1,7 @@
 import type { CurrencyDataResult } from "@/lib/prices/currency";
 import type { ExternalApiErrorParams } from "@/lib/prices/external-api";
 import type { PriceDataResult } from "@/lib/prices/prices";
+import { after } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ExternalApiError } from "@/lib/prices/external-api";
@@ -14,13 +15,13 @@ vi.mock("next/cache", () => ({
   unstable_cache: unstableCacheMock,
 }));
 vi.mock("next/server", () => ({
-  after: (task: Promise<unknown> | (() => unknown)) => {
+  after: vi.fn((task: Promise<unknown> | (() => unknown)) => {
     if (typeof task === "function") {
       return task();
     }
 
     return task;
-  },
+  }),
 }));
 
 const emitWideEvent = vi.fn().mockResolvedValue(undefined);
@@ -199,6 +200,7 @@ const allowEmergencyPrerender = () => {
 };
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.clearAllMocks();
   vi.unstubAllGlobals();
@@ -210,6 +212,29 @@ beforeEach(() => {
 });
 
 describe("item data wide event logging", () => {
+  it("captures duration before a deferred after callback runs", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(1_000);
+    let afterCallback: (() => unknown) | undefined;
+    vi.mocked(after).mockImplementationOnce((task) => {
+      if (typeof task === "function") afterCallback = task;
+    });
+    const getItems = await loadGetItems();
+
+    const promise = getItems("standard");
+    vi.setSystemTime(2_000);
+    await promise;
+
+    expect(emitWideEvent).not.toHaveBeenCalled();
+    expect(afterCallback).toBeDefined();
+    vi.setSystemTime(6_000);
+    await afterCallback!();
+
+    expect(emitWideEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ duration_ms: 1_000 }),
+    );
+  });
+
   it("keeps successful item data responses when telemetry emission fails", async () => {
     emitWideEvent.mockRejectedValueOnce(new Error("telemetry down"));
     const consoleError = vi

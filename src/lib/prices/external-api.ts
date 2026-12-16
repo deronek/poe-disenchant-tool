@@ -65,8 +65,11 @@ type ApiFailure = {
 
 type ApiResult<T> = ApiSuccess<T> | ApiFailure;
 
+export const FETCH_ATTEMPTS = 2;
+
 const FETCH_TIMEOUT_MS = 10_000;
 const FETCH_RETRY_DELAY_MS = 250;
+const FETCH_RETRY_MAX_DELAY_MS = 5_000;
 
 type FetchExternalApiJsonOptions<T> = {
   schema: ZodType<T>;
@@ -84,6 +87,28 @@ const discardResponseBody = async (response: Response) => {
   } catch {
     // Preserve the original HTTP or network failure.
   }
+};
+
+const getRetryDelayMs = (response?: Response) => {
+  if (response?.status !== 429) {
+    return FETCH_RETRY_DELAY_MS;
+  }
+
+  const retryAfter = response.headers.get("Retry-After")?.trim();
+  if (!retryAfter) {
+    return FETCH_RETRY_DELAY_MS;
+  }
+
+  if (/^\d+$/.test(retryAfter)) {
+    return Math.min(Number(retryAfter) * 1000, FETCH_RETRY_MAX_DELAY_MS);
+  }
+
+  const retryAt = Date.parse(retryAfter);
+  if (Number.isNaN(retryAt)) {
+    return FETCH_RETRY_DELAY_MS;
+  }
+
+  return Math.min(Math.max(retryAt - Date.now(), 0), FETCH_RETRY_MAX_DELAY_MS);
 };
 
 export const fetchExternalApiJson = async <T>(
@@ -114,8 +139,10 @@ export const fetchExternalApiJson = async <T>(
       status,
       cause,
     });
-  const waitForRetry = () =>
-    new Promise<void>((resolve) => setTimeout(resolve, FETCH_RETRY_DELAY_MS));
+  const waitForRetry = (response?: Response) =>
+    new Promise<void>((resolve) =>
+      setTimeout(resolve, getRetryDelayMs(response)),
+    );
 
   for (let attempt = 1; ; attempt += 1) {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
@@ -135,7 +162,7 @@ export const fetchExternalApiJson = async <T>(
         await discardResponseBody(response);
 
         if (shouldRetry) {
-          await waitForRetry();
+          await waitForRetry(response);
           continue;
         }
 

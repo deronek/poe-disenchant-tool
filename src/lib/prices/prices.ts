@@ -11,6 +11,7 @@ import { isDevelopment } from "../utils-server";
 import { allowedUniqueTypes } from "./allowed-types";
 import {
   createExternalApiError,
+  FETCH_ATTEMPTS,
   fetchExternalApiJson,
   toExternalApiErrorContext,
 } from "./external-api";
@@ -271,8 +272,6 @@ const parsePriceLines = (
     },
   };
 };
-
-const FETCH_ATTEMPTS = 2;
 
 const toParsedPriceTypeResult = ({
   type,
