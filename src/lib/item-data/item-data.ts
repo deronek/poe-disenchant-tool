@@ -310,31 +310,32 @@ const uncached__getItems = async (
 
   try {
     // Only emergency builds may use partial price data or render a full outage.
-    const errors: unknown[] = [];
-    if (priceResult.status === "rejected") {
-      errors.push(priceResult.reason);
-    } else if (
+    const strictPriceError =
+      priceResult.status === "fulfilled" &&
       priceResult.value.status !== "complete" &&
-      (priceResult.value.status === "unavailable" ||
-        !isUnavailablePrerenderAllowed)
-    ) {
-      errors.push(priceResult.value.error);
-    }
-    if (currencyResult.status === "rejected") {
-      errors.push(currencyResult.reason);
-    }
+      !isUnavailablePrerenderAllowed
+        ? priceResult.value.error
+        : undefined;
 
     if (
       priceResult.status === "rejected" ||
+      strictPriceError ||
       currencyResult.status === "rejected"
     ) {
+      const errors: unknown[] = [];
+      if (priceResult.status === "rejected") {
+        errors.push(priceResult.reason);
+      } else if (strictPriceError) {
+        errors.push(strictPriceError);
+      }
+      if (currencyResult.status === "rejected") {
+        errors.push(currencyResult.reason);
+      }
+
       throw createItemDataFetchError(errors);
     }
 
     const priceData = priceResult.value;
-    if (priceData.status !== "complete" && !isUnavailablePrerenderAllowed) {
-      throw priceData.error;
-    }
     if (priceData.status === "unavailable") {
       finish({ error: priceData.error });
       return null;

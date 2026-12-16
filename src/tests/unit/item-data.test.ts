@@ -599,45 +599,75 @@ describe("item data wide event logging", () => {
     },
   );
 
-  it("preserves AggregateError for price and unexpected currency failures", async () => {
-    allowEmergencyPrerender();
-    const priceError = makePriceError({ kind: "network" });
-    const priceData = makeUnavailablePriceDataResult({
-      error: priceError,
-      context: {
-        types_completed: [],
-        resources_failed: ["UniqueWeapon"],
-        line_counts_by_resource: { UniqueWeapon: 0 },
-        item_count: 0,
-      },
-    });
-    const currencyError = new Error("unexpected currency failure");
-    const getItems = await loadGetItems({
-      price: priceData,
-      currency: currencyError,
-    });
+  it.each([{ status: "partial" }, { status: "unavailable" }] as const)(
+    "throws only the currency rejection with $status emergency price data",
+    async ({ status }) => {
+      allowEmergencyPrerender();
+      const priceError = makePriceError({ kind: "network" });
+      const priceData =
+        status === "partial"
+          ? makePriceDataResult({ error: priceError })
+          : makeUnavailablePriceDataResult({ error: priceError });
+      const currencyError = new Error("unexpected currency failure");
+      const getItems = await loadGetItems({
+        price: priceData,
+        currency: currencyError,
+      });
 
-    const error = await getItems("standard").catch((error: unknown) => error);
-
-    expect(error).toBeInstanceOf(AggregateError);
-    expect(error).toMatchObject({
-      message: "Item data fetch failed",
-      errors: [priceError, currencyError],
-    });
-    expect(emitWideEvent).toHaveBeenCalledTimes(1);
-    expect(emitWideEvent).toHaveBeenCalledWith(
-      expect.objectContaining({
-        event_name: "item_data_fetch",
-        outcome: "error",
-        prices: priceData.context,
-        error: expect.objectContaining({
-          name: "AggregateError",
-          message: "Item data fetch failed",
+      await expect(getItems("standard")).rejects.toBe(currencyError);
+      expect(emitWideEvent).toHaveBeenCalledTimes(1);
+      expect(emitWideEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event_name: "item_data_fetch",
+          outcome: "error",
+          prices: priceData.context,
+          error: expect.objectContaining({
+            name: "Error",
+            message: "unexpected currency failure",
+          }),
         }),
-      }),
-    );
-    expect(emitWideEvent.mock.calls[0][0]).not.toHaveProperty("currency");
-  });
+      );
+      expect(emitWideEvent.mock.calls[0][0]).not.toHaveProperty("currency");
+    },
+  );
+
+  it.each([{ status: "partial" }, { status: "unavailable" }] as const)(
+    "preserves AggregateError for $status price and unexpected currency failures in strict mode",
+    async ({ status }) => {
+      vi.stubEnv("NEXT_PHASE", "phase-production-build");
+      const priceError = makePriceError({ kind: "network" });
+      const priceData =
+        status === "partial"
+          ? makePriceDataResult({ error: priceError })
+          : makeUnavailablePriceDataResult({ error: priceError });
+      const currencyError = new Error("unexpected currency failure");
+      const getItems = await loadGetItems({
+        price: priceData,
+        currency: currencyError,
+      });
+
+      const error = await getItems("standard").catch((error: unknown) => error);
+
+      expect(error).toBeInstanceOf(AggregateError);
+      expect(error).toMatchObject({
+        message: "Item data fetch failed",
+        errors: [priceError, currencyError],
+      });
+      expect(emitWideEvent).toHaveBeenCalledTimes(1);
+      expect(emitWideEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event_name: "item_data_fetch",
+          outcome: "error",
+          prices: priceData.context,
+          error: expect.objectContaining({
+            name: "AggregateError",
+            message: "Item data fetch failed",
+          }),
+        }),
+      );
+      expect(emitWideEvent.mock.calls[0][0]).not.toHaveProperty("currency");
+    },
+  );
 });
 
 describe("item data cache keys", () => {
