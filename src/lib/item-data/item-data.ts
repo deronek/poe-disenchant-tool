@@ -10,15 +10,19 @@ import {
   getItemLevelDustMultiplier,
 } from "@/lib/dust/calculation";
 import { calculateDustPerCost } from "@/lib/efficiency";
-import { League } from "@/lib/leagues";
+import { getLeagueApiName, League } from "@/lib/leagues";
 import {
   AllowedUnique,
   getCurrencyData,
   getPriceData,
   Item as PriceItem,
 } from "@/lib/prices";
-import { ExternalApiError } from "@/lib/prices/external-api";
+import { DEFAULT_CATALYST_PRICE } from "@/lib/prices/defaults";
+import { isUnavailablePrerenderAllowed } from "@/lib/utils-server";
 import { ITEMS_TO_IGNORE, ITEMS_TO_IGNORE_QUALITY } from "./ignore-list";
+
+type PriceDataResult = Awaited<ReturnType<typeof getPriceData>>;
+type CurrencyDataResult = Awaited<ReturnType<typeof getCurrencyData>>;
 
 export type Item = {
   name: string;
@@ -43,6 +47,10 @@ export type Item = {
 };
 
 export type ItemDataStatus = {
+  prices: {
+    failedResources: AllowedUnique[];
+    invalidLineCount: number;
+  };
   currency: {
     usedDefaultCatalystPrice: boolean;
     usedDefaultDivineRate: boolean;
@@ -55,10 +63,6 @@ export type CatalystPrice = {
   details?: CatalystItem["details"];
 };
 
-type PriceDataResult = Awaited<ReturnType<typeof getPriceData>>;
-
-type CurrencyDataResult = Awaited<ReturnType<typeof getCurrencyData>>;
-
 type ItemDataResult = {
   items: Item[];
   lastUpdated: number;
@@ -69,78 +73,39 @@ type ItemDataResult = {
 };
 
 type ItemDataFetchContext = {
-  prices: PriceDataResult["context"] | Record<string, never>;
-  currency: CurrencyDataResult["context"] | Record<string, never>;
+  prices?: PriceDataResult["context"];
+  currency?: CurrencyDataResult["context"];
 };
 
-type ItemDataBuildStats = {
-  itemCount: number;
+type ItemDataJoinStats = {
   missingDustCount: number;
   missingDustExamples: string[];
   ignoredItemCount: number;
-  lowStockThreshold: number;
-  divinePriceThreshold: number | null;
-  usedDefaultCatalystPrice: boolean;
-  usedDefaultDivineRate: boolean;
 };
 
 type ItemDataBuildResult = {
   data: ItemDataResult;
-  stats: ItemDataBuildStats;
+  stats: ItemDataJoinStats;
 };
-
-const emptyFetchContext: Record<string, never> = {};
 
 const createUniqueId = (name: string, variant?: string) =>
   `${name}${variant ? `-${variant}` : ""}`;
-
-const getRejectedFetchContext = <TContext extends object>(
-  error: unknown,
-  target: "prices" | "currency",
-): TContext | Record<string, never> => {
-  if (!(error instanceof ExternalApiError)) {
-    return emptyFetchContext;
-  }
-
-  const context = error.context?.[target];
-  if (context != null && typeof context === "object") {
-    return context as TContext;
-  }
-
-  return emptyFetchContext;
-};
 
 const createItemDataFetchContext = (
   priceResult: PromiseSettledResult<PriceDataResult>,
   currencyResult: PromiseSettledResult<CurrencyDataResult>,
 ): ItemDataFetchContext => ({
-  prices:
-    priceResult.status === "fulfilled"
-      ? priceResult.value.context
-      : getRejectedFetchContext<PriceDataResult["context"]>(
-          priceResult.reason,
-          "prices",
-        ),
-  currency:
-    currencyResult.status === "fulfilled"
-      ? currencyResult.value.context
-      : getRejectedFetchContext<CurrencyDataResult["context"]>(
-          currencyResult.reason,
-          "currency",
-        ),
+  ...(priceResult.status === "fulfilled"
+    ? { prices: priceResult.value.context }
+    : {}),
+  ...(currencyResult.status === "fulfilled"
+    ? { currency: currencyResult.value.context }
+    : {}),
 });
 
-const createItemDataFetchError = (
-  priceResult: PromiseSettledResult<PriceDataResult>,
-  currencyResult: PromiseSettledResult<CurrencyDataResult>,
-): unknown => {
-  const errors = [
-    ...(priceResult.status === "rejected" ? [priceResult.reason] : []),
-    ...(currencyResult.status === "rejected" ? [currencyResult.reason] : []),
-  ];
-
+const createItemDataFetchError = (errors: unknown[]): unknown => {
   if (errors.length === 0) {
-    throw new Error("Item data fetch error requires at least one rejection");
+    throw new Error("Item data fetch error requires at least one error");
   }
 
   return errors.length === 1
@@ -149,7 +114,7 @@ const createItemDataFetchError = (
 };
 
 const buildItemDataResult = (
-  priceData: PriceDataResult["items"],
+  priceData: PriceDataResult,
   currencyData: CurrencyDataResult["data"],
 ): ItemDataBuildResult => {
   const dustData = getDustData();
@@ -158,10 +123,9 @@ const buildItemDataResult = (
   let missingDustCount = 0;
   let ignoredItemCount = 0;
 
-  // Fallback to 1c when catalyst data is unavailable.
   const catalystPrice = currencyData.catalyst
     ? currencyData.catalyst.primaryValue
-    : 1;
+    : DEFAULT_CATALYST_PRICE;
 
   // Threshold is 1 divine worth of chaos (divineRate is divines per 1 chaos).
   const divinePriceThreshold = currencyData.divineRate
@@ -171,7 +135,7 @@ const buildItemDataResult = (
   const merged: Item[] = [];
   let id = 0;
 
-  for (const priceItem of priceData) {
+  for (const priceItem of priceData.items) {
     if (ITEMS_TO_IGNORE.includes(priceItem.name)) {
       ignoredItemCount += 1;
       continue;
@@ -235,6 +199,10 @@ const buildItemDataResult = (
         details: currencyData.catalyst?.details,
       },
       dataStatus: {
+        prices: {
+          failedResources: priceData.context.resources_failed,
+          invalidLineCount: priceData.context.invalid_line_count,
+        },
         currency: {
           usedDefaultCatalystPrice,
           usedDefaultDivineRate,
@@ -242,14 +210,9 @@ const buildItemDataResult = (
       } satisfies ItemDataStatus,
     },
     stats: {
-      itemCount: merged.length,
       missingDustCount,
       missingDustExamples,
       ignoredItemCount,
-      lowStockThreshold,
-      divinePriceThreshold,
-      usedDefaultCatalystPrice,
-      usedDefaultDivineRate,
     },
   };
 };
@@ -258,42 +221,53 @@ const emitItemDataFetchEventSafely = async ({
   league,
   durationMs,
   fetchContext,
-  stats,
+  buildResult,
   error,
 }: {
   league: League;
   durationMs: number;
   fetchContext: ItemDataFetchContext;
-  stats?: ItemDataBuildStats;
+  buildResult?: ItemDataBuildResult;
   error?: unknown;
 }): Promise<void> => {
-  const outcome = error === undefined ? "success" : "error";
+  const status = buildResult?.data.dataStatus;
+  const hasDegradedFetch =
+    (status?.prices.failedResources.length ?? 0) > 0 ||
+    (status?.prices.invalidLineCount ?? 0) > 0 ||
+    status?.currency.usedDefaultCatalystPrice === true ||
+    status?.currency.usedDefaultDivineRate === true;
+  const outcome =
+    error !== undefined ? "error" : hasDegradedFetch ? "degraded" : "success";
   const event: LogRecord = {
     event_name: "item_data_fetch",
     message:
-      outcome === "success"
-        ? "Item data fetch completed"
-        : "Item data fetch failed",
+      outcome === "error"
+        ? "Item data fetch failed"
+        : outcome === "degraded"
+          ? "Item data fetch completed with errors"
+          : "Item data fetch completed",
     operation: "getItems",
     league,
     outcome,
     duration_ms: durationMs,
-    prices: fetchContext.prices,
-    currency: fetchContext.currency,
+    ...fetchContext,
   };
 
-  if (stats !== undefined) {
+  if (buildResult !== undefined) {
+    const { data, stats } = buildResult;
     event.item_data = {
-      item_count: stats.itemCount,
+      item_count: data.items.length,
       missing_dust_count: stats.missingDustCount,
       missing_dust_examples: stats.missingDustExamples,
       ignored_item_count: stats.ignoredItemCount,
-      low_stock_threshold: stats.lowStockThreshold,
-      divine_price_threshold: stats.divinePriceThreshold,
-      catalyst_fallback_used: stats.usedDefaultCatalystPrice,
-      divine_rate_fallback_used: stats.usedDefaultDivineRate,
+      low_stock_threshold: data.lowStockThreshold,
+      divine_price_threshold: data.divinePriceThreshold,
+      catalyst_fallback_used: data.dataStatus.currency.usedDefaultCatalystPrice,
+      divine_rate_fallback_used: data.dataStatus.currency.usedDefaultDivineRate,
     };
-  } else {
+  }
+
+  if (error !== undefined) {
     event.error = normalizeError(error);
   }
 
@@ -308,57 +282,85 @@ const emitItemDataFetchEventSafely = async ({
   }
 };
 
-const scheduleItemDataFetchEvent = (payload: {
-  league: League;
-  durationMs: number;
-  fetchContext: ItemDataFetchContext;
-  stats?: ItemDataBuildStats;
-  error?: unknown;
-}) => {
-  // `getItems()` only runs from the main league-route RSC path. Using
-  // `after()` keeps telemetry off the render/prerender path while still using
-  // Next/Vercel waitUntil semantics, so the background flush can finish before
-  // the invocation fully closes.
-  after(() => emitItemDataFetchEventSafely(payload));
-};
-
-const uncached__getItems = async (league: League): Promise<ItemDataResult> => {
+const uncached__getItems = async (
+  league: League,
+): Promise<ItemDataResult | null> => {
   const startedAt = Date.now();
   const [priceResult, currencyResult] = await Promise.allSettled([
     getPriceData(league),
     getCurrencyData(league),
   ]);
   const fetchContext = createItemDataFetchContext(priceResult, currencyResult);
+  // Keep telemetry off the render path and let Next/Vercel finish the flush.
+  const finish = (payload: {
+    buildResult?: ItemDataBuildResult;
+    error?: unknown;
+  }) => {
+    const durationMs = Date.now() - startedAt;
+    after(() =>
+      emitItemDataFetchEventSafely({
+        league,
+        durationMs,
+        fetchContext,
+        ...payload,
+      }),
+    );
+  };
+  let buildResult: ItemDataBuildResult | undefined;
 
   try {
+    // Only emergency builds may use partial price data or render a full outage.
+    const strictPriceError =
+      priceResult.status === "fulfilled" &&
+      priceResult.value.status !== "complete" &&
+      !isUnavailablePrerenderAllowed
+        ? priceResult.value.error
+        : undefined;
+
     if (
-      priceResult.status !== "fulfilled" ||
-      currencyResult.status !== "fulfilled"
+      priceResult.status === "rejected" ||
+      strictPriceError ||
+      currencyResult.status === "rejected"
     ) {
-      throw createItemDataFetchError(priceResult, currencyResult);
+      const errors: unknown[] = [];
+      if (priceResult.status === "rejected") {
+        errors.push(priceResult.reason);
+      } else if (strictPriceError) {
+        errors.push(strictPriceError);
+      }
+      if (currencyResult.status === "rejected") {
+        errors.push(currencyResult.reason);
+      }
+
+      throw createItemDataFetchError(errors);
     }
 
-    const result = buildItemDataResult(
-      priceResult.value.items,
-      currencyResult.value.data,
-    );
+    const priceData = priceResult.value;
+    if (priceData.status === "unavailable") {
+      finish({ error: priceData.error });
+      return null;
+    }
 
-    scheduleItemDataFetchEvent({
-      league,
-      durationMs: Date.now() - startedAt,
-      fetchContext,
-      stats: result.stats,
-    });
+    buildResult = buildItemDataResult(priceData, currencyResult.value.data);
+    const { data } = buildResult;
 
-    return result.data;
+    if (data.items.length === 0) {
+      const error = new Error(
+        `Price fetch produced zero usable items after dust matching for ${getLeagueApiName(league)}`,
+      );
+
+      if (isUnavailablePrerenderAllowed) {
+        finish({ buildResult, error });
+        return null;
+      }
+
+      throw error;
+    }
+
+    finish({ buildResult });
+    return data;
   } catch (error) {
-    scheduleItemDataFetchEvent({
-      league,
-      durationMs: Date.now() - startedAt,
-      fetchContext,
-      error,
-    });
-
+    finish({ buildResult, error });
     throw error;
   }
 };
@@ -467,9 +469,16 @@ function calculateLowStockThreshold(items: Item[]) {
 }
 
 export const getItems = async (league: League) => {
+  // Fulfilled currency fallbacks are cached with item data for up to one hour.
+  // Separate mode keys keep emergency partial or unavailable results out of
+  // normal runtime caches and prevent reuse in the other direction.
   return unstable_cache(
     async () => uncached__getItems(league),
-    [league, "item-level-cap-v1"],
+    [
+      league,
+      "item-level-cap-v1",
+      isUnavailablePrerenderAllowed ? "emergency" : "strict",
+    ],
     {
       tags: [`items-${league}`],
       revalidate: 3600, // 1 hour

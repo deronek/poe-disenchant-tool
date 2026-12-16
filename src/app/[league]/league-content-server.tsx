@@ -1,5 +1,6 @@
-import { CurrencyDataStatus } from "@/components/currency-data-status";
+import { DataStatus } from "@/components/data-status";
 import LastUpdatedClient from "@/components/last-updated";
+import { PriceDataUnavailable } from "@/components/price-data-unavailable";
 import { SharedDataView } from "@/components/shared-data-view";
 import { BASE_URL, getDescriptionWithLeague, TITLE } from "@/lib/constants";
 import { GITHUB_AUTHOR_NAME, GITHUB_AUTHOR_URL } from "@/lib/github";
@@ -13,6 +14,11 @@ interface LeagueContentServerProps {
 export default async function LeagueContentServer({
   league,
 }: LeagueContentServerProps) {
+  const itemData = await getItems(league);
+  if (itemData === null) {
+    return <PriceDataUnavailable league={league} />;
+  }
+
   const {
     items,
     lastUpdated: lastUpdatedTimestamp,
@@ -20,7 +26,7 @@ export default async function LeagueContentServer({
     divinePriceThreshold,
     catalyst,
     dataStatus,
-  } = await getItems(league);
+  } = itemData;
   const lastUpdated = new Date(lastUpdatedTimestamp);
   const leagueName = getLeagueName(league);
 
@@ -55,7 +61,7 @@ export default async function LeagueContentServer({
       />
       <div className="font-italic text-muted-foreground inline-flex flex-wrap items-center gap-x-2 text-sm">
         <LastUpdatedClient timestamp={lastUpdated} />
-        <CurrencyDataStatus status={dataStatus.currency} />
+        <DataStatus status={dataStatus} />
       </div>
       <section className="py-1">
         <SharedDataView
