@@ -46,7 +46,8 @@ const unavailablePriceContent = (
       <h4 className="text-sm font-semibold">Price Data Unavailable</h4>
     </div>
     <p className="leading-relaxed">
-      No usable prices are available. Check back later for updated prices.
+      No usable prices are available. Reload the page to check for updated
+      prices.
     </p>
   </div>
 );

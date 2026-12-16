@@ -88,7 +88,7 @@ describe("DataStatus", () => {
     expectStatusVisibility({ currencyVisible: false, catalystVisible: false });
     openMobilePill(PRICE_MESSAGE);
     expect(
-      await screen.findByText(/Check back later for updated prices/),
+      await screen.findByText(/Reload the page to check for updated prices/),
     ).toBeTruthy();
   });
 
